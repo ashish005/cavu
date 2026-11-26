@@ -1,6 +1,6 @@
 import {Injectable, Injector} from "@angular/core";
 import {OrgResourceService} from "@app-global";
-import {catchError, Observable, tap} from "rxjs";
+import {catchError, map, Observable, of, tap} from "rxjs";
 import {Business, BusinessSerializer} from "../domains/business.serializer";
 import {OrgBranch, OrgBranchSerializer} from "../domains/org-branch.serializer";
 
@@ -14,6 +14,14 @@ export class BusinessService extends OrgResourceService<Business>{
             tap(data => data),
             catchError(error => error)
         );
+  }
+
+  // GET /api/v1/tenant/{id} returns the full tenant record for the create/edit form
+  public getById(id: string): Observable<any> {
+    return this.httpClient.get(`${this.viewUrl}/${id}`, this.requestHeaders).pipe(
+      map((resp: any) => resp?.data ?? resp),
+      catchError(() => of(null))
+    );
   }
 }
 

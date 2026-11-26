@@ -58,7 +58,6 @@ export class TrialBusiness {
   demoDataText: string;
   masterDataText: string;
   orgUnitId: string;
-  operatedById: number;
   createdDate: string;
   branches: Array<Branch>;
   softwareLicense: SoftwareLicense;
@@ -93,7 +92,6 @@ export class TrialBusiness {
     this.demoDataText = model.demoDataText;
     this.masterDataText = model.masterDataText;
     this.orgUnitId = model.orgUnitId;
-    this.operatedById = model.operatedById;
     this.createdDate = model.createdDate;
 
     this.branches = (branches || []).map(r => new Branch(r));

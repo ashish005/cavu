@@ -28,6 +28,7 @@ export class Business {
   userCount: number;
 
   isActive: boolean;
+  hostNames: string[];
   constructor(model: any = <any>{}){
     const {
         id, name, orgUnitId, countryId, softwareId, businessTypeId,
@@ -54,7 +55,9 @@ export class Business {
 
 export class BusinessSerializer {
   fromJson(json: any): Business {
-    return new Business(json);
+    // keep every field the API returns - the edit form needs detail fields
+    // (license, contacts, hostConfigs ...) that are not grid columns
+    return Object.assign(new Business(json), json);
   }
 
   toJson(data: any): any {

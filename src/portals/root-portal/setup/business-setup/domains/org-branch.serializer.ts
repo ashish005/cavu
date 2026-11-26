@@ -22,9 +22,15 @@ export class OrgBranch {
     applyMasterSeed: boolean;
 
   isActive: boolean;
+  seedStatus: number;
+  seedStatusName: string;
+  seedRequestedAt: string;
+  seedCompletedAt: string;
+  seedLastError: string;
   constructor(model: any = <any>{}){
     const {
-        id, orgUnitId, name, address, websiteUrl, applyDemoSeed, applyMasterSeed, isActive
+        id, orgUnitId, name, address, websiteUrl, applyDemoSeed, applyMasterSeed, isActive,
+        seedStatus, seedStatusName, seedRequestedAt, seedCompletedAt, seedLastError
     } = model;
     this.id = id;
     this.orgUnitId = orgUnitId;
@@ -35,6 +41,11 @@ export class OrgBranch {
     this.applyDemoSeed = applyDemoSeed;
     this.applyMasterSeed = applyMasterSeed;
     this.isActive = isActive;
+    this.seedStatus = seedStatus;
+    this.seedStatusName = seedStatusName;
+    this.seedRequestedAt = seedRequestedAt;
+    this.seedCompletedAt = seedCompletedAt;
+    this.seedLastError = seedLastError;
   }
 }
 

@@ -38,60 +38,50 @@ export class OrgBranchNameCell extends DynamicComponent implements OnDestroy{
 
 @Component({
     standalone: false,
-    template: ` <button class="btn btn-xs" (click)="showBranchesPopup(context)">
-        <i class="fa fa-shield-alt"></i>
-        <span>Branches</span>
-    </button>
-    {{ context.name }}
-    `
+    template: `{{ context.businessTypeName }} <small>{{context.sectorName}}</small>`
 })
-export class BusinessNameCell extends DynamicComponent {
+export class BusinessCell extends DynamicComponent {
     constructor(private sharedService: SharedService) { super(); }
-    showBranchesPopup(data: any) {
-        const popup = {
-            header: {text: `Branches ${data.name}`, desc: `Branches for ${data.name}`},
-            aside: ASIDE_CLASS.RIGHT,
-            size: ASIDE_SIZE.W_75
-        };
-        const inputData: any = {
-            id: data.orgUnitId
-        };
-        let modal$ = this.sharedService.showCustomPopup(OrgBranchesComponent, popup, inputData);
-        modal$.then((resp) => {
-            this.sharedService.destroy();
-        }, (err) => {
-            this.sharedService.destroy();
-        });
-    }
 }
 
 @Component({
     standalone: false,
-    template: ` <button class="btn btn-xs" (click)="showPermissionModulesPopup(context, context.license)">
-        <i class="fa fa-shield-alt"></i>
-        <span>Permission</span>
-    </button>
-    {{ context.businessTypeName }}
-    `
+    template: `<div *ngFor="let h of context[col?.field] || []" class="text-xs">{{ h }}</div>`
 })
-export class BusinessCell extends DynamicComponent {
+export class HostNamesCell extends DynamicComponent {}
+
+@Component({
+    standalone: false,
+    template: `
+    <button class="btn btn-xs btn-icon" title="Branches" (click)="showBranchesPopup(context)">
+        <i class="fa fa-sitemap"></i>
+    </button>
+    <button class="btn btn-xs btn-icon" title="Module Permission" (click)="showPermissionPopup(context)">
+        <i class="fa fa-shield-alt"></i>
+    </button>`
+})
+export class BusinessActionsCell extends DynamicComponent {
     constructor(private sharedService: SharedService) { super(); }
-    showPermissionModulesPopup(data: any, license: any) {
+
+    showBranchesPopup(data: any) {
+        const popup = {
+            header: {text: `Branches ${data.name}`, desc: `Branches for ${data.name}`},
+            aside: ASIDE_CLASS.RIGHT,
+            size: ASIDE_SIZE.W_50
+        };
+        const inputData: any = { id: data.orgUnitId };
+        let modal$ = this.sharedService.showCustomPopup(OrgBranchesComponent, popup, inputData);
+        modal$.then((resp) => { this.sharedService.destroy(); }, (err) => { this.sharedService.destroy(); });
+    }
+
+    showPermissionPopup(data: any) {
         const popup = {
             header: {text: `Module Permission ${data.name}`, desc: `Set Module Permissions for ${data.name}`},
             aside: ASIDE_CLASS.RIGHT,
-            size: ASIDE_SIZE.W_75
+            size: ASIDE_SIZE.W_50
         };
-        const inputData: any = {
-            id: data.id,
-            data: data,
-            license: license
-        };
+        const inputData: any = { id: data.id, data: data };
         let modal$ = this.sharedService.showCustomPopup(OrgModulePermissionComponent, popup, inputData);
-        modal$.then((resp) => {
-            this.sharedService.destroy();
-        }, (err) => {
-            this.sharedService.destroy();
-        });
+        modal$.then((resp) => { this.sharedService.destroy(); }, (err) => { this.sharedService.destroy(); });
     }
 }

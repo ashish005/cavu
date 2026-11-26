@@ -2,17 +2,15 @@ import { CoreQueryOptions } from "@app-global";
 
 export class ModulePermissionQueryOptions extends CoreQueryOptions {
     orgUnitId!: string;
-    orgSector!: string;
-    softwareCode!: string;
-    licenseType!: string;
+    softwareId!: number;
+    planId!: number;
     constructor(model: any = {}){ super(model); }
 
     override toQueryString (){
         const obj = {
           orgUnitId: this.orgUnitId,
-          orgSector: this.orgSector,
-          softwareCode: this.softwareCode,
-          licenseType: this.licenseType
+          softwareId: this.softwareId,
+          planId: this.planId
         };
         return this.getParamByObject(obj);
     }
@@ -46,22 +44,6 @@ export class ModulePermissionSerializer {
   }
 
   toJson(data: any): any {
-    return {
-      id: data.id,
-      name: data.name,
-      //businessId: data.businessId,
-      address: data.address,
-      contactName : data.contactName,
-      contactNo1 : data.contactNo1,
-      contactNo2 : data.contactNo2,
-      emailId1 : data.emailId1,
-      emailId2 : data.emailId2,
-      establishedDate: data.establishedDate,
-      isHeadBranch: data.isHeadBranch,
-      isSelfAdministration: data.isSelfAdministration,
-      affiliatedName: data.affiliatedName,
-      operatedById: data.operatedById,
-      hostName: data.hostName
-    };
+    return data;
   }
 }

@@ -24,7 +24,7 @@ export class DateHourMinFormat implements PipeTransform {
         const orgTimezone = orgConfig?.timeZone;
 
         // Default date format
-        const finalFormat = format || `${dateFormat || 'MMM dd, yyyy'} hh:mm`;
+        const finalFormat = format || `${dateFormat || 'MMM d, y'} h:mm a`;
         const localDate = this.timeService.utcToOrgTimezone(value, orgTimezone, TimeOutputFormat.DATE_OBJECT);
 
         if (!localDate) return null;

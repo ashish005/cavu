@@ -5,7 +5,7 @@ import {ModulePermission, ModulePermissionSerializer} from "../domains/module-pe
 
 @Injectable()
 export class ModulePermissionService extends OrgResourceService<ModulePermission>{
-  constructor(public override injector: Injector) { super(injector, '/v1/modulePermission', new ModulePermissionSerializer());}
+  constructor(public override injector: Injector) { super(injector, 'v1/modulePermission', new ModulePermissionSerializer());}
 
   updatePermission(orgUnitId: string, body: any){
     return this.httpClient.post(`${this.viewUrl}/${orgUnitId}`, body, this.requestHeaders)
@@ -15,7 +15,7 @@ export class ModulePermissionService extends OrgResourceService<ModulePermission
       );
   }
 
-  updateBusinessPermissionModulesByLicenseType(orgUnitId: string, orgSectorMasterType: string, body: any){
-       return this.patch(`${orgUnitId}/${orgSectorMasterType}`, body);
+  updateBusinessPermissionModulesByLicenseType(orgUnitId: string, body: any){
+       return this.patch(`${orgUnitId}`, body);
     }
 }

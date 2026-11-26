@@ -23,7 +23,7 @@ export class TrialBusinessView implements OnInit {
             // branchCode: [null],
             // establishedDate: [null, Validators.required],
 
-            orgBusinessTypeId: [null, Validators.required],
+            businessTypeId: [null, Validators.required],
             // licenseNo: [null, Validators.required],
             // validFromDate: [null, Validators.required],
             // validToDate: [null, Validators.required],
@@ -31,7 +31,6 @@ export class TrialBusinessView implements OnInit {
             contactPersonName: [null, Validators.required],
             contactPersonMobile: [null, Validators.required],
             userName: [null, Validators.required],
-            operatedById: [null, Validators.required],
             referenceSource: [null],
             // referenceContact: [null],
             // referenceMail: [null],
@@ -79,7 +78,6 @@ export class TrialBusinessView implements OnInit {
     }
 
     get formCountryId(){ return <FormArray>this.customForm.get('countryId'); }
-    get formOperatedBy() { return <FormArray>this.customForm.get('operatedById'); }
     get formRefSource() { return <FormArray>this.customForm.get('referenceSource'); }
     get formSoftware() { return <FormArray>this.customForm.get('softwareId'); }
     get formBusinessType(){ return <FormArray>this.customForm.get('orgBusinessTypeId'); }
@@ -115,6 +113,9 @@ export class TrialBusinessView implements OnInit {
 
         const formValues = customForm.getRawValue();
         formValues.origin = location.host;
+        // TrialTenantReq expects ownerUserName, not userName
+        formValues.ownerUserName = formValues.userName;
+        delete formValues.userName;
         this.businessService.create(formValues).subscribe(performAction, failure);
     }
 }

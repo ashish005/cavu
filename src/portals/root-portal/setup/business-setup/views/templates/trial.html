@@ -70,6 +70,17 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="form-field">
+                                    <div class="md-form-group float-label">
+                                        <input type="text" formControlName="userName" class="md-input"
+                                               [ngClass]="{ 'is-invalid': submitted && f['userName'].errors }"
+                                               placeholder="e.g. john.doe">
+                                        <label>Login Username</label>
+                                        <div *ngIf="submitted && f['userName'].errors" class="text-danger small mt-1">
+                                            <div *ngIf="f['userName'].errors['required']">Username is required</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -97,14 +108,6 @@
                                     </div>
                                 </div>
                                 <div class="form-row">
-                                    <div class="form-field half">
-                                        <div class="md-form-group float-label p-0">
-                                            <label class="text-xs text-muted m-0">Operated By</label>
-                                            <select class="md-input" formControlName="operatedById">
-                                                <option *ngFor="let entity of apiResolver.masterType.operatedBy;" [ngValue]="entity.id">{{entity.name}}</option>
-                                            </select>
-                                        </div>
-                                    </div>
                                     <div class="form-field half">
                                         <div class="md-form-group float-label p-0">
                                             <label class="text-xs text-muted m-0">Country</label>
@@ -138,7 +141,7 @@
                                     <div class="form-field half">
                                         <div class="md-form-group float-label p-0">
                                             <label class="text-xs text-muted m-0">Business Type</label>
-                                            <select class="md-input" formControlName="orgBusinessTypeId">
+                                            <select class="md-input" formControlName="businessTypeId">
                                                 <option value="">Select business type</option>
                                                 <option *ngFor="let entity of businessTypes;" [ngValue]="entity.id">{{entity.name}}</option>
                                             </select>

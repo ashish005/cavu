@@ -8,6 +8,7 @@
              required
              [bindLabel]="bindLabel" [bindValue]="bindValue"
              placeholder="{{title}}"
-             [(ngModel)]="control.value"
+             [ngModel]="control?.value"
+             (ngModelChange)="control && (control.value = $event)"
              (change)="onChange($event)"></ng-select>
 </div>

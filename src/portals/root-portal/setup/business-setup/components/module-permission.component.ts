@@ -70,47 +70,36 @@ export class OrgModulePermissionComponent implements OnInit {
   }
 
   ngOnInit(){
-    this.getModulesByLicense();
+    this.getModulesByLicense(null);
   }
 
   getModulesByLicenseChange(plan: SoftwarePlanLookup){
-    this.plan = plan;
-    this.getModulesByLicense();
+    this.getModulesByLicense(plan);
   }
 
-    getModulesByLicense()
+    getModulesByLicense(plan)
     {
-      const { orgSectorMasterType, orgUnitId, license: { softwareCode, softwareId, licenseTypeId } } = this.data;
-
+      const { orgUnitId, softwareId } = this.data;
       this.software = this.apiResolver.masterType.getSoftwareById(softwareId);
-      if(!this.plan){
-        this.plan = this.apiResolver.masterType.getLicenseTypesBySoftwareId(softwareId, licenseTypeId);
-      }
-      const { masterType } = this.plan || { masterType: null };
+      this.plan = plan ?? this.software.plans[0];
+      //const { masterType } = this.plan || { masterType: null };
 
       const query = new ModulePermissionQueryOptions();
       query.orgUnitId = orgUnitId;
-      query.orgSector = orgSectorMasterType;
-      query.softwareCode = softwareCode;
-      query.licenseType = masterType;
+      query.softwareId = softwareId;
+      query.planId = this.plan.id;
 
-      if(masterType) {
+      //if(masterType) {
         const modulesData = this.permissionService.list(query).toPromise();
         modulesData.then((r: any)=> {
           this.populateData(r.entities || []);
         }, ()=>{});
-      }
+      //}
     }
 
   updateModules(){
     const form = this.customForm.getRawValue();
     this.submitted = true;
-    (form.modules || []).forEach(module => {
-      module.status = module.isActive ? 1 : 2;
-      (module.children || []).forEach(child => {
-        child.status = child.isActive ? 1 : 2;
-      });
-    });
     const { orgUnitId } = this.data;
     const modulesData = this.permissionService.updatePermission(orgUnitId, form.modules).toPromise();
     modulesData.then((r: any)=> {
@@ -119,18 +108,4 @@ export class OrgModulePermissionComponent implements OnInit {
       this.submitted = false;
     });
   }
-
-    updateModulesByLicenseType()
-    {
-        // const { masterType, id } = this.plan;
-        // const { orgSectorMasterType, orgUnitId } = this.data;
-        //
-        // this.submitted = true;
-        // const modulesData = this.permissionService.updateBusinessPermissionModulesByLicenseType(orgUnitId, orgSectorMasterType, { id: id,  licenseType: masterType}).toPromise();
-        // modulesData.then((r: any)=> {
-        //     this.submitted = false;
-        // }, ()=>{
-        //     this.submitted = false;
-        // });
-    }
 }
