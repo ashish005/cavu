@@ -276,7 +276,14 @@ export class AuthService {
     }
   }
 
-  public logout() { this.oauthService.logOut(); }
+  public logout() {
+    // 1) Wipe everything this origin persisted: sessionStorage, all localStorage
+    //    (tenant-prefixed OAuth keys AND any unprefixed app caches), so no user or
+    //    tenant data survives on this subdomain.
+    try { sessionStorage.clear(); } catch { /* ignore */ }
+    try { localStorage.clear(); } catch { /* ignore */ }
+    try { this.oauthService.logOut(); } catch { /* ignore */ }
+  }
   //public refresh() { this.oauthService.silentRefresh(); }
   public hasValidToken() { return this.oauthService.hasValidAccessToken(); }
 
