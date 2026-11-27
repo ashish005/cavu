@@ -28,7 +28,7 @@ export function getAuthConfig(injector: Injector): AuthConfig {
   const authCodeFlowConfig: AuthConfig = {
     issuer: issuer,
     redirectUri: `${origin}/login-callback`,
-    postLogoutRedirectUri: origin,
+    postLogoutRedirectUri: `${origin}/logout-callback`,
     clientId: clientId,
     responseType: 'code',
     scope: 'openid profile email offline_access api',

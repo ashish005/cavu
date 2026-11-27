@@ -29,13 +29,13 @@ export class LoginCallbackView implements OnInit {
       .subscribe(() => {
         console.log('[LoginCallback] ✅ Token received event - Authentication successful');
         console.log('[LoginCallback] Redirecting to dashboard...');
-        this.router.navigate(['/app/dashboard']);
+        this.router.navigate(['/app']);
       });
 
     // If already authenticated, redirect immediately
     if (this.oauthService.hasValidAccessToken()) {
       console.log('[LoginCallback] ✅ Already has valid token, redirecting to dashboard...');
-      this.router.navigate(['/app/dashboard']);
+      this.router.navigate(['/app']);
     } else {
       // Try to exchange authorization code for tokens
       console.log('[LoginCallback] 🔑 No token found, calling tryLogin() to exchange code...');

@@ -266,24 +266,20 @@ export class AuthService {
       console.log('[AuthService.login] Discovery document not loaded, loading now...');
       this.oauthService.loadDiscoveryDocument().then(() => {
         console.log('[AuthService.login] Discovery document loaded, starting login flow');
-        this.oauthService.initLoginFlow(targetUrl || this.router.url);
+        this.oauthService.initLoginFlow(targetUrl || this.router.url, { prompt: 'login' });
       }).catch(err => {
         console.error('[AuthService.login] Failed to load discovery document:', err);
       });
     } else {
       console.log('[AuthService.login] Discovery document already loaded, starting login flow');
-      this.oauthService.initLoginFlow(targetUrl || this.router.url);
+      this.oauthService.initLoginFlow(targetUrl || this.router.url, { prompt: 'login' });
     }
   }
 
   public logout() {
-    // 1) Wipe everything this origin persisted: sessionStorage, all localStorage
-    //    (tenant-prefixed OAuth keys AND any unprefixed app caches), so no user or
-    //    tenant data survives on this subdomain.
-    try { sessionStorage.clear(); } catch { /* ignore */ }
-    try { localStorage.clear(); } catch { /* ignore */ }
-    try { this.oauthService.logOut(); } catch { /* ignore */ }
+    this.oauthService.logOut();
   }
+
   //public refresh() { this.oauthService.silentRefresh(); }
   public hasValidToken() { return this.oauthService.hasValidAccessToken(); }
 
