@@ -32,6 +32,16 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row row-sm" *ngIf="id">
+                        <div class="col-sm-3">
+                            <label class="md-check">
+                                <input type="checkbox" formControlName="isLocked">
+                                <i class="blue"></i>
+                                <span>Lock Business</span>
+                            </label>
+                            <div class="text-muted small mt-1">Locked businesses cannot be modified</div>
+                        </div>
+                    </div>
                     <div class="row row-sm">
                         <div class="col-sm-4">
                             <div class="md-form-group float-label">

@@ -8,12 +8,12 @@ export const Referrals: Array<any> = [
     { name: 'Other social networks' }
 ];
 
-export enum ORG_SECTOR {
+export enum ORG_SECTOR
+{
     ROOT_SETUP_ORG = "root_setup_org",
     EDUCATION = "education",
     REAL_ESTATE = "real_estate",
     HEALTH_CARE = "health_care",
-    HOSPITALLITY = "hospitality",
-
+    RETAIL = "retail",
     TRANSPORTATION = "transportation"
 };

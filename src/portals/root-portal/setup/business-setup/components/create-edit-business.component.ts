@@ -57,6 +57,8 @@ export class CreateEditBusinessView implements OnInit {
 
       userName: [null, Validators.required],
 
+      isLocked: [false],
+
       orgUnitId: [''],
       hostConfigs: this.formBuilder.array([], [this.hostConfigsValidator])
     });
@@ -139,6 +141,7 @@ export class CreateEditBusinessView implements OnInit {
       contactPersonName: data.contactPersonName,
       contactPersonMobile: data.contactPersonMobile,
       contactPersonEmail: data.contactPersonEmail,
+      isLocked: data.isLocked ?? false,
       orgUnitId: data.orgUnitId ?? data.id
     });
 
@@ -202,6 +205,7 @@ export class CreateEditBusinessView implements OnInit {
       contactPersonName: v.contactPersonName,
       contactPersonMobile: v.contactPersonMobile,
       contactPersonEmail: v.contactPersonEmail,
+      isLocked: v.isLocked,
       hostConfigs
     };
 

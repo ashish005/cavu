@@ -82,9 +82,9 @@ export const setupRoutesFactory = (setupService: AppSetupService) => {
                             case ORG_USER_TYPE.EMPLOYEE: return import('portals/health-care/employee-portal/index').then(m => m.HealthCareEmployeePortal);
                           }
                           break;
-                        case ORG_SECTOR.HOSPITALLITY:
+                        case ORG_SECTOR.RETAIL:
                           switch (userMasterType) {
-                            case ORG_USER_TYPE.EMPLOYEE: return import('portals/hospitality/employee-portal/index').then(m => m.HospitalityEmployeePortal);
+                            case ORG_USER_TYPE.EMPLOYEE: return import('portals/retail/employee-portal/index').then(m => m.HospitalityEmployeePortal);
                           }
                           break;
                         case ORG_SECTOR.TRANSPORTATION:
