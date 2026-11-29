@@ -93,6 +93,12 @@ export interface CoreSerializer {
   toJson(resource: CoreResource): any;
 }
 
+/** Grids are read from the API as is; computed getters feed simple columns. */
+export const readOnlySerializer = <T extends CoreResource>(Row: new (json: any) => T): CoreSerializer => ({
+  fromJson: (json: any) => new Row(json),
+  toJson: () => { throw new Error('Grid rows are read-only.'); }
+});
+
 export class CoreResponse<T> extends CorePageResponse<T>{
   isSuccess: boolean;
   message: string;

@@ -2,9 +2,9 @@ import {Component, DestroyRef, OnInit, inject} from "@angular/core";
 import {ActivatedRoute} from "@angular/router";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {finalize} from "rxjs";
-import {AlertService, MessageSeverity, ViewExtender} from "@app-global";
+import {AlertService, MessageSeverity, ViewExtender, OrgAdminGridEvents, errorMessageOf} from "@app-global";
 import {PortletQueryOptions, PortletRole, PortletRow} from "../domains/org-admin.models";
-import {OrgAdminApiService, OrgAdminGridEvents, PortletGridService, errorMessageOf} from "../services/org-admin-api.service";
+import {OrgAdminApiService, PortletGridService} from "../services/org-admin-api.service";
 import {PortletAudienceCell, PortletNameCell} from "../grid-cells/org-admin-cells";
 
 /**

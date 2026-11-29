@@ -2,9 +2,17 @@ import {Component, DestroyRef, OnDestroy, OnInit, inject} from "@angular/core";
 import {ActivatedRoute} from "@angular/router";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {finalize} from "rxjs";
-import {AlertService, Appearance, AppearanceApiService, MessageSeverity, ThemeManagerService, ViewExtender} from "@app-global";
+import {
+    AlertService,
+    Appearance,
+    AppearanceApiService, errorMessageOf,
+    MessageSeverity,
+    OrgAdminGridEvents,
+    ThemeManagerService,
+    ViewExtender
+} from "@app-global";
 import {AppearanceRow, SearchQueryOptions} from "../domains/org-admin.models";
-import {AppearanceGridService, OrgAdminGridEvents, errorMessageOf} from "../services/org-admin-api.service";
+import {AppearanceGridService} from "../services/org-admin-api.service";
 import {AppearanceNameCell, AppearanceSummaryCell} from "../grid-cells/org-admin-cells";
 
 /**

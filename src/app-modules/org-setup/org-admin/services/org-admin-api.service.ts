@@ -1,26 +1,14 @@
 import {Injectable, Injector} from "@angular/core";
 import {Observable, Subject, catchError, map, shareReplay} from "rxjs";
-import {CoreEndpointBase, OrgResourceService} from "@app-global";
+import {CoreEndpointBase, OrgResourceService, unwrap} from "@app-global";
 import {
     Branding, BrandingSlot, FeaturesRes, INTEGRATION_LOG_SERIALIZER, INTEGRATION_SERIALIZER, IntegrationCatalog, IntegrationDto,
     IntegrationLogRes, IntegrationLogRow, IntegrationRes, IntegrationRow, IntegrationSavedRes, IntegrationTestRes, MEMBER_SERIALIZER,
     MemberRow, OrgProfile, OrgProfileRes, OrgSettings, OrgSettingsRes, ROLE_SERIALIZER, RoleDto, RoleLookups, RoleRes, RoleRow,
     BRANCH_SERIALIZER, BranchDto, BranchRow, HOST_SERIALIZER, HostDto, HostRow, MEMBER_TYPE_SERIALIZER, MemberTypeRow,
     REQUIREMENT_SERIALIZER, RequirementDto, RequirementRow, PORTLET_SERIALIZER, PortletRow, PortletSettings,
-    SUPPORT_TICKET_SERIALIZER, SupportTicketRow, FEEDBACK_SERIALIZER, FeedbackRow, SupportStats, APPEARANCE_SERIALIZER, AppearanceRow
+    APPEARANCE_SERIALIZER, AppearanceRow
 } from "../domains/org-admin.models";
-
-/** The API's message (validation, 403 "you need … permission", 409 conflicts) or a fallback. */
-export const errorMessageOf = (error: any, fallback: string): string => {
-    const body = error?.error;
-    const validation = body?.errors && typeof body.errors === 'object' ? Object.values(body.errors).flat().filter(Boolean).join(' ') : null;
-    return validation || body?.detail || body?.message || (typeof error?.message === 'string' ? error.message : null) || fallback;
-};
-
-const unwrap = <T>(resp: any): T => {
-    if (resp && resp.isSuccess === false) { throw {status: 200, error: resp, message: resp.message || 'The request was rejected.'}; }
-    return resp?.data as T;
-};
 
 /** Tenant API `api/v1/org-admin/*` (everything except the paged grids, which use the grid services below). */
 @Injectable()
@@ -105,15 +93,6 @@ export class OrgAdminApiService extends CoreEndpointBase {
 
     savePortlet(code: string, body: PortletSettings) { return this.send<PortletRow>('PUT', `portlets/${encodeURIComponent(code)}`, body); }
 
-    supportStats() {
-        return this.httpClient.get(`${this.baseSectorAPIUrl}/v1/support/stats`, this.requestHeaders).pipe(
-            map(r => unwrap<SupportStats>(r)), catchError(e => this.handleError(e, () => this.supportStats())));
-    }
-    reviewFeedback(id: string, status: string, reviewNote: string | null) {
-        return this.httpClient.put(`${this.baseSectorAPIUrl}/v1/support/feedback/${id}`, {status, reviewNote}, this.requestHeaders).pipe(
-            map(r => unwrap<FeedbackRow>(r)), catchError(e => this.handleError(e, () => this.reviewFeedback(id, status, reviewNote))));
-    }
-
     /** The page's absolute inbound webhook URL from the API's relative route. */
     absoluteApiUrl(relative: string) { return `${this.baseSectorAPIUrl}/${relative.replace(/^api\//, '')}`; }
 }
@@ -172,35 +151,14 @@ export class PortletGridService extends OrgResourceService<PortletRow> {
     constructor(public override injector: Injector) { super(injector, 'v1/org-admin/portlets', PORTLET_SERIALIZER); }
 }
 
-/** Paged `GET v1/support/tickets?scope=all` (support managers) for ViewExtender grids. */
-@Injectable()
-export class SupportTicketGridService extends OrgResourceService<SupportTicketRow> {
-    constructor(public override injector: Injector) { super(injector, 'v1/support/tickets', SUPPORT_TICKET_SERIALIZER); }
-}
-
-/** Paged `GET v1/support/feedback` for ViewExtender grids. */
-@Injectable()
-export class FeedbackGridService extends OrgResourceService<FeedbackRow> {
-    constructor(public override injector: Injector) { super(injector, 'v1/support/feedback', FEEDBACK_SERIALIZER); }
-}
-
 /** `GET v1/org-admin/appearance` for ViewExtender grids. */
 @Injectable()
 export class AppearanceGridService extends OrgResourceService<AppearanceRow> {
     constructor(public override injector: Injector) { super(injector, 'v1/org-admin/appearance', APPEARANCE_SERIALIZER); }
 }
 
-/** A button pressed inside a grid cell (org-grid has no output for cells, so cells report here and the view listens). */
-export interface GridCellAction { action: string; row: any; }
-
-@Injectable()
-export class OrgAdminGridEvents {
-    readonly actions$ = new Subject<GridCellAction>();
-    emit(action: string, row: any) { this.actions$.next({action, row}); }
-}
-
 export const ORG_ADMIN_SERVICES = [
-    OrgAdminApiService, RoleGridService, MemberGridService, IntegrationGridService, IntegrationLogGridService, OrgAdminGridEvents,
+    OrgAdminApiService, RoleGridService, MemberGridService, IntegrationGridService, IntegrationLogGridService,
     BranchGridService, HostGridService, MemberTypeGridService, RequirementGridService, PortletGridService,
-    SupportTicketGridService, FeedbackGridService, AppearanceGridService
+    AppearanceGridService
 ];

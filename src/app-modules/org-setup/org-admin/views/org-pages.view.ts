@@ -1,11 +1,11 @@
 import {Component, DestroyRef, Directive, OnInit, TemplateRef, ViewChild, inject} from "@angular/core";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {finalize} from "rxjs";
-import {AlertService, MessageSeverity} from "@app-global";
+import {AlertService, errorMessageOf, MessageSeverity} from "@app-global";
 import {
     Branding, BrandingSlot, Feature, FeaturesRes, MONTHS, OrgProfile, OrgProfileRes, OrgSettings, OrgSettingsRes, WEEK_DAYS
 } from "../domains/org-admin.models";
-import {OrgAdminApiService, errorMessageOf} from "../services/org-admin-api.service";
+import {OrgAdminApiService} from "../services/org-admin-api.service";
 
 /** Shared state of the single-form pages: loading, saving, error, and the layout's title/action templates. */
 @Directive()

@@ -1,14 +1,14 @@
 import {Injectable, Injector} from "@angular/core";
 import {HttpRequest} from "@angular/common/http";
-import  { OrgResourceService } from "@app-global"
-import {SupportTicket, SupportTicketSerializer} from "../domains/support.domain";
 import {Observable} from "rxjs";
+import {OrgResourceService} from "@app-global";
+import {SupportTicketRow, SupportTicketQueryOptions, SUPPORT_TICKET_SERIALIZER} from "../domains/support.domain";
 
 @Injectable()
-export class SupportTicketService extends OrgResourceService<SupportTicket>{
-   constructor(public override injector: Injector) { super(injector, 'supportTicket', new SupportTicketSerializer()); }
+export class SupportTicketGridService extends OrgResourceService<SupportTicketRow> {
+    constructor(public override injector: Injector) { super(injector, 'v1/support/tickets', SUPPORT_TICKET_SERIALIZER); }
 
-   saveSupportTicket(form: any): Observable<any> {
+    saveSupportTicket(form: any): Observable<any> {
         const supportUrl = `${this.viewUrl}`;
         let {
             supportTypeId, mediaTypeId, header, message, file, includeScreenshot, ip, pageURL,
@@ -19,7 +19,6 @@ export class SupportTicketService extends OrgResourceService<SupportTicket>{
         const formData = new FormData();
         if(includeScreenshot)
         {
-            //file = file.replace('data:image/png;base64,', '');
             formData.append('file', file);
         }
 
@@ -34,11 +33,8 @@ export class SupportTicketService extends OrgResourceService<SupportTicket>{
         formData.append('userTypeId', userTypeId);
         formData.append('userId', userId);
         formData.append('phoneNumber', phoneNumber);
-        //formData.append('supportTime', Date.now().toString());
 
         const request = new HttpRequest('POST', supportUrl, formData, super.getMultipartFileUploadRequestHeaders);
         return this.httpClient.request(request);
     }
 }
-
-

@@ -32,25 +32,36 @@
     </div>
 </div>
 
-<app-aside *ngIf="editing as e" title="Feedback" [subtitle]="(e.row.userName || 'Member') + ' · ' + (e.row.createdAt | date:'medium')" (closed)="editing = null">
-    <loader [isLoading]="saving"></loader>
-    <div *ngIf="editError" class="alert alert-danger text-sm">{{ editError }}</div>
-    <div class="text-warning h5">{{ e.row.stars }}</div>
-    <div class="text-sm mb-2" style="white-space: pre-wrap">{{ e.row.message || '(no comment)' }}</div>
-    <div class="text-xs text-muted mb-3">{{ e.row.kind }} · {{ e.row.module || 'app' }} · <code>{{ e.row.pageUrl }}</code></div>
-    <div class="form-group text-sm">
-        <label class="text-xs">Status</label>
-        <select class="form-control form-control-sm" [(ngModel)]="e.status"><option *ngFor="let s of statuses" [value]="s">{{ s }}</option></select>
+<!-- Review Modal -->
+<div *ngIf="editing as e" class="modal fade show d-block" style="background: rgba(0,0,0,0.5); position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1050;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Feedback</h5>
+                <button type="button" class="close" (click)="editing = null">&times;</button>
+            </div>
+            <div class="modal-body">
+                <loader [isLoading]="saving"></loader>
+                <div *ngIf="editError" class="alert alert-danger text-sm">{{ editError }}</div>
+                <div class="text-warning h5">{{ e.row.stars }}</div>
+                <div class="text-sm mb-2" style="white-space: pre-wrap">{{ e.row.message || '(no comment)' }}</div>
+                <div class="text-xs text-muted mb-3">{{ e.row.kind }} · {{ e.row.module || 'app' }} · <code>{{ e.row.pageUrl }}</code></div>
+                <div class="form-group text-sm">
+                    <label class="text-xs">Status</label>
+                    <select class="form-control form-control-sm" [(ngModel)]="e.status"><option *ngFor="let s of statuses" [value]="s">{{ s }}</option></select>
+                </div>
+                <div class="form-group text-sm">
+                    <label class="text-xs">Note</label>
+                    <textarea class="form-control form-control-sm" rows="3" [(ngModel)]="e.note" maxlength="1000" placeholder="What will be done about it"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm white mr-1" (click)="editing = null">Cancel</button>
+                <button type="button" class="btn btn-sm theme" [disabled]="saving" (click)="save()">Save</button>
+            </div>
+        </div>
     </div>
-    <div class="form-group text-sm">
-        <label class="text-xs">Note</label>
-        <textarea class="form-control form-control-sm" rows="3" [(ngModel)]="e.note" maxlength="1000" placeholder="What will be done about it"></textarea>
-    </div>
-    <div aside-footer>
-        <button type="button" class="btn btn-sm white mr-1" (click)="editing = null">Cancel</button>
-        <button type="button" class="btn btn-sm theme" [disabled]="saving" (click)="save()">Save</button>
-    </div>
-</app-aside>
+</div>
 
 <ng-template #pageTitleTemplate>
     <div class="no-shadow"><h6 class="mb-0">Feedback</h6><small class="text-muted">What members think of the app</small></div>

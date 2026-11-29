@@ -1,11 +1,24 @@
-import {Component, DestroyRef, OnInit, inject} from "@angular/core";
+import {Component, DestroyRef, inject, OnInit} from "@angular/core";
 import {ActivatedRoute} from "@angular/router";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {finalize} from "rxjs";
-import {AlertService, FullDateFormatCell, MessageSeverity, SupportApiService, SupportLookups, TicketAttachment, TicketDetail, ViewExtender, supportErrorOf} from "@app-global";
-import {FeedbackQueryOptions, FeedbackRow, SupportStats, SupportTicketQueryOptions, SupportTicketRow} from "../domains/org-admin.models";
-import {FeedbackGridService, OrgAdminApiService, OrgAdminGridEvents, SupportTicketGridService, errorMessageOf} from "../services/org-admin-api.service";
-import {FeedbackMessageCell, TicketStatusCell, TicketSubjectCell} from "../grid-cells/org-admin-cells";
+import {
+    AlertService,
+    FullDateFormatCell,
+    MessageSeverity,
+    SupportApiService,
+    SupportLookups,
+    TicketAttachment,
+    TicketDetail,
+    ViewExtender,
+    supportErrorOf,
+    errorMessageOf, OrgAdminGridEvents
+} from "@app-global";
+import {SupportTicketRow, SupportTicketQueryOptions} from "../domains/support.domain";
+import {SupportTicketGridService} from "../services/support-ticket.service";
+import {SupportStats} from "../domains/feedback.domain";
+import {TicketStatusCell, TicketSubjectCell} from "../grid-cells/ticket-cells";
+import {ServiceRequestAPIResolver} from "../services/api.resolver";
 
 /** Parsed diagnostics of a ticket, for reading rather than raw JSON. */
 interface Diagnostics {
@@ -36,7 +49,7 @@ export class OrgSupportTicketsView extends ViewExtender<SupportTicketRow> implem
     editError: string | null = null;
 
     constructor(public override service: SupportTicketGridService, public override activatedRoute: ActivatedRoute,
-                private api: OrgAdminApiService, private support: SupportApiService, private events: OrgAdminGridEvents, private alerts: AlertService) {
+                private api: ServiceRequestAPIResolver, private support: SupportApiService, private events: OrgAdminGridEvents, private alerts: AlertService) {
         super(activatedRoute, service);
         this.gridOptions.header = {...this.gridOptions.header, add: false, edit: true, delete: false};
         this.gridOptions.columnDefs = [
@@ -131,58 +144,4 @@ export class OrgSupportTicketsView extends ViewExtender<SupportTicketRow> implem
 
     copy(text: string) { navigator.clipboard?.writeText(text).then(() => this.alerts.showMessage('Copied', text, MessageSeverity.info)); }
     path(url: string) { try { return new URL(url).pathname; } catch { return url.split('?')[0]; } }
-}
-
-/** Feedback: ratings and comments per page, reviewed and marked planned or done. */
-@Component({standalone: false, templateUrl: './templates/support-feedback.html'})
-export class OrgFeedbackView extends ViewExtender<FeedbackRow> implements OnInit {
-    override coreState = new FeedbackQueryOptions();
-    private readonly destroyRef = inject(DestroyRef);
-    readonly statuses = ['New', 'Reviewed', 'Planned', 'Done', 'Dismissed'];
-    stats: SupportStats | null = null;
-    editing: {row: FeedbackRow; status: string; note: string} | null = null;
-    saving = false;
-    editError: string | null = null;
-
-    constructor(public override service: FeedbackGridService, public override activatedRoute: ActivatedRoute,
-                private api: OrgAdminApiService, private events: OrgAdminGridEvents, private alerts: AlertService) {
-        super(activatedRoute, service);
-        this.gridOptions.header = {...this.gridOptions.header, add: false, edit: true, delete: false};
-        this.gridOptions.columnDefs = [
-            {headerName: 'Feedback', field: 'message', cellTemplate: FeedbackMessageCell},
-            {headerName: 'Area', field: 'module'},
-            {headerName: 'From', field: 'userName'},
-            {headerName: 'Status', field: 'status'},
-            {headerName: 'When', field: 'createdAt', cellTemplate: FullDateFormatCell}
-        ];
-    }
-
-    get errorText() { return this.errorMsg ? errorMessageOf(this.errorMsg, 'The feedback could not be loaded.') : null; }
-
-    ngOnInit() {
-        this.api.supportStats().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({next: s => this.stats = s, error: () => {}});
-        this.events.actions$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(a => { if (a.action === 'open') { this.actionCb(a.row); } });
-        this.populateGrid();
-    }
-
-    applyFilter() {
-        this.coreState.skip = 0;
-        this.coreState.page = 1;
-        this.populateGrid();
-    }
-
-    actionCb(row: FeedbackRow) {
-        this.editError = null;
-        this.editing = {row, status: row.status === 'New' ? 'Reviewed' : row.status, note: row.reviewNote ?? ''};
-    }
-
-    save() {
-        const e = this.editing;
-        if (!e) { return; }
-        this.saving = true;
-        this.api.reviewFeedback(e.row.id, e.status, e.note.trim() || null).pipe(finalize(() => this.saving = false), takeUntilDestroyed(this.destroyRef)).subscribe({
-            next: () => { this.alerts.showMessage('Saved', 'Feedback updated.', MessageSeverity.success); this.editing = null; this.populateGrid(); },
-            error: err => this.editError = errorMessageOf(err, 'The feedback could not be updated.')
-        });
-    }
 }

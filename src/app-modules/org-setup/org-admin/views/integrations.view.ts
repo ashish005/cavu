@@ -2,12 +2,12 @@ import {Component, DestroyRef, EventEmitter, Input, OnInit, Output, inject} from
 import {ActivatedRoute, Router} from "@angular/router";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {finalize} from "rxjs";
-import {AlertService, FullDateFormatCell, MessageSeverity, ViewExtender} from "@app-global";
+import {AlertService, FullDateFormatCell, MessageSeverity, ViewExtender, OrgAdminGridEvents, errorMessageOf} from "@app-global";
 import {
     INTEGRATION_PAGES, IntegrationCatalog, IntegrationCategory, IntegrationDto, IntegrationField, IntegrationLogQueryOptions, IntegrationLogRes,
     IntegrationLogRow, IntegrationProvider, IntegrationQueryOptions, IntegrationRes, IntegrationRow, IntegrationTestRes
 } from "../domains/org-admin.models";
-import {IntegrationGridService, IntegrationLogGridService, OrgAdminApiService, OrgAdminGridEvents, errorMessageOf} from "../services/org-admin-api.service";
+import {IntegrationGridService, IntegrationLogGridService, OrgAdminApiService} from "../services/org-admin-api.service";
 import {
     IntegrationActionsCell, IntegrationHealthCell, IntegrationLogActionsCell, IntegrationLogStatusCell, IntegrationNameCell
 } from "../grid-cells/org-admin-cells";
