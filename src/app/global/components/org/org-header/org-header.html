@@ -171,7 +171,6 @@
                     <div class="dropdown-header text-muted text-sm">Support & Help</div>
                     <a class="dropdown-item text-truncate" [routerLink]="['support', 'ticket']" title="Support Tickets">Support Tickets</a>
                     <a class="dropdown-item text-truncate" [routerLink]="['support', 'feedback']" title="Feedback">Feedback</a>
-                    <a class="dropdown-item text-truncate" [routerLink]="['support', 'faq']" title="FAQ">FAQ</a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" (click)="logout()" *ngIf="isAuthenticated$ | async"><i class="fa fa-power-off px-1"></i>Sign Out</a>
                 </div>

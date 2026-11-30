@@ -6,13 +6,12 @@ import {
     AlertService,
     FullDateFormatCell,
     MessageSeverity,
-    SupportApiService,
     SupportLookups,
     TicketAttachment,
     TicketDetail,
     ViewExtender,
     supportErrorOf,
-    errorMessageOf, OrgAdminGridEvents
+    errorMessageOf, OrgAdminGridEvents, SupportApiService
 } from "@app-global";
 import {SupportTicketRow, SupportTicketQueryOptions} from "../domains/support.domain";
 import {SupportTicketGridService} from "../services/support-ticket.service";
@@ -51,6 +50,7 @@ export class OrgSupportTicketsView extends ViewExtender<SupportTicketRow> implem
     constructor(public override service: SupportTicketGridService, public override activatedRoute: ActivatedRoute,
                 private api: ServiceRequestAPIResolver, private support: SupportApiService, private events: OrgAdminGridEvents, private alerts: AlertService) {
         super(activatedRoute, service);
+        this.lookups = api.masterType;
         this.gridOptions.header = {...this.gridOptions.header, add: false, edit: true, delete: false};
         this.gridOptions.columnDefs = [
             {headerName: 'Ticket', field: 'subject', cellTemplate: TicketSubjectCell},
@@ -64,7 +64,7 @@ export class OrgSupportTicketsView extends ViewExtender<SupportTicketRow> implem
     get errorText() { return this.errorMsg ? errorMessageOf(this.errorMsg, 'The tickets could not be loaded.') : null; }
 
     ngOnInit() {
-        this.support.lookups().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({next: l => this.lookups = l, error: () => {}});
+        //this.support.lookups().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({next: l => this.lookups = l, error: () => {}});
         this.loadStats();
         this.events.actions$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(a => {
             if (a.action === 'open') { this.actionCb(a.row); }

@@ -1,10 +1,9 @@
 import {Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {ACTION_ENUM} from "@app-global";
+import {ACTION_ENUM, BusinessAPIResolver} from "@app-global";
 import {BusinessHostConfig} from "../domains/business-host.serializer";
 import {environment} from "@app-environments";
 import {BusinessService} from "../services/business.service";
-import {BusinessAPIResolver} from "../services/api.resolver";
 
 @Component({
   templateUrl: 'templates/create-edit-business.html',

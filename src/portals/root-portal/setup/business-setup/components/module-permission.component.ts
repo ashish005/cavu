@@ -2,8 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild}
 import {ModulePermission, ModulePermissionQueryOptions} from "../domains/module-permission.serializer";
 import {AbstractControl, FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {ModulePermissionService} from "../services/module-permission.service";
-import {BusinessAPIResolver} from "../services/api.resolver";
-import {Software, SoftwarePlanLookup} from "../domains/lookup.serializer";
+import {BusinessAPIResolver} from "@app-global";
 
 @Component({
   templateUrl: './templates/org-module-permission.html',
@@ -16,8 +15,8 @@ export class OrgModulePermissionComponent implements OnInit {
   customForm: FormGroup;
   submitted: boolean = false;
 
-  software: Software;
-  plan: SoftwarePlanLookup;
+  software: any;
+  plan: any;
   @Output() onOk: EventEmitter<any>= new EventEmitter<any>();
   @Output() onCancel: EventEmitter<any>= new EventEmitter<any>();
   constructor(public fb: FormBuilder, private permissionService: ModulePermissionService, private apiResolver: BusinessAPIResolver){
@@ -73,7 +72,7 @@ export class OrgModulePermissionComponent implements OnInit {
     this.getModulesByLicense(null);
   }
 
-  getModulesByLicenseChange(plan: SoftwarePlanLookup){
+  getModulesByLicenseChange(plan: any){
     this.getModulesByLicense(plan);
   }
 

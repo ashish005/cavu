@@ -10,6 +10,7 @@ export const Referrals: Array<any> = [
 
 export enum ORG_SECTOR
 {
+    COMPANY_SETUP = "company",
     ROOT_SETUP_ORG = "root_setup_org",
     EDUCATION = "education",
     REAL_ESTATE = "real_estate",

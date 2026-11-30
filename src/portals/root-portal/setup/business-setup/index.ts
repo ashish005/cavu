@@ -1,10 +1,8 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
 import {RouterModule} from "@angular/router";
-import {GlobalModule} from "@app-global";
-import {BusinessAPIResolver} from "./services/api.resolver";
+import {BusinessAPIResolver, GlobalModule} from "@app-global";
 import {BusinessManageView} from "./views/business-manage.view";
-import {TrialBusinessView} from "./views/trial.view";
 import {BUSINESS_COMPONENT} from "./components";
 import {BUSINESS_SERVICES} from "./services";
 import {ReactiveFormsModule} from "@angular/forms";
@@ -17,14 +15,13 @@ import {ReactiveFormsModule} from "@angular/forms";
                 path: '', resolve: { items: BusinessAPIResolver },
                 children: [
                     { path: '', pathMatch: 'full', redirectTo:'list' },
-                    { path: 'list', component: BusinessManageView },
-                    {path: 'trial', component: TrialBusinessView, data: { title: 'Free Trial - EnRator | Start Your Journey' }},
+                    { path: 'list', component: BusinessManageView }
                 ]
             }
         ]),
         GlobalModule
     ],
     providers: [ BUSINESS_SERVICES ],
-    declarations: [BusinessManageView, TrialBusinessView, ...BUSINESS_COMPONENT]
+    declarations: [BusinessManageView, ...BUSINESS_COMPONENT]
 })
 export class BusinessModule {}

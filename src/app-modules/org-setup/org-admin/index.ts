@@ -88,7 +88,7 @@ function legacyRedirects(map: Record<string, string>, fallback: string): Routes 
                     // Profile, settings, branding, features, roles, members, integrations (tenant API v1/org-admin).
                     {
                         path: '',
-                        loadChildren: () => import('./org-admin/org-admin.module').then(m => m.OrgAdminModule)
+                        loadChildren: () => import('./org-admin.module').then(m => m.OrgAdminModule)
                     }
                 ]
             }
@@ -98,5 +98,5 @@ function legacyRedirects(map: Record<string, string>, fallback: string): Routes 
     declarations: [Layout]
 })
 
-export class OrgIdentitySetupModule {
+export class OrgSetupManagerModule {
 }

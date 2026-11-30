@@ -1,8 +1,8 @@
 import {Component, OnDestroy} from "@angular/core";
-import {ASIDE_CLASS, ASIDE_SIZE, SharedService, DynamicComponent} from "@app-global";
+import {ASIDE_CLASS, ASIDE_SIZE, SharedService, DynamicComponent, AlertService, MessageSeverity} from "@app-global";
 import {OrgModulePermissionComponent} from "./module-permission.component";
 import {OrgBranchesComponent} from "./org-branches.component";
-import {OrgBranchService} from "../services/business.service";
+import {BusinessService, OrgBranchService} from "../services/business.service";
 import {Observable, Subscription} from "rxjs";
 
 @Component({
@@ -58,10 +58,30 @@ export class HostNamesCell extends DynamicComponent {}
     </button>
     <button class="btn btn-xs btn-icon" title="Module Permission" (click)="showPermissionPopup(context)">
         <i class="fa fa-shield-alt"></i>
+    </button>
+    <button class="btn btn-xs btn-icon" title="Activate" (click)="activateOrg(context)" [disabled]="activating">
+        <i *ngIf="activating" class="fa fa-circle-o-notch fa-spin"></i>
+        <i *ngIf="!activating" class="fa fa-play"></i>
     </button>`
 })
 export class BusinessActionsCell extends DynamicComponent {
-    constructor(private sharedService: SharedService) { super(); }
+    activating = false;
+    constructor(private sharedService: SharedService, private alertService: AlertService, private service: BusinessService) { super(); }
+
+    activateOrg(data: any) {
+        this.activating = true;
+        const req = { orgBranchId: data.orgUnitId };
+        this.service.activatOwner(data.id, req).subscribe({
+            next: (resp: any) => {
+                this.activating = false;
+                this.alertService.showMessage('Success', resp.message || 'Organization activated successfully', MessageSeverity.success);
+            },
+            error: (err) => {
+                this.activating = false;
+                this.alertService.showMessage('Error', 'Failed to activate organization', MessageSeverity.error);
+            }
+        });
+    }
 
     showBranchesPopup(data: any) {
         const popup = {

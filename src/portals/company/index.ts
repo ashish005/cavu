@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import {CommonModule} from "@angular/common"
 import {RouterModule, ROUTES} from "@angular/router";
 import {
-  AppSetupService
+  AppSetupService, ORG_SECTOR
 } from "@app-global";
 
 export const companyRoutesFactory = (setupService: AppSetupService) => {
@@ -16,6 +16,15 @@ export const companyRoutesFactory = (setupService: AppSetupService) => {
       }
     ];
   }*/
+  debugger
+  if(ORG_SECTOR.COMPANY_SETUP === sectorMasterType){
+    return [
+      {
+        path: '',
+        loadChildren: () => import('app-modules/org-setup/trial').then(m => m.OrgTrialModule)
+      }
+    ];
+  }
   return [
     {
       path: '',

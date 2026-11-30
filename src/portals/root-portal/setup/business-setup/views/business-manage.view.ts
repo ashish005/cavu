@@ -1,9 +1,12 @@
 import {Component, Directive, Injectable, Injector, Input, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {BusinessActionsCell, BusinessCell, HostNamesCell} from "../components/grid.cell.component";
 import {ActivatedRoute} from "@angular/router";
-import {DateFormatCell, ASIDE_CLASS, ASIDE_SIZE, ViewExtender, GridUISwitchCellComponent} from "@app-global";
+import {
+    ViewExtender,
+    GridUISwitchCellComponent,
+    BusinessAPIResolver
+} from "@app-global";
 import {Business, BusinessQueryOptions} from "../domains/business.serializer";
-import {BusinessAPIResolver} from "../services/api.resolver";
 import {BusinessService} from "../services/business.service";
 
 @Component({
@@ -44,7 +47,7 @@ export class BusinessManageView extends ViewExtender<Business> implements OnInit
             id: row.id,
             data: row
         };
-        this.apiResolver.showBusinessCEPopup(inputData, { text: `Edit Org Unit`, desc: `Setup Business` }, ()=>{
+        this.service.showBusinessCEPopup(inputData, { text: `Edit Org Unit`, desc: `Setup Business` }, ()=>{
             this.refreshGrid();
         });
     }
@@ -54,7 +57,7 @@ export class BusinessManageView extends ViewExtender<Business> implements OnInit
             id: null,
             data: null
         };
-        this.apiResolver.showBusinessCEPopup(inputData, { text: `New Business`, desc: `Setup Business` }, ()=>{
+        this.service.showBusinessCEPopup(inputData, { text: `New Business`, desc: `Setup Business` }, ()=>{
             this.refreshGrid();
         });
     }

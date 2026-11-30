@@ -17,21 +17,21 @@ export class ServiceRequestAPIResolver extends OrgResourceService<ServiceRequest
       submit: { text:'Submit', 'loadingText': 'Submitting' }
     }
   };
-  constructor(public override injector: Injector) { super(injector, 'support/lookups', new ServiceRequestLookupSerializer()); }
+  constructor(public override injector: Injector) { super(injector, 'v1/support', new ServiceRequestLookupSerializer()); }
 
   resolve(route: ActivatedRouteSnapshot) {
-    const success = (results) => { this.masterType = results['data']; };
+    const success = (results) => { debugger; this.masterType = results['data']; };
     const failure = (err: any) => {};
-    const setup = super.read(super.apiVersion);
+    const setup = super.read('lookups');
     return super.performRouteResolver(route.data, setup, success, failure);
   }
 
   supportStats() {
-    return this.httpClient.get(`${this.baseSectorAPIUrl}/v1/support/stats`, this.requestHeaders).pipe(
+    return this.httpClient.get(`${this.viewUrl}/stats`, this.requestHeaders).pipe(
         map(r => unwrap<SupportStats>(r)), catchError(e => this.handleError(e, () => this.supportStats())));
   }
   reviewFeedback(id: string, status: string, reviewNote: string | null) {
-    return this.httpClient.put(`${this.baseSectorAPIUrl}/v1/support/feedback/${id}`, {status, reviewNote}, this.requestHeaders).pipe(
+    return this.httpClient.put(`${this.viewUrl}/feedback/${id}`, {status, reviewNote}, this.requestHeaders).pipe(
         map(r => unwrap<FeedbackRow>(r)), catchError(e => this.handleError(e, () => this.reviewFeedback(id, status, reviewNote))));
   }
 }

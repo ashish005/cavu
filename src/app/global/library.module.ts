@@ -37,6 +37,7 @@ import {ScrollingModule} from "@angular/cdk/scrolling";
 import {NgxGraphModule} from "@swimlane/ngx-graph";
 import {ADMIN_LAYOUTS} from "./layouts";
 import {FileUploadManagerModule} from "./components/file-uploader";
+import {BusinessAPIResolver} from "./services/business-lookup.service";
 
 const COMMON_MODULE = [
     CdkTableModule, CdkTreeModule, DragDropModule,
@@ -75,7 +76,7 @@ function getBaseUrl() { return document.getElementsByTagName('base')[0].href; }
     ],
     providers: [
       GLOBAL_PIPES,
-      PopupService, SharedService, CoreProcessFactory,
+      PopupService, SharedService, CoreProcessFactory, BusinessAPIResolver,
         { provide: TitleStrategy, useClass: AppTitleService },
         { provide: UrlSerializer, useClass: LowerCaseUrlSerializer },
         { provide: ErrorHandler, useClass: AppErrorHandler },

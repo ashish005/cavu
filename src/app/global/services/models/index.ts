@@ -1,3 +1,5 @@
+export {BusinessLookup} from "./business-lookup.serializer";
+
 export {OrgLookup, LookupVoucherType} from "./org-lookup.serializer";
 
 export {AppSetup, OrgConfigOptions, OrgOptions} from "./app-setup.serializer";

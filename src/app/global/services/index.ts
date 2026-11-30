@@ -1,3 +1,5 @@
+export {BusinessAPIResolver} from "./business-lookup.service";
+
 export {UtcLocalTimeService, TimeOutputFormat } from "./utc-local-time.service";
 
 export {OrgOptions} from "./models/app-setup.serializer";

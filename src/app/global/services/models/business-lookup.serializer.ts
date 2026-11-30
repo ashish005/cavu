@@ -1,4 +1,4 @@
-import {CoreResource} from "@app-global";
+import {CoreResource} from "./core-resource";
 
 class Country{
   id: number;
@@ -29,7 +29,7 @@ class BusinessTypeLookup {
   }
 }
 
-export class SoftwarePlanLookup {
+class SoftwarePlanLookup {
     id: any;
     softwareId: number;
     name: string;
@@ -44,8 +44,7 @@ export class SoftwarePlanLookup {
         this.masterType = masterType;
     }
 }
-
-export class Software {
+class Software {
     id: number;
     name: string;
     code: string;
@@ -90,7 +89,6 @@ export class BusinessLookup extends CoreResource{
       return plan;
   }
 }
-
 
 export class BusinessLookupSerializer {
   fromJson(json: any): BusinessLookup {

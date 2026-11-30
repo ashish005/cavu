@@ -1,22 +1,24 @@
-import {Component, Injectable, OnInit} from '@angular/core';
+import {Component, Injectable, Injector, OnInit} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {catchError, Observable, pairwise, startWith, tap} from "rxjs";
-import {BusinessAPIResolver} from "../services/api.resolver";
-import {BusinessService} from "../services/business.service";
+import {catchError, map, Observable, pairwise, startWith, tap} from "rxjs";
+import {CoreEndpointBase, BusinessAPIResolver, AlertService, MessageSeverity, unwrap} from "@app-global";
+
 
 @Component({
   templateUrl: './templates/trial.html',
   standalone: false
 })
-export class TrialBusinessView implements OnInit {
+export class TrialBusinessView extends CoreEndpointBase implements OnInit {
     customForm: FormGroup;
     submitted: boolean = false;
     businessTypes: Array<any> = [];
+    activating = false;
+
+    private get url() { return `${this.baseSectorAPIUrl}/v1/appSetup`; }
 
     successResp: any;
-    constructor(private formBuilder: FormBuilder,
-                private businessService: BusinessService,
-                public apiResolver: BusinessAPIResolver) {
+    constructor(private formBuilder: FormBuilder, public apiResolver: BusinessAPIResolver, public override injector: Injector) {
+        super(injector);
         this.customForm = this.formBuilder.group({
             name: [null, Validators.required],
             address: [null, Validators.required],
@@ -116,6 +118,31 @@ export class TrialBusinessView implements OnInit {
         // TrialTenantReq expects ownerUserName, not userName
         formValues.ownerUserName = formValues.userName;
         delete formValues.userName;
-        this.businessService.create(formValues).subscribe(performAction, failure);
+        this.trialRegister(formValues).subscribe(performAction, failure);
+    }
+
+    public trialRegister(item: any): Observable<any> {
+        return this.httpClient.post(`${this.url}/trialRegister`, item)
+            .pipe(
+                tap(data => data),
+                catchError(error => error)
+            );
+    }
+
+    activateOrg() {
+        if (!this.successResp?.data?.tenantId) return;
+        this.activating = true;
+        const req = { orgBranchId: this.successResp.data.orgBranchId };
+        this.httpClient.post(`${this.url}/${this.successResp.data.tenantId}/activate`, req).subscribe({
+            next: (resp: any) => {
+                this.activating = false;
+                this.alertService.showMessage('Success', resp.message || 'Organization activated successfully', MessageSeverity.success);
+                window.location.href = this.successResp.data.url;
+            },
+            error: (err) => {
+                this.activating = false;
+                this.alertService.showMessage('Error', 'Failed to activate organization', MessageSeverity.error);
+            }
+        });
     }
 }
