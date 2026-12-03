@@ -132,8 +132,10 @@ export class TrialBusinessView extends CoreEndpointBase implements OnInit {
     activateOrg() {
         if (!this.successResp?.data?.tenantId) return;
         this.activating = true;
-        const req = { orgBranchId: this.successResp.data.orgBranchId };
-        this.httpClient.post(`${this.url}/${this.successResp.data.tenantId}/activate`, req).subscribe({
+        const { tenantId, orgUnitId } = this.successResp?.data;
+        const req = { tenantId: tenantId, orgId: orgUnitId };
+
+        this.httpClient.post(`${this.url}/${tenantId}/activate`, req).subscribe({
             next: (resp: any) => {
                 this.activating = false;
                 this.alertService.showMessage('Success', resp.message || 'Organization activated successfully', MessageSeverity.success);

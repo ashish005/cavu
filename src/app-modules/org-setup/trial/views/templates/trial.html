@@ -208,10 +208,13 @@
                         <small class="text-muted">Please change this after first login</small>
                     </div>
                 </div>
-                <button (click)="activateOrg()" [disabled]="activating" class="access-btn">
+                <a [attr.href]="successResp.data.url" class="access-btn">
+                    Access Your Account <i class="fa fa-arrow-right ms-2"></i>
+                </a>
+                <!--<button (click)="activateOrg()" [disabled]="activating" class="access-btn">
                     <i *ngIf="activating" class='fa fa-circle-o-notch fa-spin me-2'></i>
                     {{ activating ? 'Activating...' : 'Access Your Account' }} <i class="fa fa-arrow-right ms-2"></i>
-                </button>
+                </button>-->
             </div>
         </div>
     </div>

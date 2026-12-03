@@ -16,7 +16,6 @@ export const companyRoutesFactory = (setupService: AppSetupService) => {
       }
     ];
   }*/
-  debugger
   if(ORG_SECTOR.COMPANY_SETUP === sectorMasterType){
     return [
       {

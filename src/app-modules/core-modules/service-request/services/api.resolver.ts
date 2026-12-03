@@ -20,7 +20,7 @@ export class ServiceRequestAPIResolver extends OrgResourceService<ServiceRequest
   constructor(public override injector: Injector) { super(injector, 'v1/support', new ServiceRequestLookupSerializer()); }
 
   resolve(route: ActivatedRouteSnapshot) {
-    const success = (results) => { debugger; this.masterType = results['data']; };
+    const success = (results) => { this.masterType = results['data']; };
     const failure = (err: any) => {};
     const setup = super.read('lookups');
     return super.performRouteResolver(route.data, setup, success, failure);
