@@ -1,7 +1,14 @@
 import { Injectable } from '@angular/core';
 import { TitleStrategy, RouterStateSnapshot } from '@angular/router';
 import { Title } from '@angular/platform-browser';
-import {StringHelper} from "./helpers";
+import {GridCellAction, StringHelper} from "./helpers";
+import {Subject} from "rxjs";
+
+@Injectable()
+export class OrgAdminGridEvents {
+    readonly actions$ = new Subject<GridCellAction>();
+    emit(action: string, row: any) { this.actions$.next({action, row}); }
+}
 
 @Injectable()
 export class AppTitleService extends TitleStrategy {

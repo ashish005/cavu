@@ -11,7 +11,6 @@ import {TicketConversationService} from "./services/conversation-ticket.service"
 import {ReactiveFormsModule, FormsModule} from "@angular/forms";
 import {OrgSupportTicketsView} from "./views/ticket-view";
 import {OrgFeedbackView} from "./views/feedback-view";
-import {OrgAdminGridEvents} from "@app-global";
 
 
 @NgModule({
@@ -20,7 +19,7 @@ import {OrgAdminGridEvents} from "@app-global";
         RouterModule.forChild(Sr_Routes),
         GlobalModule
     ],
-    providers: [ServiceRequestAPIResolver, SupportTicketGridService, FeedbackGridService, TicketConversationService, OrgAdminGridEvents],
+    providers: [ServiceRequestAPIResolver, SupportTicketGridService, FeedbackGridService, TicketConversationService],
     declarations: [SR_VIEWS, SR_COMPONENTS, OrgSupportTicketsView, OrgFeedbackView]
 })
 

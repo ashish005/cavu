@@ -1,6 +1,9 @@
 import { SetupLayout } from "./layouts";
 import { moduleGuard } from "./services/orgwise/entitlement/module.guard";
 import {Route, Routes} from "@angular/router";
+import {Injectable} from "@angular/core";
+import {Subject} from "rxjs";
+import {GridCellAction} from "./helpers";
 export * from "./layouts";
 export {CoreProcessFactory} from "./pluginFactory";
 export * from "./modules/entity-workflow";
@@ -21,7 +24,7 @@ export { PopupService } from "./popup-module/popup.service";
 
 export * from "./modules";
 
-export { AppTitleService } from "./app-title.service";
+export { AppTitleService, OrgAdminGridEvents } from "./app-title.service";
 export { SharedService } from "./shared.service";
 
 /** Old admin finance URLs (accounting, reports, trxn-setup, tax-management) → the matching finance workspace page. */

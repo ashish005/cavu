@@ -18,7 +18,7 @@ import {NgbModule, NgbPopoverModule, NgbTooltipModule} from "@ng-bootstrap/ng-bo
 import {ToastaModule} from "ngx-toasta";
 
 import {GLOBAL_PIPES} from "./pipes";
-import {AppTitleService} from "./app-title.service";
+import {AppTitleService, OrgAdminGridEvents} from "./app-title.service";
 import {UtilHelper} from "./helpers";
 import {PopupService} from "./popup-module";
 
@@ -75,7 +75,7 @@ function getBaseUrl() { return document.getElementsByTagName('base')[0].href; }
       GLOBAL_COMPONENTS, GLOBAL_DIRECTIVES, GLOBAL_PIPES, DEPENDENT_MODULES
     ],
     providers: [
-      GLOBAL_PIPES,
+      GLOBAL_PIPES, OrgAdminGridEvents,
       PopupService, SharedService, CoreProcessFactory, BusinessAPIResolver,
         { provide: TitleStrategy, useClass: AppTitleService },
         { provide: UrlSerializer, useClass: LowerCaseUrlSerializer },

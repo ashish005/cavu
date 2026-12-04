@@ -1,6 +1,3 @@
-import {Injectable} from "@angular/core";
-import {Subject} from "rxjs";
-
 export * from "./calc-helper";
 export * from "./date-helper";
 export * from "./func-helper";
@@ -22,9 +19,3 @@ export const unwrap = <T>(resp: any): T => {
 
 /** A button pressed inside a grid cell (org-grid has no output for cells, so cells report here and the view listens). */
 export interface GridCellAction { action: string; row: any; }
-
-@Injectable()
-export class OrgAdminGridEvents {
-    readonly actions$ = new Subject<GridCellAction>();
-    emit(action: string, row: any) { this.actions$.next({action, row}); }
-}
