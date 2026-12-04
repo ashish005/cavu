@@ -16,8 +16,8 @@ export class BusinessService extends OrgResourceService<Business>{
     );
   }
 
-    public activatOwner(orgId: string, body): Observable<any> {
-        return this.httpClient.post(`${this.viewUrl}/${orgId}/activate`, body, this.requestHeaders);
+    public activatOwner(orgId: string): Observable<any> {
+        return this.httpClient.post(`${this.viewUrl}/${orgId}/activate`, {}, this.requestHeaders);
     }
 
   showBusinessCEPopup(inputData: any, popupHeader: any, cb){

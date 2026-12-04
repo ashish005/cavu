@@ -70,8 +70,7 @@ export class BusinessActionsCell extends DynamicComponent {
 
     activateOrg(data: any) {
         this.activating = true;
-        const req = { tenantId: data.id, orgId: data.orgUnitId };
-        this.service.activatOwner(data.id, req).subscribe({
+        this.service.activatOwner(data.id).subscribe({
             next: (resp: any) => {
                 this.activating = false;
                 this.alertService.showMessage('Success', resp.message || 'Organization activated successfully', MessageSeverity.success);
