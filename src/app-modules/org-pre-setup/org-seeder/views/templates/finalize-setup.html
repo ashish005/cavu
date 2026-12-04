@@ -72,8 +72,6 @@
                                 </div>
                                 <div class="summary-details">
                                     <small class="text-muted">
-                                        Master: {{ seedConfig.applyMasterSeed ? 'Yes' : 'No' }} |
-                                        Demo: {{ seedConfig.applyDemoSeed ? 'Yes' : 'No' }}
                                         <span *ngIf="seedConfig.queuedAt"> | Queued {{ seedConfig.queuedAt | date:'short' }}</span>
                                     </small>
                                     <seed-status *ngIf="!seedSkipped && branch"

@@ -80,7 +80,6 @@ export  class ConfigLookup {
         this.timeZones = (timeZones || []).map(r => new SchedulerTimeZoneLookup(r));
     }
 
-    hasValidOrgSetup=(): boolean=> ((this.currencies || []).length >0 && (this.languages || []).length > 0);
     getCurrencyById=(id)=> (this.currencies || []).find(r => r.id == id);
     getLanguageById=(id)=> (this.languages || []).find(r => r.id == id);
 }

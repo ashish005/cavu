@@ -135,7 +135,6 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
     }
 
     get lookupError(): string | null { return this.apiResolver.loadError; }
-    get hasLookups(): boolean { return this.orgLookup?.hasValidOrgSetup(); }
 
     ngOnInit() {
         const saved = this.wizardService.state.orgConfig;

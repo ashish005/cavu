@@ -89,7 +89,7 @@ export class AppSetupService {
             if (message) { this.alertService.showMessage('Setup not finished', message, MessageSeverity.error); }
         };
 
-        this.applySeed(branchId, true, false).pipe(
+        this.applySeed(branchId, false).pipe(
             switchMap(() => timer(0, 3000).pipe(take(200))),
             switchMap(() => this.seedStatus(branchId)),
             takeWhile((s: any) => !AppSetupService.SEED_DONE.includes(s?.status), true),
@@ -111,16 +111,13 @@ export class AppSetupService {
 
     public synchBranch(){
         const branch = this.appSetup?.getDefaultHeadBranch();
-        if (branch && !this.appSetup.hasOrgBranchSeededSetup(branch) && !branch.syncInitiated) {
+        if (branch && !branch.syncInitiated) {
             this.onFinalizeSetup(branch);
         }
     }
 
-    seederOrgBranchAsync = (orgBranchId) => this.applySeed(orgBranchId, true, false);
-    seederOrgBranchDemo = (orgBranchId) => this.applySeed(orgBranchId, true, true);
-
-    private applySeed(orgBranchId: string, master: boolean, demo: boolean): Observable<any> {
-        const reqBody = {orgId: this.appSetup?.id, orgBranchId, applyMasterSeed: master, applyDemoSeed: demo};
+    private applySeed(orgBranchId: string, demo: boolean): Observable<any> {
+        const reqBody = {orgId: this.appSetup?.id, orgBranchId, applyDemoSeed: demo};
         return this.httpClient.post(`${this.baseSectorAPIUrl}/v1/seed/tenant`, reqBody).pipe(
             map((r: any) => { if (r?.isSuccess === false) { throw {error: r}; } return r; })
         );

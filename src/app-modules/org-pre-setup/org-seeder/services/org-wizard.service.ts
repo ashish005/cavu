@@ -21,8 +21,6 @@ export interface WizardState {
     orgConfig: any;
     branchId: string | null;
     seedConfig: {
-        applyMasterSeed: boolean;
-        applyDemoSeed: boolean;
         queuedAt: string | null;
     };
 }
@@ -114,7 +112,7 @@ export class OrgWizardService {
             isCompleted: false,
             orgConfig: null,
             branchId: null,
-            seedConfig: {applyMasterSeed: true, applyDemoSeed: false, queuedAt: null}
+            seedConfig: {queuedAt: null}
         };
     }
 

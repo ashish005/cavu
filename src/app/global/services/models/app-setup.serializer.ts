@@ -170,7 +170,7 @@ export class OrgConfigOptions {
         this.isConfigured = isConfigured;
     }
 
-    public hasValidConfig =(): boolean=> this.isConfigured && Boolean((this.currencyCode && this.cultureCode && this.timeZone));
+    public hasValidConfig =(): boolean=> this.isConfigured;
 }
 
 class Org {
@@ -387,8 +387,6 @@ export class AppSetup extends Org {
   getDefaultHeadBranch=() => (this.branches || []).find((r: OrgBranch) => r.isHeadBranch);
   getActiveBranchById=(branchId: any) => (this.branches || []).find((r: OrgBranch) => r.id == branchId);
   hasValidOrgSetup=()=>(Boolean(this.countryId) && this.orgConfig?.hasValidConfig());
-
-  hasOrgBranchSeededSetup=(branch)=>(Boolean(branch.isMasterSeedApplied) && this.orgConfig?.hasValidConfig());
 }
 export class AppSetupSerializer {
   fromJson(json: any): AppSetup { return new AppSetup(json); }

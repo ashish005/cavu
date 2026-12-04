@@ -31,7 +31,6 @@
                 </span>
             </ng-container>
             <small class="text-muted d-block" *ngIf="!isCompleted && !notRequested">
-                Master: {{ status.applyMasterSeed ? 'Yes' : 'No' }} · Demo: {{ status.applyDemoSeed ? 'Yes' : 'No' }}
                 <span *ngIf="status.requestedAt"> · Requested {{ status.requestedAt | date:'short' }}</span>
             </small>
         </div>

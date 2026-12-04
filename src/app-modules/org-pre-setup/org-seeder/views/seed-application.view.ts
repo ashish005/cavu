@@ -33,7 +33,6 @@ export class SeedApplicationView implements OnInit {
         private route: ActivatedRoute
     ) {
         this.customForm = this.fb.group({
-            applyMasterSeed: [true],
             applyDemoSeed: [false]
         });
     }
@@ -57,21 +56,20 @@ export class SeedApplicationView implements OnInit {
     get canSkip(): boolean { return !this.submitting && !this.queuedAt && !this.inProgress && !this.isSeeded; }
 
     get hasSelection(): boolean {
-        const {applyMasterSeed, applyDemoSeed} = this.customForm.value;
-        return !!(applyMasterSeed || applyDemoSeed);
+        const {applyDemoSeed} = this.customForm.value;
+        return !!(applyDemoSeed);
     }
 
     get demoWithoutMaster(): boolean {
-        const {applyMasterSeed, applyDemoSeed} = this.customForm.value;
-        return !!applyDemoSeed && !applyMasterSeed;
+        const {applyDemoSeed} = this.customForm.value;
+        return !!applyDemoSeed;
     }
 
     ngOnInit() {
-        const {applyMasterSeed, applyDemoSeed} = this.wizardService.state.seedConfig;
-        this.customForm.patchValue({applyMasterSeed, applyDemoSeed});
+        this.customForm.patchValue({applyDemoSeed: false});
     }
 
-    toggle(control: 'applyMasterSeed' | 'applyDemoSeed') {
+    toggle(control: 'applyDemoSeed') {
         if (this.submitting) { return; }
         const c = this.customForm.get(control)!;
         c.setValue(!c.value);
@@ -82,7 +80,7 @@ export class SeedApplicationView implements OnInit {
         // Branch was already seeded (e.g. during registration): nothing left to do in this step.
         if (status.status === 'Completed' && !this.stepDone) {
             this.wizardService.complete('seed', {
-                seedConfig: {applyMasterSeed: status.applyMasterSeed, applyDemoSeed: status.applyDemoSeed, queuedAt: status.requestedAt}
+                seedConfig: {queuedAt: status.requestedAt}
             });
         }
     }
@@ -97,16 +95,16 @@ export class SeedApplicationView implements OnInit {
             return;
         }
 
-        const {applyMasterSeed, applyDemoSeed} = this.customForm.value;
+        const {applyDemoSeed} = this.customForm.value;
         this.submitting = true;
         this.errorMessage = null;
 
-        this.service.queueTenantSeed({orgId, orgBranchId: branch.id, applyMasterSeed: !!applyMasterSeed, applyDemoSeed: !!applyDemoSeed})
+        this.service.queueTenantSeed({orgId, orgBranchId: branch.id, applyDemoSeed: !!applyDemoSeed})
             .pipe(finalize(() => this.submitting = false))
             .subscribe({
                 next: () => {
                     this.wizardService.complete('seed', {
-                        seedConfig: {applyMasterSeed: !!applyMasterSeed, applyDemoSeed: !!applyDemoSeed, queuedAt: new Date().toISOString()}
+                        seedConfig: {applyDemoSeed: !!applyDemoSeed, queuedAt: new Date().toISOString()}
                     });
                     this.alertService.showMessage('Seed data', 'Seed request queued. Progress is shown below.', MessageSeverity.success);
                     this.statusView?.restart();
@@ -124,7 +122,7 @@ export class SeedApplicationView implements OnInit {
     skipStep() {
         if (!this.canSkip) { return; }
         this.wizardService.skip('seed', {
-            seedConfig: {applyMasterSeed: false, applyDemoSeed: false, queuedAt: null}
+            seedConfig: {applyDemoSeed: false, queuedAt: null}
         });
         this.wizardService.goNext('seed', this.route);
     }

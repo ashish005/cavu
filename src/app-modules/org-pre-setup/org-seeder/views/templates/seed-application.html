@@ -33,26 +33,6 @@
             <div class="box-body">
                 <form [formGroup]="customForm" (ngSubmit)="onSubmit()">
                     <div class="row">
-                        <div class="col-md-6">
-                            <div class="seed-option-card"
-                                 role="checkbox" tabindex="0"
-                                 [attr.aria-checked]="customForm.value.applyMasterSeed"
-                                 [ngClass]="{'selected': customForm.value.applyMasterSeed}"
-                                 (click)="toggle('applyMasterSeed')"
-                                 (keydown.space)="$event.preventDefault(); toggle('applyMasterSeed')">
-                                <div class="seed-icon"><i class="fa fa-database fa-3x"></i></div>
-                                <div class="seed-content">
-                                    <h5>Master Seed <span class="badge badge-primary">Recommended</span></h5>
-                                    <p class="text-muted">
-                                        Essential master data: account groups, user types, permissions and system configuration.
-                                    </p>
-                                    <div class="seed-checkbox">
-                                        <i class="fa" [ngClass]="customForm.value.applyMasterSeed ? 'fa-check-square-o' : 'fa-square-o'"></i>
-                                        Apply Master Seed
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
                         <div class="col-md-6">
                             <div class="seed-option-card"

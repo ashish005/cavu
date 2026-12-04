@@ -6,7 +6,6 @@ import {OrgSetting, OrgSettingSerializer} from "../domains/org-setting.serialize
 export interface TenantSeedRequest {
     orgId: string;
     orgBranchId: string;
-    applyMasterSeed: boolean;
     applyDemoSeed: boolean;
 }
 
@@ -15,8 +14,6 @@ export type SeedStatus = 'Pending' | 'Queued' | 'Processing' | 'Completed' | 'Fa
 export interface BranchSeedStatus {
     orgBranchId: string;
     status: SeedStatus;
-    applyMasterSeed: boolean;
-    applyDemoSeed: boolean;
     attemptCount: number;
     requestedAt: string | null;
     completedAt: string | null;
