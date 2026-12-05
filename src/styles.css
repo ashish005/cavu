@@ -15170,3 +15170,93 @@ ul.steppedprogress li:first-child:after {
 }
 
 .nav-stacked .nav > li > a { padding: 0px !important; }
+/* ============================================
+   ORG SETUP WIZARD - LIGHT THEME DESIGN SYSTEM
+   ============================================ */
+
+:root {
+  /* Primary Colors - Elegant Indigo */
+  --wizard-primary: #6366f1;
+  --wizard-primary-dark: #4f46e5;
+  --wizard-primary-light: #818cf8;
+  --wizard-primary-bg: rgba(99, 102, 241, 0.08);
+  
+  /* Success Colors - Elegant Emerald */
+  --wizard-success: #10b981;
+  --wizard-success-dark: #059669;
+  --wizard-success-light: #34d399;
+  --wizard-success-bg: rgba(16, 185, 129, 0.08);
+  
+  /* Warning Colors - Elegant Amber */
+  --wizard-warning: #f59e0b;
+  --wizard-warning-dark: #d97706;
+  --wizard-warning-light: #fbbf24;
+  --wizard-warning-bg: rgba(245, 158, 11, 0.08);
+  
+  /* Danger Colors - Elegant Rose */
+  --wizard-danger: #f43f5e;
+  --wizard-danger-dark: #e11d48;
+  --wizard-danger-light: #fb7185;
+  --wizard-danger-bg: rgba(244, 63, 94, 0.08);
+  
+  /* Info Colors - Elegant Sky */
+  --wizard-info: #0ea5e9;
+  --wizard-info-dark: #0284c7;
+  --wizard-info-light: #38bdf8;
+  --wizard-info-bg: rgba(14, 165, 233, 0.08);
+  
+  /* Neutral Colors - Light Theme */
+  --wizard-bg: #f8fafc;
+  --wizard-surface: #ffffff;
+  --wizard-border: #e2e8f0;
+  --wizard-border-dark: #cbd5e1;
+  --wizard-text: #1e293b;
+  --wizard-text-muted: #64748b;
+  --wizard-text-light: #94a3b8;
+  
+  /* Shadows - Subtle & Elegant */
+  --wizard-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --wizard-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --wizard-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --wizard-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --wizard-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Spacing */
+  --wizard-space-xs: 0.25rem;
+  --wizard-space-sm: 0.5rem;
+  --wizard-space-md: 1rem;
+  --wizard-space-lg: 1.5rem;
+  --wizard-space-xl: 2rem;
+  --wizard-space-2xl: 3rem;
+  
+  /* Border Radius - More Rounded */
+  --wizard-radius-sm: 0.375rem;
+  --wizard-radius: 0.5rem;
+  --wizard-radius-md: 0.75rem;
+  --wizard-radius-lg: 1rem;
+  --wizard-radius-xl: 1.5rem;
+  --wizard-radius-full: 9999px;
+  
+  /* Transitions */
+  --wizard-transition-fast: 150ms ease;
+  --wizard-transition: 200ms ease;
+  --wizard-transition-slow: 300ms ease;
+  
+  /* Typography */
+  --wizard-font-size-xs: 0.75rem;
+  --wizard-font-size-sm: 0.875rem;
+  --wizard-font-size-base: 1rem;
+  --wizard-font-size-lg: 1.125rem;
+  --wizard-font-size-xl: 1.25rem;
+  --wizard-font-size-2xl: 1.5rem;
+  --wizard-font-size-3xl: 1.875rem;
+  
+  /* Z-Index */
+  --wizard-z-dropdown: 1000;
+  --wizard-z-sticky: 1020;
+  --wizard-z-fixed: 1030;
+  --wizard-z-modal-backdrop: 1040;
+  --wizard-z-modal: 1050;
+  --wizard-z-popover: 1060;
+  --wizard-z-tooltip: 1070;
+}

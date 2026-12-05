@@ -1,4 +1,4 @@
-import {Component, DestroyRef, OnInit, TemplateRef, ViewChild, inject} from '@angular/core';
+import {Component, DestroyRef, OnInit, TemplateRef, ViewChild, ViewEncapsulation, inject} from '@angular/core';
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators} from "@angular/forms";
 import {ActivatedRoute} from "@angular/router";
@@ -7,7 +7,8 @@ import {OrgSetupAPIResolver} from "../services/api.resolver";
 import {OrgSettingService, errorMessageOf} from "../services/org-setting.service";
 import {ConfigLookup} from "../domains/lookup.serializer";
 import {AlertService, AppSetup, AppSetupService, MessageSeverity} from "@app-global";
-import {OrgWizardService} from "../services/org-wizard.service";
+import {OrgConfigData, OrgWizardService} from "../services/org-wizard.service";
+import {OrgConfigSetupRequest} from "../services/org-setting.service";
 
 /** "9:5" | "09:05" | "09:05:00" -> "09:05:00" (the API binds these to TimeSpan). */
 const toTimeSpan = (value: string | null, fallback: string): string => {
@@ -109,6 +110,7 @@ class OrgConfigInfoForm {
     selector: 'org-config',
     templateUrl: './templates/org-config.html',
     styleUrls: ['./templates/wizard-steps.css'],
+    encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })
 export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
@@ -117,6 +119,7 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
     orgSetup: AppSetup;
     orgLookup: ConfigLookup;
     errorMessage: string | null = null;
+    loading = false;
 
     private destroyRef = inject(DestroyRef);
 
@@ -136,6 +139,10 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
 
     get lookupError(): string | null { return this.apiResolver.loadError; }
 
+    get hasLookups(): boolean {
+        return this.orgLookup?.languages?.length > 0 && this.orgLookup?.currencies?.length > 0;
+    }
+
     ngOnInit() {
         const saved = this.wizardService.state.orgConfig;
         const {orgConfig} = this.orgSetup;
@@ -152,7 +159,7 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
 
     onSubmit(form: FormGroup) {
         form.markAllAsTouched();
-        if (form.invalid || this.submitted) { return; }
+        if (form.invalid || this.submitted || this.loading) { return; }
 
         const raw: any = form.getRawValue();
         if (raw.id == null) {
@@ -160,7 +167,7 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
             return;
         }
 
-        const data = {
+        const data: OrgConfigSetupRequest = {
             languageId: Number(raw.languageId),
             currencyId: Number(raw.currencyId),
             timeZone: raw.timeZone,
@@ -174,9 +181,13 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
         };
 
         this.submitted = true;
+        this.loading = true;
         this.errorMessage = null;
         this.service.updateUnitConfigSetup(raw.id, data)
-            .pipe(finalize(() => this.submitted = false))
+            .pipe(finalize(() => {
+                this.submitted = false;
+                this.loading = false;
+            }))
             .subscribe({
                 next: () => {
                     const language = this.orgLookup.getLanguageById(data.languageId);
@@ -189,13 +200,13 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
                         isConfigured: true
                     });
 
-                    this.wizardService.complete('config', {
-                        orgConfig: {
-                            ...raw,
-                            languageName: language?.name,
-                            currencyName: currency ? `${currency.name} (${currency.currencyCode})` : null
-                        }
-                    });
+                    const orgConfigData: OrgConfigData = {
+                        ...raw,
+                        languageName: language?.name,
+                        currencyName: currency ? `${currency.name} (${currency.currencyCode})` : null
+                    };
+
+                    this.wizardService.complete('config', { orgConfig: orgConfigData });
                     this.wizardService.goNext('config', this.route);
                 },
                 error: (err) => {

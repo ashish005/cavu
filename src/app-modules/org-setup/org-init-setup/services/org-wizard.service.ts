@@ -18,11 +18,27 @@ export interface WizardState {
     currentStep: WizardStepKey;
     status: Record<WizardStepKey, WizardStepStatus>;
     isCompleted: boolean;
-    orgConfig: any;
+    orgConfig: OrgConfigData | null;
     branchId: string | null;
     seedConfig: {
         queuedAt: string | null;
+        applyDemoSeed?: boolean;
     };
+}
+
+export interface OrgConfigData {
+    languageId?: number;
+    currencyId?: number;
+    timeZone?: string;
+    ofcStartTime?: string;
+    ofcEndTime?: string;
+    startWeekDay?: number;
+    fyStartDay?: number;
+    fyStartMonth?: number;
+    dateFormat?: string;
+    dateSeparator?: string;
+    languageName?: string;
+    currencyName?: string;
 }
 
 export const WIZARD_STEPS: ReadonlyArray<WizardStep> = [
@@ -85,12 +101,49 @@ export class OrgWizardService {
 
     /** Navigates to a sibling step. `from` is the ActivatedRoute of a step view, or of the layout when `fromLayout`. */
     goTo(key: WizardStepKey, from: ActivatedRoute, fromLayout = false) {
+        if (!this.isAccessible(key)) {
+            console.warn(`Attempted to navigate to inaccessible step: ${key}`);
+            return Promise.resolve(false);
+        }
         return this.router.navigate([fromLayout ? key : `../${key}`], {relativeTo: from});
     }
 
     goNext(current: WizardStepKey, from: ActivatedRoute) {
         const next = this.nextOf(current);
         return next ? this.goTo(next, from) : Promise.resolve(false);
+    }
+
+    goPrevious(current: WizardStepKey, from: ActivatedRoute) {
+        const prev = this.previousOf(current);
+        return prev ? this.goTo(prev, from) : Promise.resolve(false);
+    }
+
+    /** Resets the wizard state to initial values and clears storage. */
+    reset() {
+        this.stateSubject.next(this.initialState());
+        this.clearStorage();
+    }
+
+    /** Gets the list of completed steps for progress display. */
+    getCompletedSteps(): WizardStepKey[] {
+        return this.steps.filter(s => this.isDone(s.key)).map(s => s.key);
+    }
+
+    /** Gets the number of steps that can be skipped. */
+    getSkippableSteps(): WizardStepKey[] {
+        return this.steps.filter(s => s.optional && !this.isDone(s.key)).map(s => s.key);
+    }
+
+    /** Validates that all required steps are completed. */
+    validateRequiredSteps(): boolean {
+        return this.steps
+            .filter(s => !s.optional)
+            .every(s => this.isDone(s.key));
+    }
+
+    /** Gets the next required step that is not completed. */
+    getNextRequiredStep(): WizardStepKey | null {
+        return this.steps.find(s => !s.optional && !this.isDone(s.key))?.key ?? null;
     }
 
     private markStep(key: WizardStepKey, status: WizardStepStatus, patch: Partial<WizardState>) {
@@ -124,10 +177,33 @@ export class OrgWizardService {
         try {
             const raw = sessionStorage.getItem(this.storageKey);
             if (!raw) { return null; }
+
             const saved = JSON.parse(raw) as WizardState;
             const base = this.initialState();
-            return {...base, ...saved, status: {...base.status, ...saved.status}};
-        } catch {
+
+            // Validate and merge state
+            const restored: WizardState = {
+                ...base,
+                ...saved,
+                status: {...base.status, ...saved.status},
+                seedConfig: {
+                    queuedAt: saved.seedConfig?.queuedAt ?? null,
+                    applyDemoSeed: saved.seedConfig?.applyDemoSeed ?? false
+                },
+                orgConfig: saved.orgConfig ?? null,
+                branchId: saved.branchId ?? null
+            };
+
+            // If wizard was marked as completed, don't restore it
+            if (restored.isCompleted) {
+                this.clearStorage();
+                return null;
+            }
+
+            return restored;
+        } catch (err) {
+            console.warn('Failed to restore wizard state:', err);
+            this.clearStorage();
             return null;
         }
     }

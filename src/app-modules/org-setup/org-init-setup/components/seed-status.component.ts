@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ViewEncapsulation} from '@angular/core';
 import {EMPTY, Subject, catchError, switchMap, takeUntil, takeWhile, timer} from "rxjs";
 import {BranchSeedStatus, OrgSettingService, SeedStatus, errorMessageOf} from "../services/org-setting.service";
 
@@ -20,6 +20,7 @@ const STAGES: ReadonlyArray<{key: SeedStatus; label: string}> = [
     selector: 'seed-status',
     templateUrl: './templates/seed-status.html',
     styleUrls: ['./templates/seed-status.css'],
+    encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })
 export class SeedStatusComponent implements OnChanges, OnDestroy {

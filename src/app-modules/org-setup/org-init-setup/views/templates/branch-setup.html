@@ -5,13 +5,23 @@
             <p class="text-muted">Choose the branch to initialise. Seed data and user roles are applied to this branch.</p>
         </div>
 
-        <div *ngIf="branches.length === 0" class="alert alert-danger" role="alert">
-            <i class="fa fa-exclamation-triangle"></i>
+        <!-- Loading State -->
+        <div *ngIf="loading" class="loading-skeleton" style="height: 300px; margin-bottom: var(--wizard-space-lg);"></div>
+
+        <!-- Error State -->
+        <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            <i class="fa fa-times-circle" aria-hidden="true"></i> {{ errorMessage }}
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && branches.length === 0" class="alert alert-danger" role="alert">
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
             <strong>No branch found for this organization.</strong>
             A head branch is created during registration; please contact support before continuing.
         </div>
 
-        <div class="row" *ngIf="branches.length > 0">
+        <!-- Branch Selection -->
+        <div class="row" *ngIf="!loading && branches.length > 0">
             <div class="col-md-5">
                 <div class="box">
                     <div class="box-header"><h4>Branches ({{ branches.length }})</h4></div>
@@ -26,7 +36,7 @@
                              (keydown.enter)="select(branch)"
                              (keydown.space)="$event.preventDefault(); select(branch)">
                             <div class="branch-name">
-                                <i class="fa" [ngClass]="branch.id === selectedBranchId ? 'fa-dot-circle-o' : 'fa-circle-o'"></i>
+                                <i class="fa" [ngClass]="branch.id === selectedBranchId ? 'fa-dot-circle-o' : 'fa-circle-o'" aria-hidden="true"></i>
                                 {{ branch.name }}
                                 <span *ngIf="branch.isHeadBranch" class="badge badge-primary">Head</span>
                             </div>
@@ -52,7 +62,7 @@
                             <dt class="col-sm-4">Head branch</dt><dd class="col-sm-8">{{ b.isHeadBranch ? 'Yes' : 'No' }}</dd>
                         </dl>
                         <p class="text-muted small mt-3 mb-0">
-                            <i class="fa fa-info-circle"></i>
+                            <i class="fa fa-info-circle" aria-hidden="true"></i>
                             Branch details can be edited from the administration panel once setup is complete.
                         </p>
                     </div>
@@ -60,12 +70,13 @@
             </div>
         </div>
 
-        <div class="form-actions">
+        <div class="form-actions" *ngIf="!loading && branches.length > 0">
             <button type="button"
                     class="btn btn-primary"
                     [disabled]="!selectedBranch"
-                    (click)="onContinue()">
-                Continue with {{ selectedBranch?.name || 'branch' }} <i class="fa fa-arrow-right"></i>
+                    (click)="onContinue()"
+                    aria-label="Continue with selected branch">
+                Continue with {{ selectedBranch?.name || 'branch' }} <i class="fa fa-arrow-right" aria-hidden="true"></i>
             </button>
         </div>
     </div>

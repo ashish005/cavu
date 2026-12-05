@@ -7,6 +7,7 @@
             </p>
         </div>
 
+        <!-- Seed Status -->
         <div class="box" *ngIf="branch">
             <div class="box-header"><h4>Seed Status</h4></div>
             <div class="box-body py-0">
@@ -18,37 +19,40 @@
             </div>
         </div>
 
+        <!-- Error Message -->
         <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
-            <i class="fa fa-times-circle"></i> {{ errorMessage }}
+            <i class="fa fa-times-circle" aria-hidden="true"></i> {{ errorMessage }}
         </div>
 
+        <!-- Continue Button (when seeded) -->
         <div *ngIf="isSeeded" class="form-actions">
-            <button type="button" class="btn btn-success" (click)="continue()">
-                Continue <i class="fa fa-arrow-right"></i>
+            <button type="button" class="btn btn-success" (click)="continue()" aria-label="Continue to next step">
+                Continue <i class="fa fa-arrow-right" aria-hidden="true"></i>
             </button>
         </div>
 
+        <!-- Seed Options -->
         <div class="box" *ngIf="!isSeeded">
             <div class="box-header"><h4>Seed Options</h4></div>
             <div class="box-body">
                 <form [formGroup]="customForm" (ngSubmit)="onSubmit()">
                     <div class="row">
-
                         <div class="col-md-6">
                             <div class="seed-option-card"
                                  role="checkbox" tabindex="0"
                                  [attr.aria-checked]="customForm.value.applyDemoSeed"
                                  [ngClass]="{'selected': customForm.value.applyDemoSeed}"
                                  (click)="toggle('applyDemoSeed')"
-                                 (keydown.space)="$event.preventDefault(); toggle('applyDemoSeed')">
-                                <div class="seed-icon"><i class="fa fa-flask fa-3x"></i></div>
+                                 (keydown.space)="$event.preventDefault(); toggle('applyDemoSeed')"
+                                 aria-label="Apply demo seed data">
+                                <div class="seed-icon"><i class="fa fa-flask" aria-hidden="true"></i></div>
                                 <div class="seed-content">
                                     <h5>Demo Seed</h5>
                                     <p class="text-muted">
                                         Sample users, transactions and records for testing and training.
                                     </p>
                                     <div class="seed-checkbox">
-                                        <i class="fa" [ngClass]="customForm.value.applyDemoSeed ? 'fa-check-square-o' : 'fa-square-o'"></i>
+                                        <i class="fa" [ngClass]="customForm.value.applyDemoSeed ? 'fa-check-square-o' : 'fa-square-o'" aria-hidden="true"></i>
                                         Apply Demo Seed
                                     </div>
                                 </div>
@@ -56,31 +60,31 @@
                         </div>
                     </div>
 
-                    <div *ngIf="demoWithoutMaster" class="alert alert-warning mt-3">
-                        <i class="fa fa-exclamation-triangle"></i>
+                    <div *ngIf="demoWithoutMaster" class="alert alert-warning mt-3" role="alert">
+                        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
                         Demo data builds on master data. Only apply demo seed alone if master seed has already been applied to this branch.
                     </div>
 
-                    <div class="alert alert-info mt-3 mb-0">
-                        <i class="fa fa-info-circle"></i>
+                    <div class="alert alert-info mt-3 mb-0" role="alert">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i>
                         Seeding is queued and processed in the background; you can continue setup while it runs.
                         Avoid demo seed for production organizations.
                     </div>
 
                     <div class="form-actions">
                         <!-- Skipping after queueing would let Finalize mark the seed complete before the worker runs it. -->
-                        <button type="button" class="btn btn-secondary" *ngIf="canSkip" (click)="skipStep()">
+                        <button type="button" class="btn btn-secondary" *ngIf="canSkip" (click)="skipStep()" aria-label="Skip seed data step">
                             Skip
                         </button>
-                        <button type="submit" class="btn btn-primary" *ngIf="!inProgress" [disabled]="!canQueue">
-                            <i *ngIf="submitting" class='fa fa-circle-o-notch fa-spin'></i>
+                        <button type="submit" class="btn btn-primary" *ngIf="!inProgress" [disabled]="!canQueue" aria-label="Queue seed data">
+                            <i *ngIf="submitting" class='fa fa-circle-o-notch fa-spin' aria-hidden="true"></i>
                             {{ submitting ? 'Queuing...' : 'Queue Seed' }}
                         </button>
-                        <button type="button" class="btn btn-success" *ngIf="stepDone" (click)="continue()">
-                            Continue <i class="fa fa-arrow-right"></i>
+                        <button type="button" class="btn btn-success" *ngIf="stepDone" (click)="continue()" aria-label="Continue to next step">
+                            Continue <i class="fa fa-arrow-right" aria-hidden="true"></i>
                         </button>
                     </div>
-                    <small *ngIf="inProgress" class="text-muted d-block text-center mt-2">
+                    <small *ngIf="inProgress" class="text-muted d-block text-center mt-2" aria-live="polite">
                         Seeding runs in the background. You can continue while it finishes.
                     </small>
                     <small *ngIf="!hasSelection && !inProgress" class="text-muted d-block text-right mt-2">

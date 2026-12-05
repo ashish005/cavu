@@ -4,7 +4,16 @@ import {
 } from "@angular/router";
 import {Injectable, NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
-import {AppSetupService, OrgLookupService, GlobalModule, PreSetupLayout, CoreLayout, ORG_SECTOR} from "@app-global";
+import {
+  AppSetupService,
+  OrgLookupService,
+  GlobalModule,
+  PreSetupLayout,
+  CoreLayout,
+  ORG_SECTOR,
+  SetupLayout
+} from "@app-global";
+import {AuthService} from "@app-third-party";
 
 enum ORG_USER_TYPE {
   ROOT = "root",
@@ -17,38 +26,9 @@ enum ORG_USER_TYPE {
 };
 
 export const setupRoutesFactory = (setupService: AppSetupService) => {
-  const { license, sectorMasterType }= setupService.appSetup;
+  const { sectorMasterType }= setupService.appSetup;
+  debugger
   const userMasterType = ORG_USER_TYPE.EMPLOYEE;
-  if(ORG_SECTOR.ROOT_SETUP_ORG === sectorMasterType){
-    return [
-      {
-        path: '',
-        loadChildren: () => import('portals/root-portal/root-portal.module').then(m => m.RootPortalModule)
-      }
-    ];
-  }
-
-  const hasValidSetup = setupService.appSetup.hasValidOrgSetup();
-
-  if (!hasValidSetup) {
-    return [
-      {
-        path: '', component: PreSetupLayout,
-        loadChildren: () => import('app-modules/org-pre-setup').then(m => m.OrgCoreSetupModule)
-      }
-    ];
-  }
-
-  // Validity is decided by the backend (status, dates and grace days); an expired or suspended license lands on renewal.
-  if(!license?.isValidLicense){
-    const subscription = () => import('app-modules/admin-modules/org-subscription/index').then(m => m.OrgSubscriptionModule);
-    return [
-      // Same URLs as when licensed, so links from payment gateways (admin/subscription/payment-return) work either way.
-      { path: 'admin/subscription', component: PreSetupLayout, loadChildren: subscription },
-      { path: '', component: PreSetupLayout, loadChildren: subscription }
-    ];
-  }
-
     return [
         {
             path: '', resolve: {items: OrgLookupService}, component: CoreLayout,

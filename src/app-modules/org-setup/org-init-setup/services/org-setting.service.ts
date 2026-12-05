@@ -1,5 +1,5 @@
 import {Injectable, Injector} from "@angular/core";
-import {Observable, catchError, map} from "rxjs";
+import {Observable, catchError, map, retry, timer} from "rxjs";
 import {OrgResourceService} from "@app-global";
 import {OrgSetting, OrgSettingSerializer} from "../domains/org-setting.serializer";
 
@@ -21,6 +21,55 @@ export interface BranchSeedStatus {
     lastError: string | null;
 }
 
+export interface OrgSettingUpdateRequest {
+    [key: string]: any;
+}
+
+export interface OrgConfigSetupRequest {
+    languageId: number;
+    currencyId: number;
+    timeZone: string;
+    ofcStartTime: string;
+    ofcEndTime: string;
+    startWeekDay: number;
+    fyStartDay: number;
+    fyStartMonth: number;
+    dateFormat: string;
+    dateSeparator: string;
+}
+
+export interface OrgSettingUpdateResponse {
+    isSuccess: boolean;
+    message?: string;
+    data?: any;
+}
+
+export interface SeedQueueResponse {
+    isSuccess: boolean;
+    message?: string;
+    data?: {
+        orgBranchId: string;
+        status: SeedStatus;
+        queuedAt: string;
+    };
+}
+
+export interface SeedStatusResponse {
+    isSuccess: boolean;
+    message?: string;
+    data: BranchSeedStatus;
+}
+
+export interface SeedSuccessResponse {
+    isSuccess: boolean;
+    message?: string;
+    data?: {
+        orgBranchId: string;
+        status: SeedStatus;
+        completedAt: string;
+    };
+}
+
 /**
  * The APIs answer HTTP 200 with `isSuccess: false` on validation failures,
  * so a 200 alone does not mean the call worked.
@@ -39,33 +88,37 @@ export class OrgSettingService extends OrgResourceService<OrgSetting> {
         super(injector, 'v1/orgSetting', new OrgSettingSerializer());
     }
 
-    updateGeneralOrgConfig(unitConfigId: number, data: any): Observable<any> {
-        return this.httpClient.patch(`${this.viewUrl}/${unitConfigId}/general`, data, this.requestHeaders).pipe(
+    updateGeneralOrgConfig(unitConfigId: number, data: OrgSettingUpdateRequest): Observable<OrgSettingUpdateResponse> {
+        return this.httpClient.patch<OrgSettingUpdateResponse>(`${this.viewUrl}/${unitConfigId}/general`, data, this.requestHeaders).pipe(
             map(ensureSuccess),
+            retry({count: 2, delay: (error, retryCount) => timer(retryCount * 1000)}),
             catchError(error => this.handleError(error, () => this.updateGeneralOrgConfig(unitConfigId, data)))
         );
     }
 
-    updateUnitConfigSetup(unitConfigId: number, data: any): Observable<any> {
-        return this.httpClient.patch(`${this.viewUrl}/${unitConfigId}/setup`, data, this.requestHeaders).pipe(
+    updateUnitConfigSetup(unitConfigId: number, data: OrgConfigSetupRequest): Observable<OrgSettingUpdateResponse> {
+        return this.httpClient.patch<OrgSettingUpdateResponse>(`${this.viewUrl}/${unitConfigId}/setup`, data, this.requestHeaders).pipe(
             map(ensureSuccess),
+            retry({count: 2, delay: (error, retryCount) => timer(retryCount * 1000)}),
             catchError(error => this.handleError(error, () => this.updateUnitConfigSetup(unitConfigId, data)))
         );
     }
 
     /** Queues the branch for seeding; the worker applies it asynchronously. */
-    queueTenantSeed(req: TenantSeedRequest): Observable<any> {
-        return this.httpClient.post(`${this.baseSectorAPIUrl}/v1/seed/tenant`, req, this.requestHeaders).pipe(
+    queueTenantSeed(req: TenantSeedRequest): Observable<SeedQueueResponse> {
+        return this.httpClient.post<SeedQueueResponse>(`${this.baseSectorAPIUrl}/v1/seed/tenant`, req, this.requestHeaders).pipe(
             map(ensureSuccess),
+            retry({count: 2, delay: (error, retryCount) => timer(retryCount * 1000)}),
             catchError(error => this.handleError(error, () => this.queueTenantSeed(req)))
         );
     }
 
     /** Current seed state of a branch, as written by the API and the seed worker. */
     getSeedStatus(orgBranchId: string): Observable<BranchSeedStatus> {
-        return this.httpClient.get(`${this.baseSectorAPIUrl}/v1/seed/${orgBranchId}/status`, this.requestHeaders).pipe(
+        return this.httpClient.get<SeedStatusResponse>(`${this.baseSectorAPIUrl}/v1/seed/${orgBranchId}/status`, this.requestHeaders).pipe(
             map(ensureSuccess),
-            map((r: any) => r.data as BranchSeedStatus),
+            map((r: SeedStatusResponse) => r.data),
+            retry({count: 3, delay: (error, retryCount) => timer(retryCount * 2000)}),
             catchError(error => this.handleError(error, () => this.getSeedStatus(orgBranchId)))
         );
     }
@@ -74,9 +127,10 @@ export class OrgSettingService extends OrgResourceService<OrgSetting> {
      * Marks the branch seed as Completed. Only call this when seeding was skipped: the worker
      * only picks up `Pending` branches, so calling it after queueing would cancel the seed.
      */
-    markSeedSuccess(orgBranchId: string): Observable<any> {
-        return this.httpClient.put(`${this.baseSectorAPIUrl}/v1/seed/success`, {orgBranchId}, this.requestHeaders).pipe(
+    markSeedSuccess(orgBranchId: string): Observable<SeedSuccessResponse> {
+        return this.httpClient.put<SeedSuccessResponse>(`${this.baseSectorAPIUrl}/v1/seed/success`, {orgBranchId}, this.requestHeaders).pipe(
             map(ensureSuccess),
+            retry({count: 2, delay: (error, retryCount) => timer(retryCount * 1000)}),
             catchError(error => this.handleError(error, () => this.markSeedSuccess(orgBranchId)))
         );
     }

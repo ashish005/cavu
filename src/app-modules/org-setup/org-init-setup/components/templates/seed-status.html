@@ -1,19 +1,23 @@
 <div class="seed-status" aria-live="polite">
+    <!-- Loading State -->
     <div *ngIf="!status && !error" class="text-muted">
-        <i class="fa fa-circle-o-notch fa-spin"></i> Checking seed status...
+        <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i> Checking seed status...
     </div>
 
+    <!-- Status Display -->
     <ng-container *ngIf="status">
-        <ol class="seed-stages" *ngIf="!isFailed && !notRequested">
+        <!-- Progress Stages -->
+        <ol class="seed-stages" *ngIf="!isFailed && !notRequested" aria-label="Seed progress">
             <li *ngFor="let stage of stages; let i = index" [ngClass]="stageClass(i)">
                 <span class="dot">
-                    <i *ngIf="stageClass(i) === 'done'" class="fa fa-check"></i>
-                    <i *ngIf="stageClass(i) === 'active'" class="fa fa-circle-o-notch fa-spin"></i>
+                    <i *ngIf="stageClass(i) === 'done'" class="fa fa-check" aria-hidden="true"></i>
+                    <i *ngIf="stageClass(i) === 'active'" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i>
                 </span>
                 <span class="label">{{ stage.label }}</span>
             </li>
         </ol>
 
+        <!-- Status Text -->
         <div class="seed-status-text">
             <ng-container [ngSwitch]="status.status">
                 <span *ngSwitchCase="'Pending'">
@@ -23,11 +27,11 @@
                 <span *ngSwitchCase="'Queued'">Queued. Seeding starts shortly...</span>
                 <span *ngSwitchCase="'Processing'">Seeding in progress. This can take a few minutes.</span>
                 <span *ngSwitchCase="'Completed'" class="text-success">
-                    <i class="fa fa-check-circle"></i>
+                    <i class="fa fa-check-circle" aria-hidden="true"></i>
                     Seed data applied<span *ngIf="status.completedAt"> on {{ status.completedAt | date:'medium' }}</span>.
                 </span>
                 <span *ngSwitchCase="'Failed'" class="text-danger">
-                    <i class="fa fa-times-circle"></i> Seeding failed after {{ status.attemptCount }} attempt(s).
+                    <i class="fa fa-times-circle" aria-hidden="true"></i> Seeding failed after {{ status.attemptCount }} attempt(s).
                 </span>
             </ng-container>
             <small class="text-muted d-block" *ngIf="!isCompleted && !notRequested">
@@ -35,18 +39,21 @@
             </small>
         </div>
 
-        <div *ngIf="isFailed" class="alert alert-danger mt-2 mb-0">
+        <!-- Error Display -->
+        <div *ngIf="isFailed" class="alert alert-danger mt-2 mb-0" role="alert">
             <div *ngIf="status.lastError" class="seed-error">{{ status.lastError }}</div>
             <button *ngIf="allowRetry" type="button" class="btn btn-sm btn-danger mt-2"
-                    [disabled]="retrying" (click)="retry.emit()">
-                <i class="fa" [ngClass]="retrying ? 'fa-circle-o-notch fa-spin' : 'fa-refresh'"></i> Retry seeding
+                    [disabled]="retrying" (click)="retry.emit()"
+                    aria-label="Retry seeding">
+                <i class="fa" [ngClass]="retrying ? 'fa-circle-o-notch fa-spin' : 'fa-refresh'" aria-hidden="true"></i> Retry seeding
             </button>
         </div>
     </ng-container>
 
-    <div *ngIf="error" class="text-warning small mt-1">
-        <i class="fa fa-exclamation-triangle"></i> {{ error }}
+    <!-- Polling Error -->
+    <div *ngIf="error" class="text-warning small mt-1" role="alert">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> {{ error }}
         <span *ngIf="polling"> Retrying...</span>
-        <button *ngIf="!polling" type="button" class="btn btn-link btn-sm p-0" (click)="restart()">Check again</button>
+        <button *ngIf="!polling" type="button" class="btn btn-link btn-sm p-0" (click)="restart()" aria-label="Check seed status again">Check again</button>
     </div>
 </div>

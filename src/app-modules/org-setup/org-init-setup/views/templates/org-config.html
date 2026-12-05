@@ -1,0 +1,162 @@
+<div class="padding">
+    <div class="wizard-step-content">
+        <div class="step-header">
+            <h3>Organization Configuration</h3>
+            <p class="text-muted">Configure your organization's basic settings including language, currency, timezone, and operational parameters.</p>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="loading-skeleton" style="height: 400px; margin-bottom: var(--wizard-space-lg);"></div>
+
+        <!-- Lookup Error -->
+        <div *ngIf="lookupError || !hasLookups" class="alert alert-warning d-flex justify-content-between align-items-center" role="alert">
+            <span>
+                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                {{ lookupError || 'Language and currency lists are empty for this country.' }}
+            </span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="reloadLookups()" aria-label="Retry loading lookups">
+                <i class="fa fa-refresh" aria-hidden="true"></i> Retry
+            </button>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            <i class="fa fa-times-circle" aria-hidden="true"></i> {{ errorMessage }}
+        </div>
+
+        <!-- Form -->
+        <form class="d-flex flex-column flex" [formGroup]="customForm" (ngSubmit)="onSubmit(customForm)" *ngIf="!loading">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="box">
+                        <div class="box-header"><h4>Locale</h4></div>
+                        <div class="box-body py-0">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select-dropdown [items]="orgLookup.languages"
+                                                     title="Language *"
+                                                     (cb)="updateLanguageId($event)"
+                                                     [control]="formLanguageId"
+                                                     aria-label="Select language"></select-dropdown>
+                                    <small *ngIf="isInvalid('languageId')" class="text-danger" role="alert">Language is required.</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <select-dropdown [items]="orgLookup.currencies"
+                                                     title="Currency *"
+                                                     (cb)="updateCurrencyId($event)"
+                                                     [control]="formCurrencyId"
+                                                     aria-label="Select currency"></select-dropdown>
+                                    <small *ngIf="isInvalid('currencyId')" class="text-danger" role="alert">Currency is required.</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <select-dropdown [items]="orgLookup.timeZones"
+                                                     title="Time zone *"
+                                                     (cb)="updateTimeZone($event)"
+                                                     [control]="formTimeZone"
+                                                     aria-label="Select time zone"></select-dropdown>
+                                    <small *ngIf="isInvalid('timeZone')" class="text-danger" role="alert">Time zone is required.</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="md-form-group">
+                                        <select id="startWeekDay" class="md-input" formControlName="startWeekDay" aria-label="Select week start day">
+                                            <option *ngFor="let d of weekDays" [ngValue]="d.id">{{ d.name }}</option>
+                                        </select>
+                                        <label for="startWeekDay">Week starts on</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <select-dropdown [items]="dateFormatList"
+                                                     title="Date format"
+                                                     (cb)="updateDateFormat($event)"
+                                                     [control]="formDateFormat"
+                                                     aria-label="Select date format"></select-dropdown>
+                                </div>
+                                <div class="col-md-4">
+                                    <select-dropdown [items]="dateSeparatorList"
+                                                     title="Separator"
+                                                     (cb)="updateDateSeperator($event)"
+                                                     [control]="formDateSeperator"
+                                                     aria-label="Select date separator"></select-dropdown>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="md-form-group">
+                                        <div class="md-input text-muted" aria-live="polite">{{ formatInfo || '—' }}</div>
+                                        <label>Preview pattern</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="box">
+                                <div class="box-header"><h4>Financial Year</h4></div>
+                                <div class="box-body py-0">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="md-form-group">
+                                                <input id="fyStartDay" class="md-input" type="number" min="1" max="31"
+                                                       formControlName="fyStartDay" aria-label="Financial year start day">
+                                                <label for="fyStartDay">Start day</label>
+                                            </div>
+                                            <small *ngIf="isInvalid('fyStartDay')" class="text-danger" role="alert">Enter a day between 1 and 31.</small>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="md-form-group">
+                                                <select id="fyStartMonth" class="md-input" formControlName="fyStartMonth" aria-label="Financial year start month">
+                                                    <option *ngFor="let m of months" [ngValue]="m.id">{{ m.name }}</option>
+                                                </select>
+                                                <label for="fyStartMonth">Start month</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="box">
+                                <div class="box-header"><h4>Office Hours</h4></div>
+                                <div class="box-body py-0">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="md-form-group">
+                                                <input id="ofcStartTime" class="md-input" type="time" formControlName="ofcStartTime" aria-label="Office start time">
+                                                <label for="ofcStartTime">Start time</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="md-form-group">
+                                                <input id="ofcEndTime" class="md-input" type="time" formControlName="ofcEndTime" aria-label="Office end time">
+                                                <label for="ofcEndTime">End time</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <small *ngIf="customForm.hasError('officeHours')" class="text-danger d-block pb-2" role="alert">
+                                        End time must be after start time.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="submitted || !hasLookups" aria-label="Save configuration and continue">
+                    <i *ngIf="submitted" class='fa fa-circle-o-notch fa-spin' aria-hidden="true"></i>
+                    {{ submitted ? 'Saving...' : 'Save & Continue' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<ng-template #pageTitleTemplate>
+    <div class="no-shadow">
+        <h6 class="mb-0">Organization Configuration</h6>
+        <small class="float-left">Configure organization settings</small>
+    </div>
+</ng-template>
+<ng-template #actionTemplate></ng-template>

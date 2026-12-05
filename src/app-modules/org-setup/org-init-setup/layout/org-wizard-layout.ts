@@ -1,4 +1,4 @@
-import {Component, DestroyRef, TemplateRef, ViewChild, inject} from "@angular/core";
+import {Component, DestroyRef, TemplateRef, ViewChild, ViewEncapsulation, inject} from "@angular/core";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {ActivatedRoute} from "@angular/router";
 import {AppSetupService} from "@app-global";
@@ -7,7 +7,8 @@ import {OrgWizardService, WizardState, WizardStep, WizardStepKey} from "../servi
 @Component({
     standalone: false,
     templateUrl: "./templates/org-wizard-layout.html",
-    styleUrls: ["./templates/org-wizard-layout.css"]
+    styleUrls: ["./templates/org-wizard-layout.css"],
+    encapsulation: ViewEncapsulation.None
 })
 export class OrgWizardLayout {
     @ViewChild('actionTemplate', { static: true }) public actionTemplate: TemplateRef<any>;

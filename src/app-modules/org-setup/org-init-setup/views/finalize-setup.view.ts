@@ -1,4 +1,4 @@
-import {Component, DestroyRef, TemplateRef, ViewChild, inject} from '@angular/core';
+import {Component, DestroyRef, TemplateRef, ViewChild, ViewEncapsulation, inject} from '@angular/core';
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {ActivatedRoute} from "@angular/router";
 import {Observable, finalize, of} from "rxjs";
@@ -13,6 +13,7 @@ const APP_HOME = '/app';
     selector: 'finalize-setup',
     templateUrl: './templates/finalize-setup.html',
     styleUrls: ['./templates/wizard-steps.css'],
+    encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })
 export class FinalizeSetupView {

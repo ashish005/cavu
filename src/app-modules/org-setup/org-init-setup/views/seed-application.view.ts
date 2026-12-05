@@ -1,10 +1,10 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit, TemplateRef, ViewChild, ViewEncapsulation} from '@angular/core';
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {ActivatedRoute} from "@angular/router";
 import {finalize} from "rxjs";
 import {AlertService, AppSetupService, MessageSeverity} from "@app-global";
 import {OrgWizardService} from "../services/org-wizard.service";
-import {BranchSeedStatus, OrgSettingService, errorMessageOf} from "../services/org-setting.service";
+import {BranchSeedStatus, OrgSettingService, TenantSeedRequest, errorMessageOf} from "../services/org-setting.service";
 import {SeedStatusComponent} from "../components/seed-status.component";
 
 @Component({
@@ -12,6 +12,7 @@ import {SeedStatusComponent} from "../components/seed-status.component";
     selector: 'seed-application',
     templateUrl: './templates/seed-application.html',
     styleUrls: ['./templates/wizard-steps.css'],
+    encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })
 export class SeedApplicationView implements OnInit {

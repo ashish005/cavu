@@ -116,6 +116,13 @@ export class AppSetupService {
         }
     }
 
+    /**
+     * Queues master seed for a branch. Used by global filter to trigger seeding.
+     */
+    public seederOrgBranchAsync(orgBranchId: string): Observable<any> {
+        return this.applySeed(orgBranchId, false);
+    }
+
     private applySeed(orgBranchId: string, demo: boolean): Observable<any> {
         const reqBody = {orgId: this.appSetup?.id, orgBranchId, applyDemoSeed: demo};
         return this.httpClient.post(`${this.baseSectorAPIUrl}/v1/seed/tenant`, reqBody).pipe(
