@@ -15,7 +15,7 @@ export class LogoutCallbackView implements OnInit {
   ngOnInit(): void {
     // Post-logout cleanup: stop silent refresh, clear residual state, navigate home.
     try { this.oauthService.stopAutomaticRefresh(); } catch { /* ignore */ }
-    this.router.navigate(['/']);
+    this.router.navigate(['/home']);
   }
 }
 

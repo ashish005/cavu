@@ -32,7 +32,7 @@ export class OrgHeaderComponent implements OnInit {
 
     routeToSupportPortal = (path) => this.router.navigate(['support', path], {relativeTo: this.activatedRoute.parent});
     routeToPath = (path) => this.router.navigate([path], {relativeTo: this.activatedRoute.parent});
-    goBackToEmployeePortal = () => this.router.navigate(['app'], {relativeTo: this.activatedRoute.root});
+    goBackToEmployeePortal = () => this.router.navigate(['/'], {relativeTo: this.activatedRoute.root});
 
     routeToSetupPath = (path) => this.router.navigate(['admin', 'setup', path], {relativeTo: this.activatedRoute.parent});
     routeToModulePath = (path: string) => this.router.navigate(['app', 'admin', ...path.split('/')], {relativeTo: this.activatedRoute.root});
@@ -79,7 +79,6 @@ export class OrgHeaderComponent implements OnInit {
 export class OrgBasicHeaderComponent implements OnInit {
   isAuthenticated$: Observable<boolean>;
   appSetup!: AppSetup;
-  orgOptions!: any;
   orgLookup!: any;
   @Input() isAdminView: boolean = false;
   constructor(public injector: Injector, public appSetupService: AppSetupService,
@@ -91,14 +90,6 @@ export class OrgBasicHeaderComponent implements OnInit {
   ngOnInit() {
     this.appSetup = this.appSetupService.appSetup;
   }
-
-  routeToSupportPortal = (path) => this.router.navigate(['support', path], {relativeTo: this.activatedRoute.parent});
-  routeToPath = (path) => this.router.navigate([path], {relativeTo: this.activatedRoute.parent});
-  goBackToEmployeePortal = () => this.router.navigate(['app'], {relativeTo: this.activatedRoute.root});
-
-  routeToSetupPath = (path) => this.router.navigate(['admin', 'setup', path], {relativeTo: this.activatedRoute.parent});
-  routeToModulePath = (path: string) => this.router.navigate(['app', 'admin', ...path.split('/')], {relativeTo: this.activatedRoute.root});
-
   logout = () => this.authService.logout();
 
   get email(): string {
@@ -119,15 +110,4 @@ export class OrgBasicHeaderComponent implements OnInit {
     }
     return _name;
   }
-
-  routeToUrl=(path)=> this.router.navigate([path], {relativeTo: this.activatedRoute});
-
-  showBellPopup = () => this.support.open('bell');
-  createSupportTicket = () => this.support.open('report');
-  showSurveyPopup = () => this.support.open('feedback');
-  showGlobalFilterPopup = () => this.appSetupService.showGlobalFilterPopup();
-  updateLanguage = (lan) => null;
-  // updateAppSession = (session) => this.coreService.updateAppSession(session);
-  updateAppSession = (session) => null;
-  toggleThemeSwitcher = () => this.appSetupService.toggleThemeSwitcher();
 }

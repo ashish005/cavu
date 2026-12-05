@@ -16,7 +16,7 @@ export class SetupLayout{
 }
 
 @Component({
-    template: `<router-outlet></router-outlet><theme-setting *ngIf="isAuthenticated$ | async"></theme-setting>`,
+    template: `<router-outlet></router-outlet><theme-setting *ngIf="isAuthenticated$ | async"></theme-setting><ngx-toasta></ngx-toasta>`,
     styles: [`::ng-deep ng-component{ display: contents;}`],
     standalone: false
 })

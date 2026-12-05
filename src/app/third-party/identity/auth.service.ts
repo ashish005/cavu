@@ -296,6 +296,7 @@ export class AuthService {
   private claim(name: string): string { return (this.identityClaims as any)?.[name] ?? ''; }
   get userId(): string { return this.claim('sub') || '-'; }
   get orgId(): string { return this.claim('orgId'); }
+  get userType(): string { return this.claim('userType') || '-'; }
   get email(): string { return this.claim('email') || '-'; }
   get mobile(): string { return this.claim('mobile') || '-'; }
   get username(): string { return this.claim('preferred_username') || '--'; }
