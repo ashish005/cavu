@@ -1,5 +1,27 @@
 <div id="aside" class="app-aside fade nav-expand white light" style="display: none;" aria-hidden="true">
   <div class="sidenav modal-dialog dk white light" ui-class="dark">
+
+    <!-- Quick create: voucher types grouped by accounting scope -->
+    <div class="voucher-quick-create" *ngIf="hasVouchers">
+      <button type="button" class="voucher-toggle" [class.open]="voucherPanelOpen" (click)="toggleVoucherPanel()">
+        <i class="fa fa-plus-circle"></i>
+        <span class="hidden-folded d-inline">New Voucher</span>
+        <i class="fa fa-chevron-down voucher-caret"></i>
+      </button>
+      <div class="voucher-panel" *ngIf="voucherPanelOpen">
+        <div class="voucher-group" *ngFor="let group of voucherGroups">
+          <div class="voucher-group-label hidden-folded">{{ group.label }}</div>
+          <button type="button" class="voucher-item" *ngFor="let vt of group.items" (click)="onNewVoucherClick(vt)">
+            <span class="voucher-name">{{ vt.name }}</span>
+            <span class="voucher-tags">
+              <span class="voucher-tag tag-acc" *ngIf="vt.enableAccounting">ACC</span>
+              <span class="voucher-tag tag-inv" *ngIf="vt.enableInventory">INV</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="flex hide-scroll">
       <div class="scroll">
         <div class="nav-active-theme" data-nav="">
