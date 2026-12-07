@@ -1,7 +1,7 @@
 import {ChangeDetectorRef, Component, OnInit} from "@angular/core";
 import {ActivatedRoute, Router, RouterModule} from "@angular/router";
 import {CommonModule} from "@angular/common";
-import {AppPermissionService, GlobalModule} from "@app-global";
+import {AppPermissionService, buildEmployeeNav, GlobalModule} from "@app-global";
 
 @Component({
   templateUrl: './templates/layout.html',
@@ -9,41 +9,48 @@ import {AppPermissionService, GlobalModule} from "@app-global";
   imports: [CommonModule, GlobalModule, RouterModule]
 })
 export class MainLayout implements OnInit {
-    public navList: Array<any> = this.permService.getEmployeeNavList([
+    public navList: Array<any> = buildEmployeeNav(this.permService, [
         {
-            isFLatChildren: true, key: 'mainLayout.heading.main',
+            key: 'Main',
             children:[
-                { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'mainLayout.dashboard' }
+                { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'Dashboard' }
             ]
         },
         {
-            isFLatChildren: false, key: 'mainLayout.heading.vehicle',
+            key: 'Fleet & Contracts',
             children:[
-                { routeTo: ['vehicle'], icon:"fa fa-bell", key: 'vehicle' },
-                { routeTo: ['contractor'], icon:"fa fa-bell", key: 'Contractor' },
-                { routeTo: ['vehicle/payout'], icon:"fa fa-bell", key: 'Payout' },
-                { routeTo: ['contractor/payment'], icon:"fa fa-bell", key: 'Payment' }
+                { routeTo: ['vehicle'], icon:"fa fa-truck", key: 'Vehicles' },
+                { routeTo: ['contractor'], icon:"fa fa-users", key: 'Contractors' },
+                { routeTo: ['vehicle/payout'], icon:"fa fa-money", key: 'Vehicle Payouts' },
+                { routeTo: ['contractor/payment'], icon:"fa fa-credit-card", key: 'Contractor Payments' }
             ]
         },
         {
-            isFLatChildren: false, key: 'mainLayout.heading.vehicleInspection',
+            key: 'Maintenance',
             children:[
-                { routeTo: ['vehicle/inspection'], icon:"fa fa-bell", key: 'Inspection' }
+                { routeTo: ['vehicle/inspection'], icon:"fa fa-wrench", key: 'Inspections' }
             ]
         },
         {
-            isFLatChildren: false, key: 'mainLayout.heading.driver',
+            key: 'Drivers',
             children:[
-                { routeTo: ['driver'], icon:"fa fa-bell", key: 'driver' },
-                { routeTo: ['driver/payout'], icon:"fa fa-bell", key: 'driver_payout' },
-                { routeTo: ['driver/payment'], icon:"fa fa-bell", key: 'driver_payment' }
+                { routeTo: ['driver'], icon:"fa fa-id-card", key: 'Drivers' },
+                { routeTo: ['driver/payout'], icon:"fa fa-money", key: 'Driver Payouts' },
+                { routeTo: ['driver/payment'], icon:"fa fa-credit-card", key: 'Driver Payments' }
             ]
         },
         {
-            isFLatChildren: true, key: 'mainLayout.heading.booking',
+            key: 'Bookings',
             children:[
-                { routeTo: ['booking/rcpt'], icon:"fa fa-bell", key: 'booking_receipt' },
-                { routeTo: ['booking/tracker'], icon:"fa fa-bell", key: 'tracker' }
+                { routeTo: ['booking/rcpt'], icon:"fa fa-file-text-o", key: 'Booking Receipts' },
+                { routeTo: ['booking/tracker'], icon:"fa fa-location-arrow", key: 'Trip Tracker' }
+            ]
+        },
+        {
+            key: 'Payouts',
+            children:[
+                { routeTo: ['payout-plan', 'driver-plan'], icon:"fa fa-money", key: 'Driver Payout Plan' },
+                { routeTo: ['payout-plan', 'vehicle-plan'], icon:"fa fa-money", key: 'Vehicle Payout Plan' }
             ]
         }
     ]);
@@ -53,9 +60,7 @@ export class MainLayout implements OnInit {
     ngOnInit() {}
 
     onActivate(componentRef){}
-
     ngAfterContentChecked() { this.cdref.detectChanges(); }
 
     routeToUrl=(path)=> this.router.navigate([path], {relativeTo: this.activatedRoute});
-
 }

@@ -35,6 +35,7 @@ export interface RunPage { items: AgentRunRec[]; nextCursor?: number }
 export interface ApptPage { items: Appt[]; nextCursor?: number }
 export interface JobPage { items: Job[]; nextCursor?: number }
 export interface PagedResult<T> { items: T[]; page: number; pageSize: number; totalCount: number; totalPages: number; hasNext: boolean; hasPrevious: boolean }
+export interface SourceRecommendation { key: string; score: number; confidence: number; reason: string; matches: number; recommended: boolean }
 
 const base = `${(environment as any).leadUrl ?? 'http://localhost:5260'}/api/studio`;
 const parse = <T>(j: string): T => { try { return JSON.parse(j); } catch { return [] as any; } };
@@ -311,6 +312,94 @@ export class AiStudioService {
   listPresets(workspace?: string): Observable<any[]> { return this.http.get<any[]>(`${base}/presets${workspace ? `?workspace=${workspace}` : ''}`); }
   savePreset(name: string, query: any, workspace?: string): Observable<any> { return this.http.post(`${base}/presets`, { name, query, workspace }); }
   deletePreset(id: string): Observable<void> { return this.http.delete<void>(`${base}/presets/${id}`); }
+
+  // ── AI-powered source selection ─────────────────────────────────
+  analyzeQueryForSources(query: string, classification: string, geography: string): Observable<SourceRecommendation[]> {
+    // Simulate AI analysis - in production this would call an AI endpoint
+    return of(this.recommendSources(query, classification, geography));
+  }
+
+  private recommendSources(query: string, classification: string, geography: string): SourceRecommendation[] {
+    const q = query.toLowerCase();
+    const recommendations: SourceRecommendation[] = [];
+
+    // Analyze query intent and recommend relevant sources
+    const sourceMap: { [key: string]: { keywords: string[]; score: number; reason: string } } = {
+      'registry': {
+        keywords: ['company', 'business', 'corporate', 'filing', 'registration', 'incorporated', 'llc', 'corp'],
+        score: 0,
+        reason: 'Corporate filings and business registrations'
+      },
+      'web': {
+        keywords: ['website', 'tech', 'stack', 'technology', 'digital', 'online', 'platform', 'saas'],
+        score: 0,
+        reason: 'Web infrastructure and technology signals'
+      },
+      'job-boards': {
+        keywords: ['hiring', 'job', 'career', 'position', 'role', 'employer', 'recruiting', 'talent'],
+        score: 0,
+        reason: 'Job postings and hiring signals'
+      },
+      'directories': {
+        keywords: ['directory', 'listing', 'local', 'business', 'practice', 'clinic', 'professional'],
+        score: 0,
+        reason: 'Local business directories and listings'
+      },
+      'tenders': {
+        keywords: ['tender', 'rfp', 'procurement', 'government', 'municipal', 'enterprise', 'bid'],
+        score: 0,
+        reason: 'Public procurement and tender portals'
+      }
+    };
+
+    // Score each source based on keyword matches
+    Object.keys(sourceMap).forEach(key => {
+      const source = sourceMap[key];
+      let score = 0;
+      let matches = 0;
+
+      source.keywords.forEach(keyword => {
+        if (q.includes(keyword)) {
+          score += 10;
+          matches++;
+        }
+      });
+
+      // Bonus for classification match
+      if (classification.toLowerCase().includes('candidate') || classification.toLowerCase().includes('talent')) {
+        if (key === 'job-boards') score += 30;
+      }
+      if (classification.toLowerCase().includes('customer') || classification.toLowerCase().includes('client')) {
+        if (key === 'directories' || key === 'registry') score += 20;
+      }
+      if (classification.toLowerCase().includes('prospect') || classification.toLowerCase().includes('opportunity')) {
+        if (key === 'web' || key === 'registry') score += 15;
+      }
+
+      // Geography-based adjustments
+      if (geography !== 'Global' && geography !== '') {
+        if (key === 'directories') score += 10; // Local directories more relevant for specific regions
+      }
+
+      if (score > 0) {
+        recommendations.push({
+          key,
+          score,
+          confidence: Math.min(95, score + 20),
+          reason: source.reason,
+          matches,
+          recommended: score >= 15
+        });
+      }
+    });
+
+    // Sort by score and return top recommendations
+    return recommendations
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+  }
+
+  // ── bulk operations ─────────────────────────────────────────────
   bulkEntities(ids: string[], stage?: string, agentId?: string): Observable<{ updated: number }> {
     return this.http.post<{ updated: number }>(`${base}/entities/bulk`, { ids, stage, agentId });
   }

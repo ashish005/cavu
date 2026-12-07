@@ -16,5 +16,6 @@ export enum ORG_SECTOR
     REAL_ESTATE = "real_estate",
     HEALTH_CARE = "health_care",
     RETAIL = "retail",
-    TRANSPORTATION = "transportation"
+    TRANSPORTATION = "transportation",
+    LEAD_GENERATION = "lead_generation"
 };
