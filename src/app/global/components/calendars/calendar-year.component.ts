@@ -5,7 +5,6 @@ import {FormsModule} from "@angular/forms";
 @Component({
     selector: 'calendar-year',
     templateUrl: `./templates/calendar-year.html`,
-    styleUrls: [ './templates/calendar-year.css'],
     standalone: true,
     imports: [CommonModule, FormsModule, CalendarYearMonthDayComponent]
 })

@@ -45,30 +45,6 @@ export class AppearanceApiService extends CoreEndpointBase {
     selector: 'appearance-editor',
     standalone: true,
     imports: [CommonModule],
-    styles: [`
-        .ap-section { margin-bottom: 1.25rem; }
-        .ap-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin-bottom: .5rem; }
-        .ap-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-        .ap-mode { border: 2px solid rgba(120,130,140,.25); border-radius: 10px; padding: .4rem; cursor: pointer; background: transparent; color: inherit; text-align: center; }
-        .ap-mode.on { border-color: var(--ap-accent, #2196f3); }
-        .ap-mini { height: 54px; border-radius: 6px; overflow: hidden; display: flex; margin-bottom: .35rem; border: 1px solid rgba(120,130,140,.2); }
-        .ap-mini .side { width: 26%; } .ap-mini .main { flex: 1; padding: 6px; } .ap-mini .bar { height: 8px; border-radius: 3px; margin-bottom: 5px; }
-        .ap-mini .line { height: 5px; border-radius: 3px; margin-bottom: 4px; opacity: .5; }
-        .ap-styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .5rem; }
-        .ap-style { border: 2px solid transparent; border-radius: 10px; padding: .4rem .3rem; cursor: pointer; background: rgba(120,130,140,.06); color: inherit; font-size: .75rem; text-align: center; }
-        .ap-style.on { border-color: var(--ap-accent, #2196f3); }
-        .ap-dot { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto .3rem; position: relative; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
-        .ap-dot i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; }
-        .ap-seg { display: inline-flex; border: 1px solid rgba(120,130,140,.3); border-radius: 8px; overflow: hidden; }
-        .ap-seg button { border: 0; background: transparent; color: inherit; padding: .35rem .8rem; font-size: .85rem; cursor: pointer; }
-        .ap-seg button + button { border-left: 1px solid rgba(120,130,140,.3); }
-        .ap-seg button.on { background: var(--ap-accent, #2196f3); color: #fff; }
-        .ap-switch { display: flex; align-items: center; padding: .45rem 0; border-bottom: 1px solid rgba(120,130,140,.12); cursor: pointer; }
-        .ap-switch:last-child { border-bottom: 0; }
-        .ap-toggle { width: 34px; height: 20px; border-radius: 10px; background: rgba(120,130,140,.35); position: relative; flex: none; transition: background .15s; }
-        .ap-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
-        .ap-toggle.on { background: var(--ap-accent, #2196f3); } .ap-toggle.on::after { left: 16px; }
-    `],
     template: `
         <div [style.--ap-accent]="styleOf(value.style)?.swatch">
             <div class="ap-section">
@@ -91,10 +67,19 @@ export class AppearanceApiService extends CoreEndpointBase {
             <div class="ap-section">
                 <div class="ap-label">Colour style</div>
                 <div class="ap-styles">
-                    <button *ngFor="let s of styles" type="button" class="ap-style" [class.on]="value.style === s.code" (click)="set({style: s.code})" [title]="s.name">
-                        <div class="ap-dot" [style.background]="'linear-gradient(135deg, ' + s.swatch + ' 60%, ' + s.accent + ' 60%)'">
-                            <i *ngIf="value.style === s.code" class="fa fa-check"></i></div>
-                        {{ s.name }}
+                    <button *ngFor="let s of styles" type="button" class="ap-style" [class.on]="value.style === s.code" (click)="set({style: s.code})" [title]="s.name" [style.--ap-swatch]="s.swatch">
+                        <span class="ap-preview">
+                            <span class="ap-preview-bar"></span>
+                            <span class="ap-preview-body">
+                                <span class="ap-preview-side"></span>
+                                <span class="ap-preview-main">
+                                    <i class="ap-line" style="width: 75%"></i>
+                                    <i class="ap-line" style="width: 50%"></i>
+                                    <i class="ap-line" style="width: 62%"></i>
+                                </span>
+                            </span>
+                        </span>
+                        <span class="ap-style-name">{{ s.name }}<i *ngIf="value.style === s.code" class="fa fa-check ap-style-check"></i></span>
                     </button>
                 </div>
             </div>
@@ -212,7 +197,14 @@ export class AppearancePanelComponent implements OnInit {
         this.api.mine().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
             next: me => {
                 this.me = me;
-                if (me.catalog?.styles?.length) { this.themeManager.styles = me.catalog.styles; }
+                // The API catalog wins for names/swatches, but never strips a stylesheet
+                // href the frontend ships (e.g. an older API returns href:null for default).
+                if (me.catalog?.styles?.length) {
+                    this.themeManager.styles = me.catalog.styles.map(s => ({
+                        ...s,
+                        href: s.href ?? APPEARANCE_STYLES.find(b => b.code === s.code)?.href ?? null
+                    }));
+                }
                 if (me.catalog?.fonts?.length) { this.themeManager.fonts = me.catalog.fonts; }
                 this.themeManager.commit(me.theme);
                 this.draft = this.themeManager.normalise(me.theme);

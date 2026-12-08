@@ -6,7 +6,7 @@ import {ProductVariantService} from "../services/product.service";
 @Component({
     selector: '[variant-price-row-ce]',
     templateUrl: `./templates/variant-price-row-ce.html`,
-    //styles: [`:host { display: contents;}`],
+    //
   standalone: false
 })
 export class ProductVariantPriceRowCeComponent

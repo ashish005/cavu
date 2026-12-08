@@ -19,8 +19,7 @@ import {pairwise, startWith} from "rxjs";
 @Component({
     standalone: false,
   selector: 'file-upload-as',
-  templateUrl: './file-upload-as.html',
-  styles: [`:host{ display: contents; }`]
+  templateUrl: './file-upload-as.html'
 })
 export class FileUploadAsComponent extends CoreEndpointBase implements OnInit {
   @ViewChild('popupDocument', {static: true}) popupDocument: ElementRef;

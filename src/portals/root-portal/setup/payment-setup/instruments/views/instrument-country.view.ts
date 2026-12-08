@@ -6,10 +6,9 @@ import {InstrumentCountry, InstrumentCountryQueryOptions} from "../domains/instr
 import {InstrumentTypeLookup} from "../../lookup.serializer";
 import {InstrumentCountryService} from "../services/instrument-country.service";
 
-@Component({
+@Component({selector:'st-instrument-country',
   standalone: false,
   templateUrl: './templates/country.html',
-  styles: [`:host { display: contents; }`],
 })
 export class InstrumentCountryView extends ViewExtender<InstrumentCountry> implements OnInit, OnDestroy {
     instrument: InstrumentTypeLookup;

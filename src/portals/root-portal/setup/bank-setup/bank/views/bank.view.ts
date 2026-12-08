@@ -4,10 +4,9 @@ import {ActivatedRoute} from "@angular/router";
 import {Bank, BankQueryOptions} from "../domains/bank.serializer";
 import {BankService} from "../services/bank.service";
 
-@Component({
+@Component({selector:'st-bank',
     standalone: false,
     templateUrl: './templates/bank.html',
-    styles: [`:host { display: contents; }`],
 })
 export class BankView extends ViewExtender<Bank> implements OnInit {
     override coreState: BankQueryOptions = new BankQueryOptions();

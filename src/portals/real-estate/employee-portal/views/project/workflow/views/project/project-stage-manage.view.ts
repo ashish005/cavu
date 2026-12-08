@@ -16,8 +16,8 @@ import {ProjectStagesService} from "../../services/project-stages.service";
 import {ProjectStages, ProjectStagesQueryOptions} from "../../domains/project-stages.serializer";
 import {WorkflowPluginAPIResolver} from "../../services/workflow.resolver";
 
-@Component({
-    templateUrl: './templates/project-stages.html', styles: [`:host{ display: contents; }`]
+@Component({selector:'st-project-stage-manage',
+    templateUrl: './templates/project-stages.html'
 })
 export class ProjectStageManageView extends ProjectStagesForm implements OnInit, OnDestroy{
     isLoading: boolean = false;

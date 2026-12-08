@@ -4,8 +4,7 @@ import {ViewExtender} from "@app-global";
 import {Executive, ExecutiveQueryOptions} from "../domains/executive.serializer";
 import {ExecutiveService} from "../services/executive.service";
 
-@Component({
-    styles: [`:host { display: contents;}`],
+@Component({selector:'st-executive-manage',
     templateUrl: './templates/default-view.html',
     standalone: false
 })

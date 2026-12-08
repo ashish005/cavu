@@ -77,10 +77,9 @@ export class WorkflowOrgProcessProjectMapperSerializer {
     toJson(model: any): any {return model;}
 }
 
-@Component({
+@Component({selector:'st-org-wise-project-process-workflow',
   standalone: false,
-    templateUrl: './templates/org-project-process-workflow.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/org-project-process-workflow.html'
 })
 export class OrgWiseProjectProcessWorkflowView extends OrgResourceService<WorkflowOrgProcessProjectMapper> {
     @ViewChild('popupOptionsTemplate', { static: true }) public popupOptionsTemplate: TemplateRef<any>;

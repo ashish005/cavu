@@ -77,19 +77,7 @@ import { StudioBadgeCellComponent } from '../entities/grid-cells/studio-entity-g
         <org-grid-pagination [page]="apptPage" [count]="apptTotal" [perPage]="apptPageSize" [loading]="apptLoading" (cb)="onApptPage($event)"></org-grid-pagination>
       </section>
     </div>
-  </div>`,
-  styles: [`
-    .funnel{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;padding:6px 0;font-size:13px}
-    .f-label{color:var(--st-muted,#6b7690);font-size:12px}.f-bar{height:9px;background:#eef1f8;border-radius:5px;overflow:hidden}
-    .f-fill{height:100%;background:linear-gradient(90deg,#3467d6,#6ea8ff);border-radius:5px;transition:width .3s}
-    .f-fill.alt{background:linear-gradient(90deg,#22b8a6,#7fd4c9)}
-    .f-count{font-weight:600;text-align:right}
-    .chart{width:100%;height:90px}.legend{font-size:11px;color:var(--st-muted,#6b7690);margin-top:6px}
-    .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px}
-    .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--st-border,#e6e9f2);font-size:13px}
-    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 8px;border-bottom:1px solid var(--st-border,#e6e9f2);text-align:left}
-  `]
-})
+  </div>`})
 export class AnalyticsComponent implements OnInit {
   studio = inject(AiStudioService);
   kpis: any = {}; series: number[][] = []; providerStats: any[] = []; sourceRoi: any[] = [];

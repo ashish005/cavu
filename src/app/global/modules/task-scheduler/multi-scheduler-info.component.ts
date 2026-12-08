@@ -23,7 +23,6 @@ class SchedulerQueryOptions extends CoreQueryOptions {
     standalone: false,
     selector: 'multi-scheduler-info',
     templateUrl: './templates/multi-scheduler-info.html',
-    styles: [`:host{ display: contents; }`],
     providers: [SchedulerService]
 })
 export class MultiSchedulerInfoComponent extends CoreEndpointBase implements OnInit, OnDestroy {

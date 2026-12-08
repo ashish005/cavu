@@ -17,11 +17,10 @@ export interface InvoicePopupInput {
  * Invoice popup content. The popup service creates it from the root injector, so it is standalone
  * and provides its own SubscriptionService instead of relying on the lazy module's providers.
  */
-@Component({
+@Component({selector:'st-software-invoice-print',
     standalone: true,
     imports: [CommonModule, LoaderComponent, InvoiceDocumentComponent],
     providers: [SubscriptionService],
-    styles: [`:host { display: contents; }`],
     template: `
         <div class="d-flex flex-column flex">
             <loader [isLoading]="isLoading"></loader>

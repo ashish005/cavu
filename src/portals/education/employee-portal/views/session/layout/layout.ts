@@ -6,10 +6,9 @@ import {SessionAPIResolver} from "../services/api.resolver";
 import {ViewExtender} from "@app-global";
 import {Batch} from "../domains/batch.serializer";
 
-@Component({
+@Component({selector:'st-layout',
     standalone: false,
-  templateUrl: './layout.html',
-  styles: [':host ::ng-deep { display: contents; }']
+  templateUrl: './layout.html'
 })
 export class Layout extends ViewExtender<OrgSession> implements OnInit, OnDestroy {
     activeSessionId: number;

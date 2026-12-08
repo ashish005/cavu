@@ -1,9 +1,8 @@
 import {Component, TemplateRef} from '@angular/core';
 
-@Component({
+@Component({selector:'st-layout',
     standalone: false,
-    templateUrl: './layout.html',
-    styles: [`::ng-deep ng-component{ display: contents;}`]
+    templateUrl: './layout.html'
 })
 export class ProcessLayout {
     public actionTemplate: TemplateRef<any> | null = null;

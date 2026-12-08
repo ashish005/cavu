@@ -15,10 +15,9 @@ import {pairwise, startWith} from "rxjs";
 import {ACTION_ENUM} from "@app-global";
 import {OrgClassForm} from "../forms/org-class.form";
 
-@Component({
+@Component({selector:'st-org-class-create-edit',
   standalone: false,
-  templateUrl: './templates/org-class-create-edit.html',
-  styles: [`:host{ display: contents; }`]
+  templateUrl: './templates/org-class-create-edit.html'
 })
 export class OrgClassCreateEditComponent extends OrgClassForm implements OnInit {
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

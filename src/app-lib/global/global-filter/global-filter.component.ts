@@ -2,10 +2,9 @@ import {Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild} 
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {AlertService, AppSetup, AppSetupService} from "@app-global";
 
-@Component({
+@Component({selector:'st-global-filter',
     standalone: false,
-  templateUrl: './templates/global-filter.html',
-  styles: [`:host { display: contents;}`]
+  templateUrl: './templates/global-filter.html'
 })
 export class GlobalFilterComponent implements OnInit {
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

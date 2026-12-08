@@ -9,8 +9,7 @@ import {ProductLookupResolver} from "../../common";
 @Component({
   standalone: false,
     selector: 'product-variant-ce',
-    templateUrl: `./templates/product-variant-ce.html`,
-    styles: [`:host { display: contents;}`]
+    templateUrl: `./templates/product-variant-ce.html`
 })
 export class ProductVariantCEComponent extends ProductVariantForm implements OnInit{
     get actionType (){ return (this.id) ? ACTION_ENUM.UPDATE: ACTION_ENUM.ADD; };

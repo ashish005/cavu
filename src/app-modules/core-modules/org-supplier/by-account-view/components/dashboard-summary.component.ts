@@ -5,7 +5,6 @@ import {CoreEndpointBase} from "@app-global";
 @Component({
     selector: 'dashboard-summary',
     templateUrl: './templates/dashboard-summary.html',
-    styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class DashboardSummaryComponent extends CoreEndpointBase implements OnInit {

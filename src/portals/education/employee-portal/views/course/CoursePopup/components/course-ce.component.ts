@@ -13,7 +13,7 @@ import {Course} from "../domain/course.serializer";
 import {ACTION_ENUM} from "@app-global";
 import {CourseLookupService} from "../services/api.resolver";
 
-@Component({ standalone: false, selector: 'course-ce', templateUrl: './templates/course-ce.html', styles: [`:host { display: contents;}`] })
+@Component({ standalone: false, selector: 'course-ce', templateUrl: './templates/course-ce.html' })
 export class EditCourseComponent extends CourseForm implements OnInit
 {
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

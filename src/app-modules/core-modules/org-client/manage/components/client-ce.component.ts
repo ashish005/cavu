@@ -84,10 +84,9 @@ class ClientForm {
     }
 }
 
-@Component({
+@Component({selector:'st-client-ce',
   standalone: false,
-    templateUrl: `./templates/client-ce.html`,
-    styles: [`:host { display: contents;}`]
+    templateUrl: `./templates/client-ce.html`
 })
 export class ClientCEComponent extends ClientForm {
     get actionType (){ return (this.id) ? ACTION_ENUM.UPDATE: ACTION_ENUM.ADD; };

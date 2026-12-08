@@ -5,9 +5,6 @@ import {CommonModule} from "@angular/common";
 @Component({
   selector: 'date-time-picker',
   templateUrl: './templates/date-time-picker.html',
-  styles:[`:host input[type='date'] { height: 26px;}
-  :host .md-form-group { padding: 14px 0px 0px 0; }
-  `],
   standalone: true, imports: [CommonModule, ReactiveFormsModule]
 })
 export class DateTimePickerComponent implements OnInit {

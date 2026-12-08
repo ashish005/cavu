@@ -13,10 +13,9 @@ import {PaymentGatewayChargeService} from "../services/payment-gateway-charges.s
 import {PaymentGateway} from "../domains/payment-gateway.serializer";
 import {ServiceCharge} from "../domains/gateway-service-charge.serializer";
 
-@Component({
+@Component({selector:'st-service-charge.ce',
     standalone: false,
-    templateUrl: './templates/service-charge-ce.html',
-    styles:[`:host { display: contents; }`]
+    templateUrl: './templates/service-charge-ce.html'
 })
 export class ServiceChargeCeComponent extends PaymentGatewayServiceChargeForm implements OnInit {
     submitted: boolean = false;

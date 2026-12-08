@@ -5,8 +5,7 @@ import {CoreEndpointBase} from "@app-global";
 @Component({
   standalone: false,
     selector: 'dashboard-summary',
-    templateUrl: './templates/dashboard-summary.html',
-    styles: [`:host { display: contents;}`]
+    templateUrl: './templates/dashboard-summary.html'
 })
 export class DashboardSummaryComponent extends CoreEndpointBase implements OnInit {
     isLoading: boolean;

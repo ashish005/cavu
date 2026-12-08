@@ -18,10 +18,9 @@ export type compareFunction = (a:any, b:any) => number;
 
 var nextId = 0;
 
-@Component({
+@Component({styleUrls:['./views/dual-listbox.scss'],
   selector: 'dual-list',
   templateUrl: './views/dual-listbox.html',
-  styleUrls: ['./views/dual-listbox.scss'],
   standalone: true, imports: [CommonModule, FormsModule, DualListboxFilterComponent]
 })
 

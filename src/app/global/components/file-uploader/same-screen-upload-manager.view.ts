@@ -159,11 +159,10 @@ class SameScreenFileUploaderComponent extends CoreEndpointBase {
     }
 }
 
-@Component({
+@Component({styleUrls:['./file-upload-manager.scss'],
     standalone: false,
   selector: 'same-screen-file-upload-manager',
-  templateUrl: './templates/same-screen-upload-manager.html',
-  styleUrls: ['./file-upload-manager.scss']
+  templateUrl: './templates/same-screen-upload-manager.html'
 })
 export class SameScreenUploadManagerView extends SameScreenFileUploaderComponent implements OnInit {
   public message: string;

@@ -5,10 +5,9 @@ import {FeePlanService} from "../services/fee-plan.service";
 import {FeeStructure} from "../domains/fee-structure.serializer";
 import {FeePlan} from "../domains/fee-plan.serializer";
 
-@Component({
+@Component({selector:'st-fee-plan-detail',
     standalone: false,
-    templateUrl: './templates/fee-plan-detail.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-plan-detail.html'
 })
 export class FeePlanDetailView implements OnInit, OnDestroy {
     @ViewChild('popupOptionsTemplate', { static: true }) public popupOptionsTemplate: TemplateRef<any>;

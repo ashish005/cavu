@@ -10,8 +10,7 @@ import {
     ProductTypeNameCell
 } from "../grid-cells/product-grid-cell.component";
 
-@Component({
-    styles: [`:host { display: contents;}`],
+@Component({selector:'st-service-manage',
     templateUrl: './templates/default-view.html',
     standalone: false
 })

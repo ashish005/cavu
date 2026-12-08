@@ -71,8 +71,7 @@ export class ProductFormComponent{
 @Component({
     standalone: false,
     selector: 'add-product',
-    templateUrl: './templates/add-product.html',
-    styles: [`:host .popover {  max-width: 400px; }`]
+    templateUrl: './templates/add-product.html'
 })
 export class AddProductComponent extends ProductFormComponent {
     submitted: boolean = false;

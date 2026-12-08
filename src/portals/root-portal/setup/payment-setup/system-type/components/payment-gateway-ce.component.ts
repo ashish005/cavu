@@ -14,10 +14,9 @@ import {Subscription} from "rxjs";
 import {ACTION_ENUM} from "@app-global";
 import {PaymentGatewayService} from "../services/payment-gateway.service";
 
-@Component({
+@Component({selector:'st-payment-gateway-ce',
     standalone: false,
-    templateUrl: './templates/payment-gateway-ce.html',
-    styles:[`:host { display: contents; }`]
+    templateUrl: './templates/payment-gateway-ce.html'
 })
 export class PaymentGatewayCeComponent extends PaymentGatewayForm implements  OnInit, OnDestroy {
     @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

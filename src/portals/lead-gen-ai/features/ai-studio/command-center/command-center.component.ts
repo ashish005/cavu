@@ -95,42 +95,7 @@ type Win = 7 | 14 | 30;
         <p class="muted" *ngIf="!appointments.length">No appointments scheduled.</p>
       </section>
     </div>
-  </div>`,
-  styles: [`
-    .cc{padding:0 4px}.loading{padding:40px;text-align:center;color:#64748b}.cc-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;border-bottom:1px solid #e2e8f0;margin-bottom:18px}
-    .cc-head h1{margin:0;font-size:22px}.sub{color:#64748b;font-size:13px;margin:4px 0 0}
-    .aud{background:#eef2ff;color:#4338ca;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
-    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-    .kpi{border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;background:#fff}
-    .k-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#64748b;font-weight:600}
-    .k-value{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 2px}
-    .k-sub{font-size:12px;color:#64748b}.k-sub.ok{color:#059669}.k-sub.warn{color:#d97706}
-    .split{display:grid;grid-template-columns:7fr 5fr;gap:14px;margin-bottom:18px}
-    .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px}
-    .ch-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:10px}
-    .ch-head h3{margin:0;font-size:15px}.muted{color:#64748b;font-size:12px}
-    .legend{font-size:11px;color:#64748b;display:flex;align-items:center;gap:6px}
-    .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-    .dot.slate{background:#94A3B8}.dot.blue{background:#2563EB}
-    .seg{display:flex;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
-    .seg-btn{border:0;background:#fff;padding:5px 12px;font-size:12px;cursor:pointer;color:#64748b}
-    .seg-btn.on{background:#1e293b;color:#fff}
-    .chart{width:100%;height:200px}
-    .readout{display:flex;justify-content:space-between;background:#0f172a;color:#fff;border-radius:8px;padding:8px 14px;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
-    .lnk{color:#2563EB;font-size:12px;cursor:pointer;font-weight:600}
-    .q-item{border:1px solid #eef2f7;border-radius:10px;padding:10px 12px;margin-bottom:8px}
-    .q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
-    .q-acts{display:flex;gap:8px;margin-top:8px}
-    table{width:100%;border-collapse:collapse;font-size:13px}
-    td,th{padding:9px 8px;border-bottom:1px solid #f1f5f9;text-align:left}
-    .r{text-align:right}.mono{font-variant-numeric:tabular-nums}
-    .mini{padding:4px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;font-size:12px;cursor:pointer}
-    .mini:hover{border-color:#2563EB;color:#2563EB}
-    .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;text-transform:uppercase}
-    .badge.ok{background:#d1fae5;color:#065f46}.badge.warn{background:#fef3c7;color:#92400e}.badge.info{background:#dbeafe;color:#1e40af}
-    @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
-  `]
-})
+  </div>`})
 export class CommandCenterComponent implements OnInit {
   studio = inject(AiStudioService); router = inject(Router); route = inject(ActivatedRoute);
   kpis: any = { total: 0, qualified: 0, avgScore: 0, pendingBookings: 0, runs7d: 0 };

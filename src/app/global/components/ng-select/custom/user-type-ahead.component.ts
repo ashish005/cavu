@@ -37,28 +37,7 @@ class UserLookup {
   selector: 'user-type-ahead',
   templateUrl: './templates/type-ahead.html',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgSelectModule],
-  styles: [`
-    .search-results {
-      width: 280px;
-      max-height: 200px;
-      border: 1px solid #dedede;
-      border-radius: 3px;
-      box-sizing: border-box;
-      overflow-y: auto;
-      z-index: 6;
-      position: absolute;
-    }
-
-    .search-result {
-      background: white;
-      padding: 10px;
-    }
-
-    .search-result:nth-child(even) {
-      background: #fafafa;
-    }
-  `]
+  imports: [CommonModule, FormsModule, NgSelectModule]
 })
 export class UserTypeAheadComponent extends CoreEndpointBase {
     @Input() userType: string;

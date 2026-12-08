@@ -2,10 +2,9 @@ import {AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit} f
 import {ActivatedRoute, Router} from "@angular/router";
 import {GlobalSearchLookupService} from "./services/global-search-api.resolver";
 
-@Component({
+@Component({styleUrls:['./global-search.scss'],
   selector: 'global-search',
   templateUrl: './global-search.html',
-  styleUrls:  [`./global-search.scss`],
   providers: [GlobalSearchLookupService],
   standalone: false
 })

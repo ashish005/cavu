@@ -113,15 +113,15 @@ export class OrgBasicHeaderComponent implements OnInit {
   }
 
   get initials(): string {
-    //const name = this.currentUser?.userName?.split(' ') || [];
-    const name = 'A C';
+    const raw = this.authService.username || this.email || '';
+    const parts = raw.split(/[^a-zA-Z]+/).filter(p => p.length > 0);
     let _name = '';
-    if (name?.length > 0) {
-      _name = name[0][0];
-      if (name[1] && name[1][0]) {
-        _name += ' ' + name[1][0];
+    if (parts.length > 0) {
+      _name = parts[0][0].toUpperCase();
+      if (parts[1]?.[0]) {
+        _name += ' ' + parts[1][0].toUpperCase();
       }
     }
-    return _name;
+    return _name || '?';
   }
 }

@@ -4,10 +4,9 @@ import {StudentFeePayVoucherWrapper} from "../domain/batch-invoice.serializer";
 import {CoreEndpointBase} from "@app-global";
 
 
-@Component({
+@Component({selector:'st-fee-period-wise-summary',
     standalone: false,
-  templateUrl: './templates/fee-period-wise-summary.html',
-  styles: [ `:host { display: contents;}`]
+  templateUrl: './templates/fee-period-wise-summary.html'
 })
 export class FeePeriodWiseSummaryComponent extends CoreEndpointBase implements OnInit {
     @Input() studentId: string;
@@ -44,8 +43,7 @@ export class FeePeriodWiseSummaryComponent extends CoreEndpointBase implements O
 @Component({
     standalone: false,
     templateUrl: './templates/fee-period-wise-summary.html',
-    //templateUrl: './templates/fee-month-wise-summary.html',
-    styles: [ `:host { display: contents;}`]
+    //templateUrl: './templates/fee-month-wise-summary.html'
 })
 export class FeeMonthWiseSummaryComponent extends CoreEndpointBase implements OnInit {
     @Input() studentBatchId: string;

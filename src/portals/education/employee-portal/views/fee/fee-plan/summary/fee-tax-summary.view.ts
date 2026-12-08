@@ -8,8 +8,7 @@ import {FeeTax} from "../domains/fee-tax.serializer";
 @Component({
     standalone: false,
     selector: 'fee-tax',
-    templateUrl: './templates/fee-taxes.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-taxes.html'
 })
 export class FeeTaxSummaryView implements OnInit, OnDestroy {
     @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

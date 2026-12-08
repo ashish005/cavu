@@ -7,7 +7,6 @@ import {ProductPriceVariant} from "../domains/product-variant.serializer";
 @Component({
     selector: '[variant-row-ce]',
     templateUrl: `./templates/variant-row-ce.html`,
-    styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class ProductVariantRowCeComponent implements OnInit

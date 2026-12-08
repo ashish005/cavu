@@ -12,7 +12,6 @@ import {GlobalModule} from "@app-global";
     selector: 'people-layout',
     standalone: true,
     imports: [CommonModule, RouterModule, GlobalModule],
-    styles: [`::ng-deep ng-component { display: contents; }`],
     template: `
         <div class="app">
             <org-aside [data]="navList"></org-aside>

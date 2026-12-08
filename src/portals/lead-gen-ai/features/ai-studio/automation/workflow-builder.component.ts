@@ -44,30 +44,7 @@ const TYPES = ['Trigger', 'Intelligence', 'Condition', 'AI Action', 'Integration
       </div>
       <button class="btn danger" (click)="removeNode(sel)">Delete node</button>
     </div>
-  </div>`,
-  styles: [`
-    .wb{display:grid;grid-template-columns:1fr 280px;gap:14px}
-    .wb-toolbar{grid-column:1/-1;display:flex;gap:8px;align-items:center}
-    .canvas{position:relative;background:
-      radial-gradient(circle,#cbd5e1 1px,transparent 1px);background-size:20px 20px;
-      background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;height:420px;overflow:auto}
-    .edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-    .node{position:absolute;width:180px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-    .node.sel{border-color:#3467d6;box-shadow:0 0 0 3px rgba(52,103,214,.2)}
-    .node.active{border-color:#d97706;box-shadow:0 0 0 4px rgba(217,119,6,.25);animation:tracePulse 280ms ease-in-out}
-    .node.passed{border-color:#1a9e5c}
-    @keyframes tracePulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
-    .n-type{font-size:10px;text-transform:uppercase;font-weight:700;color:#3467d6;letter-spacing:.5px}
-    .n-title{font-weight:600;font-size:13px;margin:2px 0}.n-spec{font-size:11px;color:#64748b}
-    .inspector{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;height:fit-content}
-    .field{margin-bottom:10px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
-    input,select,textarea{width:100%;box-sizing:border-box;padding:7px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px}
-    .btn{padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:13px}
-    .btn.danger{color:#c0392b;border-color:#f3c1c1}.muted{color:#64748b;font-size:12px}.hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .muted.ok{color:#1a9e5c}
-  `]
-})
+  </div>`})
 export class WorkflowBuilderComponent {
   @Input() definitionJson = '[]';
   @Output() changedJson = new EventEmitter<string>();

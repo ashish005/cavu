@@ -11,6 +11,8 @@ export interface Appearance {
     /** Colour style code (default, ocean, slate…). */
     style: string;
     cardHeaders: 'plain' | 'coloured';
+    /** themed: gradient header in the colour style; plain: neutral surface header. */
+    headerStyle: 'themed' | 'plain';
     font: string;
     fontScale: 'sm' | 'md' | 'lg';
     fixedAside: boolean;
@@ -23,26 +25,29 @@ export interface AppearanceStyle { code: string; name: string; swatch: string; a
 export interface AppearanceFont { code: string; name: string; stack: string; }
 
 export const DEFAULT_APPEARANCE: Appearance = {
-    mode: 'light', style: 'default', cardHeaders: 'plain', font: 'system', fontScale: 'md',
+    mode: 'light', style: 'default', cardHeaders: 'plain', headerStyle: 'themed', font: 'system', fontScale: 'md',
     fixedAside: true, fixedContent: true, foldedAside: false, boxed: false
 };
 
 /** Built-in catalog, used until (or if) the API's catalog arrives. Kept in step with AppearanceCatalogs in the API. */
 export const APPEARANCE_STYLES: AppearanceStyle[] = [
-    {code: 'default', name: 'Navy (default)', swatch: '#26437d', accent: '#2196f3', href: null},
+    {code: 'default', name: 'Navy (default)', swatch: '#1e3a6e', accent: '#2196f3', href: 'navy.css'},
     {code: 'aurora', name: 'Aurora', swatch: '#4f46e5', accent: '#0d9488', href: 'aurora.css'},
     {code: 'ocean', name: 'Ocean', swatch: '#1d4ed8', accent: '#0ea5e9', href: 'ocean.css'},
-    {code: 'slate', name: 'Slate', swatch: '#334155', accent: '#64748b', href: 'slate.css'},
+    {code: 'slate', name: 'Slate', swatch: '#334155', accent: '#0f766e', href: 'slate.css'},
     {code: 'forest', name: 'Forest', swatch: '#15803d', accent: '#65a30d', href: 'forest.css'},
     {code: 'plum', name: 'Plum', swatch: '#7c3aed', accent: '#c026d3', href: 'plum.css'},
-    {code: 'accent', name: 'Indigo', swatch: '#6284f3', accent: '#907eec', href: 'accent.css'},
-    {code: 'warn', name: 'Violet', swatch: '#907eec', accent: '#6284f3', href: 'warn.css'},
-    {code: 'info', name: 'Teal', swatch: '#14baa8', accent: '#14baa8', href: 'info.css'},
-    {code: 'success', name: 'Green', swatch: '#22b66e', accent: '#22b66e', href: 'success.css'},
-    {code: 'warning', name: 'Amber', swatch: '#fdab29', accent: '#fdab29', href: 'warning.css'},
-    {code: 'danger', name: 'Rose', swatch: '#ea2e49', accent: '#ea2e49', href: 'danger.css'},
-    {code: 'primary', name: 'Crimson', swatch: '#8b0000', accent: '#53a6fa', href: 'primary.css'},
-    {code: 'black', name: 'Midnight', swatch: '#1e2835', accent: '#2b2b2b', href: 'black.css'}
+    {code: 'accent', name: 'Indigo', swatch: '#4f46e5', accent: '#8b5cf6', href: 'accent.css'},
+    {code: 'warn', name: 'Violet', swatch: '#7e22ce', accent: '#a855f7', href: 'warn.css'},
+    {code: 'info', name: 'Teal', swatch: '#0d9488', accent: '#06b6d4', href: 'info.css'},
+    {code: 'success', name: 'Green', swatch: '#059669', accent: '#84cc16', href: 'success.css'},
+    {code: 'warning', name: 'Amber', swatch: '#b45309', accent: '#f59e0b', href: 'warning.css'},
+    {code: 'danger', name: 'Rose', swatch: '#be123c', accent: '#f43f5e', href: 'danger.css'},
+    {code: 'primary', name: 'Crimson', swatch: '#991b1b', accent: '#d97706', href: 'primary.css'},
+    {code: 'black', name: 'Midnight', swatch: '#334155', accent: '#0ea5e9', href: 'black.css'},
+    {code: 'paper', name: 'Paper', swatch: '#faf9f7', accent: '#7c6a58', href: 'paper.css'},
+    {code: 'mist', name: 'Mist', swatch: '#f8fafc', accent: '#475569', href: 'mist.css'},
+    {code: 'ink', name: 'Ink', swatch: '#19191f', accent: '#6366f1', href: 'ink.css'}
 ];
 
 export const APPEARANCE_FONTS: AppearanceFont[] = [
@@ -103,6 +108,7 @@ export class ThemeManagerService {
             mode,
             style,
             cardHeaders: t.cardHeaders === 'coloured' ? 'coloured' : 'plain',
+            headerStyle: 'themed',
             font: this.fonts.some(f => f.code === t.font) ? t.font : 'system',
             fontScale: ['sm', 'md', 'lg'].includes(t.fontScale) ? t.fontScale : 'md',
             fixedAside: t.fixedAside ?? t.isFixedAside ?? true,
@@ -155,6 +161,7 @@ export class ThemeManagerService {
         this.selectedBaseThemeOption = mode;
 
         body.classList.toggle('cards-plain', a.cardHeaders === 'plain');
+        body.classList.toggle('plain-header', a.headerStyle === 'plain');
         body.classList.toggle('fixed-aside', a.fixedAside);
         body.classList.toggle('fixed-content', a.fixedContent);
         body.classList.toggle('container', a.boxed);

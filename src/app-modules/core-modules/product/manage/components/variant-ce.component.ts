@@ -5,10 +5,9 @@ import {ProductVariantService} from "../services/product.service";
 import {ProductPriceVariant, ProductVariant, ProductVariantQueryOptions} from "../domains/variant.serializer";
 import {ProductById} from "../domains/product-id.serializer";
 
-@Component({
+@Component({selector:'st-variant-ce',
   standalone: false,
-    templateUrl: `./templates/variant-ce.html`,
-    styles: [`:host { display: contents;}`]
+    templateUrl: `./templates/variant-ce.html`
 })
 export class ProductVariantCEComponent extends ViewExtender<ProductVariant> implements OnInit {
     get actionType (){ return (this.id) ? ACTION_ENUM.UPDATE: ACTION_ENUM.ADD; };

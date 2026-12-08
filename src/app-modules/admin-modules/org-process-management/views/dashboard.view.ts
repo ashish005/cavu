@@ -12,10 +12,9 @@ type CardKey = 'processes' | 'tasks' | 'stages' | 'teams' | 'people' | 'sla' | '
  * previous render dimmed instead of flashing. Each chart has a table view. Administrators see the branch, everyone
  * else their own processes and tasks.
  */
-@Component({
+@Component({selector:'st-dashboard',
     standalone: false,
-    templateUrl: './templates/dashboard.html',
-    styleUrls: ['./templates/dashboard.css']
+    templateUrl: './templates/dashboard.html'
 })
 export class DashboardView implements OnInit {
     @ViewChild('actionTemplate', {static: true}) actionTemplate: TemplateRef<any>;

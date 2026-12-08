@@ -5,10 +5,9 @@ import {MasterTypeQueryOptions} from "../domains/master-type.domain";
 
 const getTranslationString = (key)=> `master_type.project.${key}`;
 
-@Component({
+@Component({selector:'st-master-type',
   standalone: false,
-  templateUrl: './templates/master-type.html',
-  styles: [`:host { display: contents;}`]
+  templateUrl: './templates/master-type.html'
 })
 export class MasterTypeLayout extends CoreEndpointBase implements OnInit {
     pageTitle: string;

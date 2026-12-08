@@ -61,9 +61,8 @@ class VendorBrandForm
     get formDivisionDescription(){ return this.customForm.get('divisionDescription'); }
 }
 
-@Component({
+@Component({selector:'st-vendor-brand-ce',
     templateUrl: `./templates/vendor-brand-ce.html`,
-    styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class VendorBrandCEComponent extends VendorBrandForm {

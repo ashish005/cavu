@@ -6,10 +6,9 @@ import {PaymentSetupLookupAPIResolver} from "../../api.resolver";
 import {ProviderRail, ProviderRailQueryOptions} from "../domains/provider-rail.serializer";
 import {ProviderRailService} from "../services/provider-rail.service";
 
-@Component({
+@Component({selector:'st-provider-rail',
   standalone: false,
   templateUrl: './templates/payment-provider.html',
-  styles: [`:host { display: contents; }`],
 })
 export class ProviderRailView extends ViewExtender<ProviderRail> implements OnInit, OnDestroy {
     provider: PaymentProviderLookup;

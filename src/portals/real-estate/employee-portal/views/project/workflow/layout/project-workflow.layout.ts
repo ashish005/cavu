@@ -8,9 +8,8 @@ import {ActivatedRoute} from "@angular/router";
 import {Subscription} from "rxjs";
 import {ProjectWorkflowService} from "../services/project-workflow.service";
 
-@Component({
-    templateUrl: './templates/project-workflow.html',
-    styles: [`:host { display: contents; }`]
+@Component({selector:'st-project-workflow.layout',
+    templateUrl: './templates/project-workflow.html'
 })
 export class ProjectWorkflowLayout implements OnInit, OnDestroy {
     @ViewChild('popupOptionsTemplate', { static: true }) public popupOptionsTemplate: TemplateRef<any>;

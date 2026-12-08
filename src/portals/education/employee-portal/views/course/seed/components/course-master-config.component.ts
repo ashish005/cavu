@@ -5,8 +5,7 @@ import {CourseSeederAPIResolver} from "../services/api.resolver";
 @Component({
   standalone: false,
   selector:'course-master-config',
-  templateUrl: './templates/course-master-config.html',
-  styles: [`:host{ display: contents; }`]
+  templateUrl: './templates/course-master-config.html'
 })
 export class CourseMasterConfigComponent{
   @Output() cb: EventEmitter<any> = new EventEmitter<any>();

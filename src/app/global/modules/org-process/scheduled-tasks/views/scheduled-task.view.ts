@@ -12,7 +12,6 @@ export class OrgScheduledTaskService extends OrgResourceService<TaskScheduled>{
     standalone: false,
     selector: 'task-scheduled-list',
     templateUrl: './templates/task-scheduled-list.html',
-    styles: [`:host { display: contents; }`],
     providers: [OrgScheduledTaskService]
 })
 export class TaskScheduledListComponent extends ViewExtender<TaskScheduled> implements OnInit {

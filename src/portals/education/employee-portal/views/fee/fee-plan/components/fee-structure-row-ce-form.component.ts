@@ -6,8 +6,7 @@ import {FeePlanLookupService} from "../services/api.resolver";
 @Component({
     standalone: false,
     selector: '[fee-structure-row-ce]',
-    templateUrl: './templates/fee-structure-row-ce.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-structure-row-ce.html'
 })
 export class FeeStructureRowCeFormComponent implements OnInit {
   @ViewChild('frequencyTypeCtrl', { static: true }) public frequencyTypeCtrl;

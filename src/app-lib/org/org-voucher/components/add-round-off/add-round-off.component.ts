@@ -5,8 +5,7 @@ import {StringHelper} from "@app-global";
 @Component({
     standalone: false,
     selector: 'add-round-off',
-    templateUrl: './templates/add-round-off.html',
-    styles: [`:host .popover {  max-width: 450px; }`]
+    templateUrl: './templates/add-round-off.html'
 })
 export class AddRoundOffComponent {
     @Input() customForm: FormGroup;

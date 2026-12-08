@@ -43,18 +43,7 @@ type Tab = 'pipeline' | 'schedule';
       <org-grid-pagination [page]="apptPage" [count]="apptTotal" [perPage]="apptPageSize" [loading]="apptLoading" (cb)="onApptPage($event)"></org-grid-pagination>
       <p class="muted" *ngIf="!appts.length">No appointments booked yet.</p>
     </section>
-  </div>`,
-  styles: [`
-    .tabs{display:flex;gap:6px}.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
-    .col{background:#eef1f8;border-radius:12px;padding:10px;min-height:200px}
-    .col-head{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--st-muted,#6b7690);padding:4px 6px 10px;display:flex;justify-content:space-between}
-    .cnt{background:#fff;border-radius:10px;padding:0 8px;font-size:11px}
-    .ent-card{padding:10px;margin-bottom:8px;cursor:pointer}.ent-card:hover{border-color:#3467d6}
-    .meta{font-size:11px;color:var(--st-muted,#6b7690);margin:4px 0}.foot{display:flex;justify-content:space-between;align-items:center}
-    .score{font-size:11px;font-weight:700}.score.q{color:#1a9e5c}.empty{padding:12px;text-align:center}
-    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--st-border,#e6e9f2);text-align:left}
-  `]
-})
+  </div>`})
 export class PipelinesComponent implements OnInit {
   studio = inject(AiStudioService);
   tab: Tab = 'pipeline';

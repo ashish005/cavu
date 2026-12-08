@@ -33,7 +33,7 @@
   </div>
 
   <div class="dash-cols">
-    <div class="panel">
+    <div class="dash-panel">
       <div class="panel-title">Upcoming &amp; Scheduled</div>
       <div class="empty-note" *ngIf="!loading && !tasks.length">No scheduled tasks yet.</div>
       <div class="task-row" *ngFor="let task of tasks">
@@ -46,12 +46,12 @@
       </div>
     </div>
 
-    <div class="panel">
+    <div class="dash-panel">
       <div class="panel-title">Quick Actions</div>
-      <a class="dash-link" style="width:100%; justify-content:flex-start; margin-bottom:8px" (click)="go('org/list')"><i class="fa fa-list"></i> View all tasks</a>
-      <a class="dash-link" style="width:100%; justify-content:flex-start; margin-bottom:8px" (click)="go('org/board')"><i class="fa fa-table"></i> Board view</a>
-      <a class="dash-link" style="width:100%; justify-content:flex-start; margin-bottom:8px" (click)="go('org/calendar')"><i class="fa fa-calendar"></i> Calendar view</a>
-      <a class="dash-link" style="width:100%; justify-content:flex-start" (click)="go('reminder')"><i class="fa fa-bell-o"></i> Reminders</a>
+      <a class="dash-link block" (click)="go('org/list')"><i class="fa fa-list"></i> View all tasks</a>
+      <a class="dash-link block" (click)="go('org/board')"><i class="fa fa-table"></i> Board view</a>
+      <a class="dash-link block" (click)="go('org/calendar')"><i class="fa fa-calendar"></i> Calendar view</a>
+      <a class="dash-link block" (click)="go('reminder')"><i class="fa fa-bell-o"></i> Reminders</a>
     </div>
   </div>
 </div>

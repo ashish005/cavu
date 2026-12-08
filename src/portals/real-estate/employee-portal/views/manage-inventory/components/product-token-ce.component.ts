@@ -6,9 +6,8 @@ import {ProductTokenForm} from "../forms/product-token-form";
 import {ProductToken} from "../domains/product-token.serializer";
 import {ProductTokenService} from "../services/product.service";
 
-@Component({
+@Component({selector:'st-product-token-ce',
     templateUrl: `./templates/product-token-ce.html`,
-    styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class ProductTokenCEComponent extends ProductTokenForm implements OnInit{

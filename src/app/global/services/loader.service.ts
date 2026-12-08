@@ -5,7 +5,7 @@ export class LoaderService
 {
   show(){
     var el: any = document.querySelector("body #appLoader");
-    el.style.display = 'block';
+    el.style.display = 'flex';
   }
 
   hide(){

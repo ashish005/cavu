@@ -2,10 +2,9 @@ import {Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} f
 import {FormBuilder} from "@angular/forms";
 import {CommonModule} from "@angular/common";
 
-@Component({
+@Component({styleUrls:['./avator-pic.scss'],
   selector: 'avator-pic',
   templateUrl: './avator-pic.html',
-  styleUrls: ['./avator-pic.scss'],
   standalone: true, imports: [ CommonModule ]
 })
 export class AvatorPicComponent implements OnInit{

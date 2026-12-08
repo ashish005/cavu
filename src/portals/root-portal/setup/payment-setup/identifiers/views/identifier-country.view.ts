@@ -6,10 +6,9 @@ import {IdentifierTypeLookup} from "../../lookup.serializer";
 import {IdentifierCountry, IdentifierCountryQueryOptions} from "../domains/identifier-country.serializer";
 import {IdentifierCountryService} from "../services/identifier-country.service";
 
-@Component({
+@Component({selector:'st-identifier-country',
   standalone: false,
   templateUrl: './templates/country.html',
-  styles: [`:host { display: contents; }`],
 })
 export class IdentifierCountryView extends ViewExtender<IdentifierCountry> implements OnInit, OnDestroy {
     identifier: IdentifierTypeLookup;

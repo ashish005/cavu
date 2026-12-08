@@ -36,8 +36,7 @@ import {CommonModule, DOCUMENT} from "@angular/common";
                     </div>
                 </div>
             </div>
-        </div>`,
-    styles: [`:host { position: fixed; inset: 0; z-index: 1050; display: block; } .modal-backdrop { position: fixed; inset: 0; } .modal { position: fixed; inset: 0; overflow: hidden; }`]
+        </div>`
 })
 export class AsidePanelComponent implements OnInit, OnDestroy {
     @Input() title = '';

@@ -109,7 +109,6 @@ class OrgConfigInfoForm {
     standalone: false,
     selector: 'org-config',
     templateUrl: './templates/org-config.html',
-    styleUrls: ['./templates/wizard-steps.css'],
     encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })

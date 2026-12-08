@@ -8,11 +8,7 @@ import {VoucherService} from "../services/voucher.service";
 @Component({
     standalone: false,
     templateUrl: './templates/voucher-print.html',
-    selector: 'voucher-print',
-    styles: [`:host { display: contents; } 
-    .apply-padding { padding: 1rem!important; }
-    @media print { .apply-padding { padding: 0px !important; } }
-`] })
+    selector: 'voucher-print' })
 export class VoucherPrintView implements OnInit, OnDestroy {
     @ViewChild('docPrint', { static: true }) docPrint;
     @Input() data: { voucherId, voucherMasterType };

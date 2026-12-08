@@ -2,9 +2,8 @@ import {ChangeDetectorRef, Component, Injector, OnDestroy, OnInit, TemplateRef, 
 import {ActivatedRoute, Router, RouterLink, RouterModule} from "@angular/router";
 import {AppSetup, AppSetupService} from "../services";
 
-@Component({
+@Component({selector:'st-pre-setup.layout',
   templateUrl: './templates/pre-setup.html',
-  styles: [`::ng-deep ng-component{ display: contents;}`],
     standalone: false
 })
 export class PreSetupLayout {

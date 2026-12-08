@@ -4,9 +4,8 @@ import {AppSetupService} from "../services/app-setup.service";
 import {finalize, forkJoin, map, Observable} from "rxjs";
 import {AuthService} from "@app-third-party";
 
-@Component({
+@Component({selector:'st-setup.layout',
   templateUrl: './templates/setup-layout.html',
-  styles: [`::ng-deep ng-component{ display: contents;}`],
     standalone: false
 })
 export class SetupLayout{
@@ -17,7 +16,6 @@ export class SetupLayout{
 
 @Component({
     template: `<router-outlet></router-outlet><theme-setting *ngIf="isAuthenticated$ | async"></theme-setting><ngx-toasta></ngx-toasta>`,
-    styles: [`::ng-deep ng-component{ display: contents;}`],
     standalone: false
 })
 export class CoreLayout implements OnInit {

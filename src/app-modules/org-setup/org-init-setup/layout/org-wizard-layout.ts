@@ -4,10 +4,9 @@ import {ActivatedRoute} from "@angular/router";
 import {AppSetupService} from "@app-global";
 import {OrgWizardService, WizardState, WizardStep, WizardStepKey} from "../services/org-wizard.service";
 
-@Component({
+@Component({selector:'st-org-wizard-layout',
     standalone: false,
     templateUrl: "./templates/org-wizard-layout.html",
-    styleUrls: ["./templates/org-wizard-layout.css"],
     encapsulation: ViewEncapsulation.None
 })
 export class OrgWizardLayout {

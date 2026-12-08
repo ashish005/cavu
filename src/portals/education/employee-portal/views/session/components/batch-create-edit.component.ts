@@ -9,8 +9,7 @@ import {OrgBatchService} from "../services/org-batch.service";
 @Component({
   standalone: false,
   selector: 'org-batch-create-edit',
-  templateUrl: './templates/batch-create-edit.html',
-  styles: [`:host { display: contents; }`]
+  templateUrl: './templates/batch-create-edit.html'
 })
 export class OrgBatchCreateEditComponent extends BatchForm {
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

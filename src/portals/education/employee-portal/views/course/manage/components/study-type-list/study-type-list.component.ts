@@ -13,11 +13,10 @@ import {
   StudyProgramTypeQueryOptions, StudyStreamTypeQueryOptions
 } from "../../domains/study-type.serializer";
 
-@Component({
+@Component({selector:'st-study-type-list',
   standalone: false,
   templateUrl: './study-type-list.html',
-  providers: [StudyDegreeTypeService, StudyLevelTypeService, StudyProgramTypeService, StudyStreamTypeService],
-  styles: [`:host{ display: contents; }`]
+  providers: [StudyDegreeTypeService, StudyLevelTypeService, StudyProgramTypeService, StudyStreamTypeService]
 })
 export class StudyTypeListComponent implements OnInit, AfterViewInit {
   isLoading: boolean = false;

@@ -73,25 +73,7 @@ type Tab = 'conversations' | 'voice';
       </section>
       <section class="card" *ngIf="!selCall"><p class="muted">Select a call.</p></section>
     </div>
-  </div>`,
-  styles: [`
-    .tabs{display:flex;gap:6px}.conv{grid-template-columns:340px 1fr;height:auto}
-    .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .filters{display:flex;gap:6px;margin-bottom:8px}
-    .thread-list{max-height:380px;overflow:auto}
-    .t-item{padding:10px;border:1px solid var(--st-border,#e6e9f2);border-radius:10px;margin-bottom:8px;cursor:pointer}
-    .t-item.sel{border-color:#3467d6;background:#eef3ff}
-    .t-top{display:flex;justify-content:space-between;align-items:center}
-    .msgs{max-height:340px;overflow:auto;margin-bottom:10px}
-    .msg{padding:9px 12px;border-radius:10px;margin-bottom:8px;font-size:13px;max-width:85%}
-    .msg.in{background:#eef4ff}.msg.out{background:#f0f7f1}
-    .composer{display:flex;gap:8px}.composer input{flex:1}
-    .call{padding:10px;border:1px solid var(--st-border,#e6e9f2);border-radius:10px;margin-bottom:8px;cursor:pointer}
-    .call.sel{border-color:#3467d6;background:#eef3ff}
-    .comp-strip{display:flex;gap:8px;margin-bottom:12px}
-    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--st-border,#e6e9f2);text-align:left}
-  `]
-})
+  </div>`})
 export class InboxComponent implements OnInit {
   studio = inject(AiStudioService); router = inject(Router);
   tab: Tab = 'conversations';

@@ -8,8 +8,7 @@ import {ViewExtender} from "@app-global";
 @Component({
     standalone: false,
     selector: 'fee-penalty',
-    templateUrl: './templates/fee-penalty-type.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-penalty-type.html'
 })
 export class FeePenaltyTypeSummaryView extends ViewExtender<FeePenaltyType> implements OnInit {
     @ViewChild('feePenaltyForm', { static: true }) public feePenaltyForm;

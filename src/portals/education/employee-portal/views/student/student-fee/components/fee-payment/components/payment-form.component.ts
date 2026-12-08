@@ -8,8 +8,7 @@ import {FeePaymentAPIResolver} from "../services/api.resolver";
 @Component({
     standalone: false,
     selector: 'payment-form',
-    templateUrl: './templates/payment-form.html',
-    styles: [ `:host { display: contents;}`]
+    templateUrl: './templates/payment-form.html'
 })
 export class PaymentFormComponent implements OnInit {
     @Input() lookup: FeePaymentLookup;

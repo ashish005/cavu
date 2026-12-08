@@ -100,7 +100,6 @@ class VendorBranchForm
 @Component({
     selector: 'vendor-branch-ce',
     templateUrl: `./templates/vendor-branch-ce.html`,
-    styles: [`:host { display: contents;}`],
     standalone: false
 })
 export class VendorBranchCEComponent extends VendorBranchForm {

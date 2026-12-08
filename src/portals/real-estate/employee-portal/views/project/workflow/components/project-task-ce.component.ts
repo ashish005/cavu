@@ -7,8 +7,7 @@ import {WorkflowPluginAPIResolver} from "../services/workflow.resolver";
 
 @Component({
     selector: 'project-task-ce',
-    templateUrl: './templates/project-task-ce.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/project-task-ce.html'
 })
 export class ProjectTaskCeComponent implements OnInit {
     @Input() id: any; //process Id

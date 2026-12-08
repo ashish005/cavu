@@ -9,8 +9,7 @@ import {ACTION_ENUM} from "@app-global";
 @Component({
   standalone: false,
     selector: 'fee-type-ce-form',
-    templateUrl: './templates/fee-type-ce-form.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-type-ce-form.html'
 })
 export class FeeTypeCeFormComponent extends FeeTypeForm implements OnInit
 {

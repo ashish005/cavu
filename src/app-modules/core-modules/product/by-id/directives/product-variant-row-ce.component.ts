@@ -7,8 +7,7 @@ import {ProductLookupResolver} from "../../common";
 @Component({
   standalone: false,
     selector: '[variant-row-ce]',
-    templateUrl: `./templates/variant-row-ce.html`,
-    styles: [`:host { display: contents;}`]
+    templateUrl: `./templates/variant-row-ce.html`
 })
 export class ProductVariantRowCeComponent implements OnInit
 {

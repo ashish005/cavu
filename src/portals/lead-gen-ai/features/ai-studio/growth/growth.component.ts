@@ -28,21 +28,7 @@ import { StudioSelectCellComponent, StudioRowActionsCell, StudioBadgeCellCompone
         <org-grid-pagination [page]="apptPage" [count]="apptTotal" [perPage]="apptPageSize" [loading]="apptLoading" (cb)="onApptPage($event)"></org-grid-pagination>
       </section>
     </div>
-  </div>`,
-  styles: [`
-    .growth{padding:16px;max-width:1100px;margin:0 auto}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .card{background:var(--card,#fff);border:1px solid var(--border,#eee);border-radius:10px;padding:14px}
-    .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}h3{margin:0;font-size:14px}
-    .btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer;font-size:12px}
-    .btn.primary{background:#3467d6;color:#fff;border-color:#3467d6}
-    .new{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.new input,.new select{padding:7px;border-radius:6px;border:1px solid var(--border,#ddd);background:inherit;color:inherit}
-    .item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--border,#f0f0f0)}
-    .item small{display:block;color:var(--muted,#888)}.acts{display:flex;gap:6px;align-items:center}
-    .badge{font-size:11px;background:#eee;border-radius:10px;padding:2px 8px}.badge.on{background:#d9f2e4;color:#1a7f4b}
-    .mini{font-size:11px;padding:3px 8px;border-radius:8px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer}
-    .muted{color:var(--muted,#888);font-size:12px}
-  `]
-})
+  </div>`})
 export class GrowthComponent implements OnInit {
   studio = inject(AiStudioService);
   popup = inject(PopupService);

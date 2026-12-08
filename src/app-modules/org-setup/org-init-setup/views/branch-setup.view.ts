@@ -35,7 +35,6 @@ export interface BranchInfo {
     standalone: false,
     selector: 'branch-setup',
     templateUrl: './templates/branch-setup.html',
-    styleUrls: ['./templates/wizard-steps.css'],
     encapsulation: ViewEncapsulation.None
 })
 export class BranchSetupView implements OnInit {

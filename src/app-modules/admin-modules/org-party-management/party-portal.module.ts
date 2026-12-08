@@ -22,8 +22,7 @@ import {PartyDetailView} from "./views/party-detail.view";
             <div class="d-flex flex" style="min-height: 0">
                 <router-outlet (activate)="onActivate($event)"></router-outlet>
             </div>
-        </div>`,
-    styles: [`:host { display: flex; flex: 1 1 auto; min-width: 0; } ::ng-deep ng-component { display: contents; }`]
+        </div>`
 })
 export class PartyPortalShell {
     titleTemplate: TemplateRef<any> | null = null;

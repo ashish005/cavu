@@ -4,10 +4,9 @@ import {Associate, AssociateQueryOptions} from "../domains/associate.serializer"
 import {AssociateService} from "../services/associate.service";
 import {ViewExtender} from "@app-global";
 
-@Component({
+@Component({selector:'st-associate-manage',
   standalone: false,
-    templateUrl: './templates/default-view.html',
-    styles: [`:host { display: contents;}`]
+    templateUrl: './templates/default-view.html'
 })
 export class AssociateManageView extends ViewExtender<Associate> implements OnInit, OnDestroy {
     lookups: any;

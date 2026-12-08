@@ -9,7 +9,6 @@ import {ProductVariant} from "../domains/product-variant.serializer";
 @Component({
     selector: 'product-variant-ce',
     templateUrl: `./templates/product-variant-ce.html`,
-    styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class ProductVariantCEComponent extends ProductVariantForm implements OnInit{

@@ -25,9 +25,8 @@ class VendorExecutiveForm
     populateData(item: any){ this.customForm.patchValue(<any>item);}
 }
 
-@Component({
+@Component({selector:'st-vendor-executive-ce',
     templateUrl: `./templates/vendor-executive-ce.html`,
-    styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class VendorExecutiveCEComponent extends VendorExecutiveForm {

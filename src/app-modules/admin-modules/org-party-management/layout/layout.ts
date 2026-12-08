@@ -1,6 +1,6 @@
 import {Component, TemplateRef} from '@angular/core';
 
-@Component({
+@Component({selector:'st-layout',
     standalone: false,
     template: `
         <div class="app">
@@ -16,8 +16,7 @@ import {Component, TemplateRef} from '@angular/core';
                     <router-outlet (activate)="onActivate($event)"></router-outlet>
                 </div>
             </div>
-        </div>`,
-    styles: [`::ng-deep ng-component{ display: contents;}`]
+        </div>`
 })
 export class PartyLayout {
     public actionTemplate: TemplateRef<any> | null = null;

@@ -4,10 +4,9 @@ import {StudentBatchService} from "../services/student-batch.service";
 import {StudentBatch, StudentBatchQueryOptions} from "../domains/student-batch.serializer";
 import {ViewExtender} from "@app-global";
 
-@Component({
+@Component({selector:'st-student-batch',
     standalone: false,
-    templateUrl: './templates/student-batch.html',
-    styles: [`:host { display: contents;}`]
+    templateUrl: './templates/student-batch.html'
 })
 export class StudentBatchView extends ViewExtender<StudentBatch> implements OnInit {
     override coreState: StudentBatchQueryOptions = new StudentBatchQueryOptions();

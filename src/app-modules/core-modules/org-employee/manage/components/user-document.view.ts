@@ -6,7 +6,6 @@ import {FetchEmployeeService, OrgUserAPIResolver} from "../services";
 @Component({
   standalone: false,
   selector: 'employee-doc',
-  styles: [`:host { display: contents;}`],
   template: ``
   //template: `<same-screen-file-upload-manager userMasterType="employee" isSameScreen="true" [userId]="userId"></same-screen-file-upload-manager>`
 })

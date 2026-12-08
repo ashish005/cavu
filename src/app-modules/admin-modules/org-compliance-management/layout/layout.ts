@@ -1,10 +1,9 @@
 import {Component, TemplateRef} from '@angular/core';
 
 /** Compliance shell: left navigation, the routed view's title and actions, and the view. */
-@Component({
+@Component({selector:'st-layout',
     standalone: false,
-    templateUrl: './layout.html',
-    styles: [`::ng-deep ng-component{ display: contents;}`]
+    templateUrl: './layout.html'
 })
 export class ComplianceLayout {
     public actionTemplate: TemplateRef<any> | null = null;

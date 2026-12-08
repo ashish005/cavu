@@ -1,10 +1,9 @@
 import {ChangeDetectorRef, Component, TemplateRef} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 
-@Component({
+@Component({selector:'st-layout',
   standalone: false,
   templateUrl: './layout.html',
-  styles: [`::ng-deep ng-component{ display: contents;}`],
 })
 export class Layout {
     public actionTemplate: TemplateRef<any>;

@@ -16,10 +16,9 @@ class OrgTaskActivityQueryOptions extends CoreQueryOptions {
         return super.getParamByObject(obj);
     }
 }
-@Component({
+@Component({selector:'st-task-activity',
     standalone: false,
-    templateUrl: './templates/task-activity.html',
-    styles: [`:host { display: contents; } ::ng-deep .month-container{ max-width: 25%; padding: 10px !important; }`]
+    templateUrl: './templates/task-activity.html'
 })
 export class TaskActivityComponent extends CoreEndpointBase implements OnInit, OnDestroy {
     @Input() orgTaskId: any;

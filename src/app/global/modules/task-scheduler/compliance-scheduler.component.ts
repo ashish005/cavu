@@ -13,8 +13,7 @@ import {ShortScheduler} from "./domains/short-scheduler.domain";
 @Component({
     standalone: false,
     selector: 'compliance-frequency-ce',
-    templateUrl: './templates/compliance-scheduler.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/compliance-scheduler.html'
 })
 export class ComplianceFrequencyComponent extends FrequencyExtender implements OnInit
 {

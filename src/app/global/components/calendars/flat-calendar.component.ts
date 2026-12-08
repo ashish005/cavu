@@ -1,9 +1,8 @@
 import {Component, Input, OnInit} from "@angular/core";
-@Component({
+@Component({styleUrls:['./templates/flat-calendar.scss'],
   standalone: true,
   selector: 'flat-calendar',
-  templateUrl: `./templates/flat-calendar.html`,
-  styleUrls: [`./templates/flat-calendar.scss`]
+  templateUrl: `./templates/flat-calendar.html`
 })
 export class FlatCalendarComponent implements OnInit {
   ngOnInit(){}

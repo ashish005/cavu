@@ -114,7 +114,6 @@ class VendorForm
 @Component({
   selector: 'vendor-ce',
   templateUrl: `./templates/vendor-ce.html`,
-  styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class VendorCEComponent extends VendorForm {

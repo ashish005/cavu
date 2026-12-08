@@ -4,10 +4,9 @@ import {StudentInformationService} from "../../services/student-information.serv
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {SharedService} from "@app-global";
 
-@Component({
+@Component({selector:'st-user-information',
   standalone: false,
-  templateUrl: './user-information.html',
-  styles: [`:host { display: contents;}`]
+  templateUrl: './user-information.html'
 })
 export class UserInformationView implements OnInit {
   private title: string;

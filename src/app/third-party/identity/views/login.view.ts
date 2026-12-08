@@ -12,7 +12,6 @@ import {AuthService} from "../auth.service";
 
 @Component({
   selector: 'app-login',
-  styles: [`:host { width: 100%;}`],
   templateUrl: './templates/login.html',
   standalone: true,
   imports: [

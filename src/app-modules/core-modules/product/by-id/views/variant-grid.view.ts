@@ -7,8 +7,7 @@ import {ProductVariantService} from "../services/product.service";
 @Component({
   standalone: false,
     //selector: 'variant-grid',
-    templateUrl: './templates/variant-grid.html',
-  styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/variant-grid.html'
 })
 export class VariantGridComponent extends ViewExtender<ProductVariant> implements OnInit {
     @Input() productId: number;

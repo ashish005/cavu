@@ -7,7 +7,7 @@ import {ProductLookupResolver} from "../../common";
   standalone: false,
     selector: '[variant-price-row-ce]',
     templateUrl: `./templates/variant-price-row-ce.html`,
-    //styles: [`:host { display: contents;}`]
+    //
 })
 export class ProductVariantPriceRowCeComponent
 {

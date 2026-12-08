@@ -8,8 +8,7 @@ import {SessionAPIResolver} from "../services/api.resolver";
 @Component({
   standalone: false,
   selector: 'org-session-create-edit',
-  templateUrl: './templates/session-create-edit.html',
-  styles: [`:host { display: contents; }`]
+  templateUrl: './templates/session-create-edit.html'
 })
 export class SessionCreateEditComponent implements OnInit{
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

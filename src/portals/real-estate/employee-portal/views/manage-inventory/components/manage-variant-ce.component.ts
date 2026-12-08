@@ -5,9 +5,8 @@ import {Product} from "../domains/product.serializer";
 import {ProductPriceService, ProductVariantService} from "../services/product.service";
 import {ProductPriceVariant, ProductVariant, ProductVariantQueryOptions} from "../domains/product-variant.serializer";
 
-@Component({
+@Component({selector:'st-manage-variant-ce',
     templateUrl: `./templates/manage-variant-ce.html`,
-    styles: [`:host { display: contents;}`],
     standalone: false
 })
 export class ManageProductVariantCEComponent extends ViewExtender<ProductVariant> implements OnInit {

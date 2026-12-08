@@ -6,10 +6,9 @@ import {ProductToken} from "../domains/token.serializer";
 import {ProductTokenService} from "../services/product.service";
 import {ProductLookupResolver} from "../../common";
 
-@Component({
+@Component({selector:'st-product-token-ce',
   standalone: false,
-    templateUrl: `./templates/product-token-ce.html`,
-    styles: [`:host { display: contents;}`]
+    templateUrl: `./templates/product-token-ce.html`
 })
 export class ProductTokenCEComponent extends ProductTokenForm implements OnInit{
     get actionType (){ return (this.id) ? ACTION_ENUM.UPDATE: ACTION_ENUM.ADD; };

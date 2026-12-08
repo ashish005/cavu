@@ -72,28 +72,7 @@ import { StudioRowActionsCell, StudioBadgeCellComponent } from '../entities/grid
         <org-grid [data]="analytics?.providers || []" [options]="providersGrid"></org-grid>
       </section>
     </div>
-  </div>`,
-  styles: [`
-    .ops{padding:16px;max-width:1100px;margin:0 auto}.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    h2{margin:0;font-size:18px}.card{background:var(--card,#fff);border:1px solid var(--border,#eee);border-radius:10px;padding:14px;margin-bottom:14px}
-    h3{margin:0 0 10px;font-size:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .btn{padding:6px 14px;border-radius:6px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer}
-    .btn.primary{background:#3467d6;color:#fff;border-color:#3467d6}
-    .filters{display:flex;gap:6px;margin-bottom:8px}.chip{padding:3px 10px;border-radius:12px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer;font-size:12px}
-    .chip.on{background:#3467d6;color:#fff;border-color:#3467d6}
-    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--border,#f0f0f0);text-align:left}
-    .badge{font-size:11px;background:#eee;border-radius:10px;padding:2px 8px}.badge.ok{background:#d9f2e4;color:#1a7f4b}.badge.dead{background:#fde2e2;color:#c0392b}.badge.on{background:#d9f2e4;color:#1a7f4b}
-    .mini{font-size:11px;padding:3px 8px;border-radius:8px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer}
-    .item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--border,#f0f0f0)}
-    .item small{display:block;color:var(--muted,#888)}.url{font-size:12px;word-break:break-all}.acts{display:flex;gap:6px;align-items:center}
-    .new{display:flex;gap:6px;margin-bottom:8px}.new input,.ping input{padding:7px;border-radius:6px;border:1px solid var(--border,#ddd);background:inherit;color:inherit;flex:1}
-    .ping{display:flex;gap:6px;margin-top:10px;align-items:center}.muted{color:var(--muted,#888);font-size:12px}
-    .prov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px}
-    .prov{border:1px solid var(--border,#eee);border-radius:8px;padding:10px}.prov.live{border-color:#1a9e5c;background:#f4fdf8}
-    .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-    .p-acts{display:flex;gap:6px;margin-top:8px}.runout{margin-top:10px;padding:8px;background:#f0f6ff;border-radius:8px;font-size:12px}
-  `]
-})
+  </div>`})
 export class OpsComponent implements OnInit {
   studio = inject(AiStudioService);
   jobs: Job[] = []; hooks: Hook[] = []; schedules: Schedule[] = [];

@@ -8,10 +8,9 @@ import {
   StudyModeTypeQueryOptions
 } from "../domains/study-type.serializer";
 
-@Component({
+@Component({selector:'st-study-mode-list',
   standalone: false,
-  templateUrl: './templates/study-mode-list.html',
-  styles: [`:host{ display: contents; }`]
+  templateUrl: './templates/study-mode-list.html'
 })
 export class StudyModeListComponent implements OnInit {
   submitted: boolean = false;

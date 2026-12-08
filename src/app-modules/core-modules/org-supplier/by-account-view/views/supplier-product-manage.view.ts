@@ -5,8 +5,7 @@ import {SupplierFacilityService} from "../services/vendor.service";
 import {VendorProduct, VendorProductQueryOptions} from "../domains/vendor-product.serializer";
 import {VendorByIdAPIResolver} from "../services/api.resolver";
 
-@Component({
-    styles: [`:host { display: contents;}`],
+@Component({selector:'st-supplier-product-manage',
     templateUrl: './templates/default-view.html',
   standalone: false
 })

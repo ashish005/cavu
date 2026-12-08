@@ -10,47 +10,7 @@ import {LookupVoucherType, OrgLookupService} from "@app-global";
 @Component({
   standalone: false,
   selector: 'particular-update',
-  templateUrl: './particular-update.html',
-  styles: [`
-     :ng-host input#search {
-          color: inherit;
-          padding: unset;
-          width: 60vw;
-          height: 30px !important;
-          border-top-right-radius: 5px;
-          border-top-left-radius: 5px;
-          border: none;
-          outline: none;
-      }
-
-      ul {
-          background: #fff;
-          border-bottom-right-radius: 5px;
-          border-bottom-left-radius: 5px;
-         /* height: 0;*/
-          overflow: hidden;
-          box-shadow: 1px 2px 5px rgba(0,0,0,0.2);
-          transition: .4s height;
-          padding-left: 0px;
-      }
-
-      ul li {
-          font-size: 12px;
-          padding: 4px;
-          list-style: none;
-          border-top: 1px solid #ddd;
-      }
-
-      .match {
-          font-weight: 600;
-      }
-
-      @media only screen and (min-width: 600px) {
-          input#search {
-              width: 100%;
-          }
-      }
-  `]
+  templateUrl: './particular-update.html'
 })
 export class ParticularUpdateSearch implements OnInit {
   @Input() customForm: FormGroup;

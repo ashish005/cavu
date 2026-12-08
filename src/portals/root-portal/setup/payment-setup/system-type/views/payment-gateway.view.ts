@@ -13,10 +13,9 @@ import {PaymentGatewayService} from "../services/payment-gateway.service";
 import {PaymentSetupLookupAPIResolver} from "../../api.resolver";
 import {PaymentSystemTypeLookup} from "../../lookup.serializer";
 
-@Component({
+@Component({selector:'st-payment-gateway',
   standalone: false,
     templateUrl: './templates/payment-gateway.html',
-    styles: [`:host { display: contents; }`],
 })
 export class PaymentGatewayView extends ViewExtender<PaymentGateway> implements OnInit, OnDestroy {
     override coreState: PaymentGatewayQueryOptions = new PaymentGatewayQueryOptions();

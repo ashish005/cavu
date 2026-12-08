@@ -6,8 +6,7 @@ import {VendorByIdAPIResolver} from "../services/api.resolver";
 import {VendorExecutiveCEComponent} from "../components/vendor-executive-ce.component";
 import {SupplierExecutiveService} from "../services/supplier-executive.service";
 
-@Component({
-    styles: [`:host { display: contents;}`],
+@Component({selector:'st-supplier-executive',
     templateUrl: './templates/default-view.html',
   standalone: false
 })

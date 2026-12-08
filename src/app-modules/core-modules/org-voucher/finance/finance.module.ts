@@ -60,10 +60,7 @@ interface NavSection { title: string; items: NavItem[]; }
                     <router-outlet (activate)="onActivate($event)"></router-outlet>
                 </div>
             </div>
-        </div>`,
-    styles: [`:host { display: flex; flex: 1 1 auto; min-width: 0; } ::ng-deep ng-component { display: contents; }
-        .fin-nav-link { color: inherit; border-left: 3px solid transparent; } .fin-nav-link.active { border-left-color: currentColor; background: rgba(120,130,140,.08); }
-        .fin-nav-link:hover { background: rgba(120,130,140,.06); text-decoration: none; }`]
+        </div>`
 })
 export class FinanceShell {
     titleTemplate: TemplateRef<any> | null = null;

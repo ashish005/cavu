@@ -20,7 +20,7 @@ import {OrgWorkflowPhaseLookup} from "../../domains/lookup";
 
 @Component({
     selector: 'project-workflow-manage',
-    templateUrl: './templates/project-workflow.html', styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/project-workflow.html'
 })
 export class ProjectWorkflowManageView extends ProjectStagesForm implements OnInit, OnDestroy{
     orgProjectFilter = (listItem: ProjectProcess, compareItem: OrgWorkflowPhaseLookup)=> {

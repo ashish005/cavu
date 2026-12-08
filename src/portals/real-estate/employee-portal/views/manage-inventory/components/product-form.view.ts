@@ -10,7 +10,6 @@ import {CategoryLookup} from "../domains/product.lookup";
 @Component({
   selector: 'product-form',
   templateUrl: './templates/product-form.html',
-  styles: [`:host{ display: contents; }`],
   standalone: false
 })
 export class ProductFormComponent extends ProductForm implements OnInit

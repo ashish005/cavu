@@ -6,10 +6,9 @@ import {RailModeService} from "../services/rail-mode.service";
 import {PaymentRailLookup} from "../../lookup.serializer";
 import {PaymentSetupLookupAPIResolver} from "../../api.resolver";
 
-@Component({
+@Component({selector:'st-rail-mode',
   standalone: false,
   templateUrl: './templates/country-rail.html',
-  styles: [`:host { display: contents; }`],
 })
 export class RailModeView extends ViewExtender<RailMode> implements OnInit, OnDestroy {
     rail: PaymentRailLookup;

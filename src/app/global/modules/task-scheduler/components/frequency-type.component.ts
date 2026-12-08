@@ -108,7 +108,6 @@ class FrequencyCEComponent extends FrequencyExtender
     standalone: false,
     selector: 'frequency-type-ce',
     templateUrl: './templates/frequency-type-ce.html',
-    styles: [`:host{ display: contents; }`],
     providers: [SchedulerService]
 })
 export class FeeFrequencyComponent extends FrequencyCEComponent implements OnInit

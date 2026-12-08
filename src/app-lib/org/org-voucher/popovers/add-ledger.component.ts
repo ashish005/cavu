@@ -106,8 +106,7 @@ export class LedgerFormComponent {
 @Component({
     standalone: false,
     selector: 'add-ledger',
-    templateUrl: './templates/add-ledger.html',
-    styles: [`:host .popover {  max-width: 500px; }`]
+    templateUrl: './templates/add-ledger.html'
 })
 export class AddLedgerComponent extends LedgerFormComponent implements OnInit {
     submitted: boolean = false;

@@ -5,9 +5,8 @@ import {BusinessHostConfig} from "../domains/business-host.serializer";
 import {environment} from "@app-environments";
 import {BusinessService} from "../services/business.service";
 
-@Component({
+@Component({selector:'st-create-edit-business',
   templateUrl: 'templates/create-edit-business.html',
-  styles: [`:host {display: contents;}`],
   standalone: false
 })
 export class CreateEditBusinessView implements OnInit {

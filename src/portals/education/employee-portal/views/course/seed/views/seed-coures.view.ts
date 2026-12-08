@@ -5,11 +5,11 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {CourseSeederAPIResolver} from "../services/api.resolver";
 import {CourseSeedService} from "../services/course-seeder.service";
 
-@Component({
+@Component({selector:'st-seed-coures',
   standalone: false,
   templateUrl: './templates/seed-coures.html',
-  //styles: [`:host {display: contents;}`]
-  styles: [`:host ::ng-deep drop-down button { font-size: .7rem !important; }`]
+  //
+  
 })
 export class SeedCouresView implements OnInit {
   public activeStream: any = {

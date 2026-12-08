@@ -20,21 +20,6 @@ import {EventFrequencyTypeLookup, OrgWorkflowAPIResolver} from "../../services/o
   standalone: false,
   selector: 'scheduler-info',
   templateUrl: './templates/scheduler-info.html',
-  styles:[`
-    :host { display: contents; }
-  :host ::ng-deep .ng-select.ng-select-single .ng-select-container .ng-value-container, .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-value{
-  margin: 5px;
-  }
-
-  :host ::ng-deep .list-item {
-    padding: 0 .5rem !important;
-  }
-  :host ::ng-deep li.small-area {
-      float: left;
-      width: 30px;
-      background: red;
-    }
-  `],
   providers: [SchedulerService]
 })
 export class SchedulerInfoComponent extends SchedularForm implements OnInit, OnDestroy {

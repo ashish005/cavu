@@ -10,8 +10,7 @@ const translatePath = 'modules.project.sub_module';
     selector: 'voucher-ce',
     standalone: false,
     templateUrl: './templates/voucher.html',
-    providers: [VoucherService],
-    styles: [`:host { display: contents; } ::ng-deep .w-specific { width: 150px} input, select { height: 20px }`]
+    providers: [VoucherService]
 })
 export class VoucherLayout extends FinancialVoucherExtension {
     @Output() onOk: EventEmitter<boolean> = new EventEmitter<boolean>();

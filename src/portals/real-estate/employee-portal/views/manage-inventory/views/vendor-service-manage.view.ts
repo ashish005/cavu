@@ -11,9 +11,8 @@ import {
 import {ProductService} from "../services/product.service";
 import {ProductFormComponent} from "../components/product-form.view";
 
-@Component({
+@Component({selector:'st-vendor-service-manage',
   standalone: false,
-    styles: [`:host { display: contents;}`],
     templateUrl: './templates/default-view.html'
 })
 export class VendorServicesManageView extends ViewExtender<Product> implements OnInit {

@@ -5,9 +5,9 @@ import {COURSE_VIEW} from "../enums/course-view.enum";
 import {CourseService} from "../services/course.service";
 import {Course} from "../domain/course.serializer";
 
-@Component({
+@Component({selector:'st-layout',
   standalone: false,
-    templateUrl: './layout.html', styles: [`:host { display: contents;}`]
+    templateUrl: './layout.html'
 })
 export class CourseLayout implements OnInit, OnDestroy {
   @ViewChild('popupOptionsTemplate', { static: true }) public popupOptionsTemplate: TemplateRef<any>;

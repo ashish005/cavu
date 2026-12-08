@@ -7,10 +7,9 @@ import {PaymentRailLookup} from "../../lookup.serializer";
 import {PaymentSetupLookupAPIResolver} from "../../api.resolver";
 import {take} from "rxjs";
 
-@Component({
+@Component({selector:'st-rail-currency',
   standalone: false,
   templateUrl: './templates/country-rail.html',
-  styles: [`:host { display: contents; }`],
 })
 export class RailCurrencyView extends ViewExtender<RailCurrency> implements OnInit, OnDestroy {
     rail: PaymentRailLookup;

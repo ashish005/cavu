@@ -13,10 +13,9 @@ import {PaymentModeService} from "../services/payment-mode.service";
 import {ActivatedRoute} from "@angular/router";
 import {GridUISwitchCellComponent, ViewExtender} from "@app-global";
 
-@Component({
+@Component({selector:'st-bank-instrument-info',
     standalone: false,
-    templateUrl: './templates/bank-instrument-info.html',
-    styles:[`:host { display: contents; }`]
+    templateUrl: './templates/bank-instrument-info.html'
 })
 export class BankInstrumentInfoComponent extends ViewExtender<PaymentMode> implements  OnInit, OnDestroy {
     override coreState: PaymentModeQueryOptions = new PaymentModeQueryOptions();

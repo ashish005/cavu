@@ -34,22 +34,7 @@ import { ThreadPopupComponent } from '../popups/thread-popup.component';
         </div>
       </section>
     </div>
-  </div>`,
-  styles: [`
-    .conv{padding:16px;max-width:1100px;margin:0 auto}.cols{display:grid;grid-template-columns:340px 1fr;gap:14px;height:calc(100vh - 180px)}
-    .card{background:var(--card,#fff);border:1px solid var(--border,#eee);border-radius:10px;padding:14px;display:flex;flex-direction:column;overflow:hidden}
-    .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}h3{margin:0;font-size:14px}
-    .btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer;font-size:12px}
-    .btn.primary{background:#3467d6;color:#fff;border-color:#3467d6}
-    .new{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.new input{padding:7px;border-radius:6px;border:1px solid var(--border,#ddd);background:inherit;color:inherit}
-    .th{padding:8px;border-bottom:1px solid var(--border,#f0f0f0);cursor:pointer;border-radius:6px}.th.on{background:#f0f6ff}.th small{display:block;color:var(--muted,#888)}
-    .msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-    .msg{background:#f4f6f9;border-radius:8px;padding:8px 10px;font-size:13px;max-width:80%}.msg.out{align-self:flex-end;background:#e3edff}.msg.ai{border-left:3px solid #3467d6}
-    .msg small{display:block;color:var(--muted,#888);font-size:11px}
-    .composer{display:flex;gap:8px}.composer input{flex:1;padding:8px;border-radius:6px;border:1px solid var(--border,#ddd);background:inherit;color:inherit}
-    .muted{color:var(--muted,#888);font-size:12px}
-  `]
-})
+  </div>`})
 export class ConversationsComponent implements OnInit {
   studio = inject(AiStudioService);
   popup = inject(PopupService); shared = inject(SharedService);

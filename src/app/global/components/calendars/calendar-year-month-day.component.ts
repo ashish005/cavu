@@ -15,70 +15,7 @@ interface CalendarOptions {
     selector: 'calendar-year-month-day',
     templateUrl: `./templates/calendar-year-month-day.html`,
     standalone: true,
-    imports: [ CommonModule ],
-    styles: [`
-    table.month tr td.disabled, table.month tr td.disabled:hover { color: #ddd; }
-    table.month th.month-title {
-      font-size: 0.6rem;/*font-size: 14px;*/
-      padding-bottom: 5px
-    }
-
-    table.month th.day-header {
-      font-size: 0.6rem;/*font-size: 10px*/
-    }
-
-    table.month tr td,table.month tr th {
-      padding: 0
-    }
-
-    table.month td.week-number {
-      cursor: default;
-      font-weight: 500;
-      border-right: 1px solid #eee;
-      padding: 5px
-    }
-
-    table.month tr td .day-content {
-      /*-webkit-border-radius: 4px;
-      -moz-border-radius: 4px;
-      border-radius: 4px;*/
-      padding: 5px 6px
-    }
-
-    .table-striped .calendar table.month tr td,.table-striped .calendar table.month tr th {
-      background-color: transparent
-    }
-
-    table.month td.day .day-content:hover {
-      background: rgba(0,0,0,.2);
-      cursor: pointer
-    }
-
-    table.month td.day.disabled .day-content:hover,
-    table.month tr td.new,
-    table.month tr td.new:hover,
-    table.month tr td.old,
-    table.month tr td.old:hover {
-      background: 0 0;
-      cursor: default
-    }
-
-    table.month tr td.range .day-content {
-      background: rgba(0,0,0,.2);
-      -webkit-border-radius: 0;
-      -moz-border-radius: 0;
-      border-radius: 0
-    }
-
-    table.month tr td.range.range-start .day-content {
-      /*border-top-left-radius: 4px;
-      border-bottom-left-radius: 4px*/
-    }
-
-    table.month tr td.range.range-end .day-content {
-      /*border-top-right-radius: 4px;
-      border-bottom-right-radius: 4px*/
-    }`]
+    imports: [ CommonModule ]
 })
 export class CalendarYearMonthDayComponent implements OnInit {
     //@ViewChild('todayDate', {static: true, read: ElementRef}) el: ElementRef;

@@ -10,7 +10,7 @@ import {CourseLookupService} from "../services/api.resolver";
 import {CourseSubjectForm} from "../forms/course-subject.form";
 import {Course} from "../domain/course.serializer";
 
-@Component({ standalone: false, selector: 'course-section-ce', templateUrl: './templates/course-section.html', styles: [`:host { display: contents;}`] })
+@Component({ standalone: false, selector: 'course-section-ce', templateUrl: './templates/course-section.html' })
 export class CourseSectionCeComponent extends CourseSubjectForm implements OnInit
 {
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

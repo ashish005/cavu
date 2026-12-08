@@ -45,8 +45,7 @@ import {Component, ElementRef, Input, OnInit} from '@angular/core';
 
 @Component({
   selector: '[typing]',
-  template:'<span class="wrap"></span>',
-    styles:[`.typewrite > .wrap { border-right: 0.08em solid #fff}`], standalone: true
+  template:'<span class="wrap"></span>', standalone: true
 })
 export class TypingComponent implements OnInit {
   @Input() options: any;

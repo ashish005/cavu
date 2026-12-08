@@ -82,8 +82,7 @@ class GatewayMapper {
 
 @Component({
     selector: 'payment-option',
-    templateUrl: './payment-form.html',
-    styles: [ `:host { display: contents;}`], standalone: false
+    templateUrl: './payment-form.html', standalone: false
 })
 export class PaymentComponent extends CoreEndpointBase implements OnInit {
     paymentModes: Array<GatewayMapper> = [];

@@ -11,7 +11,6 @@ import {SeedStatusComponent} from "../components/seed-status.component";
     standalone: false,
     selector: 'seed-application',
     templateUrl: './templates/seed-application.html',
-    styleUrls: ['./templates/wizard-steps.css'],
     encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })

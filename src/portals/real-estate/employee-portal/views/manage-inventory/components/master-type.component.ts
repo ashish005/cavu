@@ -5,9 +5,8 @@ import {Subscription, catchError, Observable} from "rxjs";
 
 const getTranslationString = (key) => `master_type.project.${key}`;
 
-@Component({
+@Component({selector:'st-master-type',
   templateUrl: './templates/master-type.html',
-  styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class MasterTypeLayout extends CoreEndpointBase implements OnInit, OnDestroy {

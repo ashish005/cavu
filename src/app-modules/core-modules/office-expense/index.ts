@@ -43,10 +43,7 @@ interface NavSection { title: string; items: NavItem[]; }
                 </div>
                 <div class="d-flex flex" style="min-height: 0"><router-outlet (activate)="onActivate($event)"></router-outlet></div>
             </div>
-        </div>`,
-    styles: [`:host { display: flex; flex: 1 1 auto; min-width: 0; } ::ng-deep ng-component { display: contents; }
-        .exp-nav-link { color: inherit; border-left: 3px solid transparent; } .exp-nav-link.active { border-left-color: currentColor; background: rgba(120,130,140,.08); }
-        .exp-nav-link:hover { background: rgba(120,130,140,.06); text-decoration: none; }`]
+        </div>`
 })
 export class ExpenseShell implements OnInit {
     private readonly destroyRef = inject(DestroyRef);

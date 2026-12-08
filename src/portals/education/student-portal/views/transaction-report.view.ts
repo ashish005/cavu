@@ -4,10 +4,9 @@ import {ViewExtender} from "@app-global";
 import {TransactionService} from "../services/transaction.service";
 import {OnlineTransaction, OnlineTransactionQueryOptions} from "../domains/online-transaction.serializer";
 
-@Component({
+@Component({selector:'st-transaction-report',
     standalone: false,
-    templateUrl: './templates/transation-report.html',
-    styles: [`:host { display: contents;}`]
+    templateUrl: './templates/transation-report.html'
 })
 export class TransationReportView extends ViewExtender<OnlineTransaction> implements OnInit {
     public accountId: any;

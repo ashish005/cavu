@@ -7,8 +7,7 @@ import {DateFormatCell, FullDateFormatCell, ViewExtender} from "@app-global";
 @Component({
     standalone: false,
   selector: 'batch-receipt',
-  templateUrl: './templates/batch-receipt.html',
-  styles: [`:host { display: contents;}`]
+  templateUrl: './templates/batch-receipt.html'
 })
 export class BatchReceiptComponent extends ViewExtender<BatchReceipt> implements OnInit {
   @Input() accountId: string;

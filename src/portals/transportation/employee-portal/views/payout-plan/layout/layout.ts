@@ -2,9 +2,8 @@ import {Component, OnInit, TemplateRef} from '@angular/core';
 import {PayoutPlanLookupService} from "../services/api.resolver";
 import {ActivatedRoute} from "@angular/router";
 
-@Component({
+@Component({selector:'st-layout',
   templateUrl: './layout.html',
-  styles: [':host ::ng-deep { display: contents; }'],
   standalone: false
 })
 export class PayoutLayout implements OnInit {

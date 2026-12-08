@@ -6,10 +6,9 @@ import {SoftwareLookup} from "../domains/lookup.serializer";
 import {SoftwarePrice} from "../domains/software.serializer";
 import {Subscription} from "rxjs";
 
-@Component({
+@Component({selector:'st-software-plan',
   standalone: false,
   templateUrl: './templates/software-plan.html',
-  styles: [`:host { display: contents; }`],
 })
 export class SoftwarePlanView implements OnInit, OnDestroy {
     softwarePlan: SoftwarePrice;

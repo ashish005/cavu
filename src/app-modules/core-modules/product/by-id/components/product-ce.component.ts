@@ -8,8 +8,7 @@ import {ProductLookupResolver} from "../../common";
 @Component({
   standalone: false,
   selector: 'product-ce',
-  templateUrl: './templates/product-ce.html',
-  styles: [`:host { display: contents;}`]
+  templateUrl: './templates/product-ce.html'
 })
 export class ProductCEComponent extends ProductForm implements OnInit
 {

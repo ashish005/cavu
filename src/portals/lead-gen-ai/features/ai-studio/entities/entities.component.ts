@@ -129,46 +129,7 @@ type Mode = 'db' | 'score' | 'contacts';
       <h4>Decision makers &amp; contacts</h4>
       <p class="muted">{{ contact(sel) || '—' }}</p>
     </aside>
-  </div>`,
-  styles: [`
-    .ent{padding:16px;max-width:1200px;margin:0 auto;position:relative}
-    .cls-tabs{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-    .filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-    .chip{padding:4px 10px;border-radius:14px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer;font-size:12px}
-    .chip.on{background:#3467d6;color:#fff;border-color:#3467d6}
-    .btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer;font-size:12px}
-    .btn.primary{background:#3467d6;color:#fff;border-color:#3467d6}.btn.danger{color:#c0392b;border-color:#f3c1c1}
-    .btn:disabled{opacity:.5;cursor:default}
-    .card{background:var(--card,#fff);border:1px solid var(--border,#eee);border-radius:10px;padding:14px;margin-bottom:14px}
-    .muted{color:var(--muted,#888);font-size:12px}
-    .rubric{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-bottom:14px}
-    .rubric .field label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
-    .rubric input[type=range]{width:100%;accent-color:#3467d6}
-    .rubric .btn{grid-column:1/-1;width:fit-content}
-    .dossier{position:fixed;right:0;top:0;bottom:0;width:380px;background:var(--card,#fff);border-left:1px solid var(--border,#eee);padding:16px;overflow:auto;box-shadow:-4px 0 16px rgba(0,0,0,.08);z-index:50}
-    .d-head{display:flex;justify-content:space-between;align-items:center}h4{margin:16px 0 6px;font-size:13px}
-    .d-acts{display:flex;gap:8px;margin:10px 0}
-    .nba{background:#f0f6ff;border-radius:8px;padding:8px 10px;font-size:12px}
-    .funnel{display:grid;grid-template-columns:140px 1fr 130px;gap:8px;align-items:center;padding:5px 0;font-size:13px}
-    .f-label{color:var(--muted,#888);font-size:12px}.f-bar{height:8px;background:#eef1f8;border-radius:4px;overflow:hidden}
-    .f-fill{height:100%;background:linear-gradient(90deg,#3467d6,#6ea8ff);border-radius:4px}
-    .f-count{text-align:right}.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eee}
-    .badge.ok{background:#d9f2e4;color:#1a7f4b}.badge.warn{background:#fef3c7;color:#92400e}
-    .bulkbar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:80}
-    .bulkbar select{padding:6px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff}
-    .bulkbar .btn{background:#334155;border-color:#475569;color:#fff}
-    .ev{padding:6px 0;border-bottom:1px solid var(--border,#f5f5f5);font-size:13px}
-    .ev .v{color:#1a9e5c}.ev .flag{color:#d97706}.ev small{display:block}.ev-top{display:flex;gap:6px;align-items:center}
-    .ev-acts{display:flex;gap:6px;margin-top:4px}
-    .mini{font-size:11px;padding:2px 8px;border-radius:8px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer}
-    .add-ev,.oa-actions{display:flex;gap:6px;margin-bottom:6px}
-    .add-ev input,.outreach textarea,.outreach select,.add-ev select{padding:6px;border-radius:6px;border:1px solid var(--border,#ddd);background:inherit;color:inherit;font-size:12px}
-    .add-ev input{flex:1;min-width:0}
-    .outreach textarea{width:100%;box-sizing:border-box;resize:vertical}
-    .outreach .btn{width:100%;margin-top:6px}
-    .hist .h-item{border-left:2px solid #e2e8f0;padding:2px 0 6px 10px;font-size:12px;margin-left:3px}
-  `]
-})
+  </div>`})
 export class EntitiesComponent implements OnInit {
   studio = inject(AiStudioService);
   popup = inject(PopupService);

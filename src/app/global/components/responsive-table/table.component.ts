@@ -26,7 +26,7 @@ export abstract class DynamicComponent {
     cb: EventEmitter<any>;
 }
 
-@Component({ selector: 'dynamic-content', template: `<div #container></div>`, standalone: true })
+@Component({styleUrls:['table.scss'], selector: 'dynamic-content', template: `<div #container></div>`, standalone: true })
 export class DynamicContentComponent implements OnInit, OnDestroy {
   @ViewChild('container', { read: ViewContainerRef, static: true })
   container: ViewContainerRef;
@@ -70,7 +70,7 @@ export class DynamicContentComponent implements OnInit, OnDestroy {
   }
 }
 
-@Component({ selector: 'org-grid', templateUrl: './table.html', styleUrls: [`table.scss`], standalone: true, imports: [CommonModule, LoaderComponent, DynamicContentComponent] })
+@Component({ selector: 'org-grid', templateUrl: './table.html', standalone: true, imports: [CommonModule, LoaderComponent, DynamicContentComponent] })
 export class TableComponent implements OnInit {
   // paged items
   pagedItems: any[];

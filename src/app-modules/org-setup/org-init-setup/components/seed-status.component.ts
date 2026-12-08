@@ -19,7 +19,6 @@ const STAGES: ReadonlyArray<{key: SeedStatus; label: string}> = [
     standalone: false,
     selector: 'seed-status',
     templateUrl: './templates/seed-status.html',
-    styleUrls: ['./templates/seed-status.css'],
     encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })

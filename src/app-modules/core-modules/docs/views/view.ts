@@ -16,36 +16,7 @@ interface DocSection {
 
 @Component({
   standalone: false,
-  templateUrl: './templates/view.html',
-  styles: [`
-    .docs-hero { padding: 28px 8px 8px; }
-    .docs-hero h2 { margin: 0 0 6px; font-size: 24px; font-weight: 700; color: var(--st-text, #1e293b); }
-    .docs-hero p { margin: 0 0 16px; color: var(--st-muted, #64748b); font-size: 14px; max-width: 640px; }
-    .docs-search { position: relative; max-width: 480px; }
-    .docs-search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
-    .docs-search input {
-      width: 100%; padding: 10px 12px 10px 36px; border: 1px solid var(--st-border, #e2e8f0);
-      border-radius: 10px; font-size: 14px; background: var(--st-card, #fff); color: var(--st-text, #1e293b);
-    }
-    .docs-search input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.12); }
-    .docs-section { margin-top: 26px; }
-    .docs-section-title {
-      display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700;
-      color: var(--st-text, #1e293b); margin-bottom: 12px;
-    }
-    .docs-section-title i { color: #3b82f6; width: 20px; text-align: center; }
-    .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-    .doc-card {
-      background: var(--st-card, #fff); border: 1px solid var(--st-border, #e2e8f0);
-      border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: box-shadow .15s, border-color .15s;
-    }
-    .doc-card:hover { border-color: #93c5fd; box-shadow: 0 4px 14px rgba(59,130,246,.08); }
-    .doc-card h5 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--st-text, #1e293b); }
-    .doc-card p { margin: 0; font-size: 12.5px; color: var(--st-muted, #64748b); line-height: 1.5; }
-    .doc-body { margin-top: 8px; font-size: 13px; color: #475569; line-height: 1.65; }
-    .doc-body p { margin: 0 0 8px; }
-    .doc-empty { padding: 40px 0; text-align: center; color: var(--st-muted, #64748b); }
-  `]
+  templateUrl: './templates/view.html'
 })
 export class DefaultView implements OnInit {
   searchText = '';

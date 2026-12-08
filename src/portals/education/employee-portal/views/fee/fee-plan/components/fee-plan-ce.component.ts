@@ -7,11 +7,10 @@ import {CourseLookup, OrgSessionLookup} from "../domains/fee-plan.lookup";
 import {ACTION_ENUM, fadeInOut} from "@app-global";
 import {FeePlanService} from "../services/fee-plan.service";
 
-@Component({
+@Component({selector:'st-fee-plan-ce',
     standalone: false,
     templateUrl: './templates/fee-plan-ce.html',
-    animations: [fadeInOut],
-    styles: [`:host{ display: contents; }`]
+    animations: [fadeInOut]
 })
 export class FeePlanCeComponent extends FeePlanForm implements OnInit, OnDestroy {
     @ViewChild('popupOptionsTemplate', { static: true }) public popupOptionsTemplate: TemplateRef<any>;

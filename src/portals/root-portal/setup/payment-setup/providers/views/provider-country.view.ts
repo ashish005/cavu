@@ -6,10 +6,9 @@ import {PaymentProviderLookup} from "../../lookup.serializer";
 import {ProviderCountryService} from "../services/provider-country.service";
 import {ProviderCountry, ProviderCountryQueryOptions} from "../domains/provider-country.serializer";
 
-@Component({
+@Component({selector:'st-provider-country',
   standalone: false,
   templateUrl: './templates/payment-provider.html',
-  styles: [`:host { display: contents; }`],
 })
 export class ProviderCountryView extends ViewExtender<ProviderCountry> implements OnInit, OnDestroy {
     provider: PaymentProviderLookup;

@@ -12,7 +12,6 @@ const APP_HOME = '/app';
     standalone: false,
     selector: 'finalize-setup',
     templateUrl: './templates/finalize-setup.html',
-    styleUrls: ['./templates/wizard-steps.css'],
     encapsulation: ViewEncapsulation.None,
     providers: [OrgSettingService]
 })

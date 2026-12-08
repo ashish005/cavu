@@ -11,11 +11,10 @@ import {ActivatedRoute} from "@angular/router";
 import {FileUploadAsComponent} from "./components";
 import {SharedService} from "../../shared.service";
 
-@Component({
+@Component({styleUrls:['./file-upload-manager.scss'],
   standalone: false,
   selector: 'file-upload-manager',
-  templateUrl: './templates/upload-manager.html',
-  styleUrls: ['./file-upload-manager.scss']
+  templateUrl: './templates/upload-manager.html'
 })
 export class UploadManagerView implements OnInit {
   public message: string;

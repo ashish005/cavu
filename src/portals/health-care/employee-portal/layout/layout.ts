@@ -2,10 +2,9 @@ import {Component, OnInit} from "@angular/core";
 import {ActivatedRoute, Router} from "@angular/router";
 import {AppPermissionService, buildEmployeeNav} from "@app-global";
 
-@Component({
+@Component({selector:'st-layout',
   standalone: false,
-  templateUrl: './templates/layout.html',
-  styles: [`::ng-deep ng-component{ display: contents;}`]
+  templateUrl: './templates/layout.html'
 })
 export class MainLayout implements OnInit {
     public navList: Array<any> = buildEmployeeNav(this.permService, [

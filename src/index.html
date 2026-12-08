@@ -240,7 +240,10 @@
 <body>
   <app-body></app-body>
   <div id="appLoader" class="loading" style="display: none;">
-    <small style="padding: 10px;">Loading...</small>
+    <div class="app-loader-card">
+      <span class="app-loader-ring"></span>
+      <span class="app-loader-text">Loading</span>
+    </div>
   </div>
   <div #popup id="app-popup"></div>
 </body>

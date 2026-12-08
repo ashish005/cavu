@@ -10,7 +10,7 @@ import {CourseSectionService} from "../services/course.service";
     standalone: false,
     selector: 'course-subject-ce',
     providers: [CourseSectionService],
-    templateUrl: './templates/course-subject.html', styles: [`:host { display: contents;}`]
+    templateUrl: './templates/course-subject.html'
 })
 export class CourseSubjectCeComponent implements OnInit
 {

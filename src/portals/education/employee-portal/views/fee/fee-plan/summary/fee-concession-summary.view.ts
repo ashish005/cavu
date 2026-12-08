@@ -8,8 +8,7 @@ import {ViewExtender} from "@app-global";
 @Component({
     standalone: false,
     selector: 'fee-concession',
-    templateUrl: './templates/fee-concession.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-concession.html'
 })
 export class FeeConcessionSummaryView extends ViewExtender<FeeConcessionType> implements OnInit {
     @ViewChild('feeConcessionForm', { static: true }) public feeConcessionForm;

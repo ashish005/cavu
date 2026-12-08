@@ -5,10 +5,9 @@ import {BatchCourseFee, BatchCourseFeeQueryOptions} from "../domains/batch-cours
 import {StudentSummaryService} from "../services";
 import {ViewExtender} from "@app-global";
 
-@Component({
+@Component({selector:'st-student-batch-details',
     standalone: false,
-    templateUrl: './templates/student-batch-details.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/student-batch-details.html'
 })
 export class StudentBatchDetailsView extends ViewExtender<BatchCourseFee> implements OnInit {
     @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

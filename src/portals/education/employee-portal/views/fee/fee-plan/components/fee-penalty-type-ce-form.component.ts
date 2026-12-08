@@ -9,8 +9,7 @@ import {FeePenaltyTypeService} from "../services/fee-penalty-type.service";
 @Component({
     standalone: false,
     selector: 'fee-penalty-type-ce-form',
-    templateUrl: './templates/fee-penalty-type-ce-form.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-penalty-type-ce-form.html'
 })
 export class FeePenaltyTypeCeFormComponent extends FeePenaltyTypeForm
 {

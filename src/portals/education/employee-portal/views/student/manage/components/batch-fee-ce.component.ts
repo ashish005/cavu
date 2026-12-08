@@ -23,7 +23,6 @@ import {ACTION_ENUM} from "@app-global";
     standalone: false,
     selector: 'batch-fee-ce',
     templateUrl: './templates/batch-fee-ce.html',
-    styles: [`:host { display: contents; } .small-table td, .small-table th{ padding: 0px}`],
     providers: [StudentOrgBatchLookupService]
 })
 export class BatchFeeCeComponent extends BatchFeeFormForm implements OnInit {

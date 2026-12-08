@@ -4,10 +4,9 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {ActivatedRoute, Router, RouterModule, Routes} from "@angular/router";
 import {GlobalModule} from "@app-global";
 
-@Component({
+@Component({selector:'st-index',
     standalone: false,
     templateUrl: './layout.html',
-    styles: [`::ng-deep ng-component{ display: contents;}`],
 })
 class Layout {
     public actionTemplate: TemplateRef<any>;

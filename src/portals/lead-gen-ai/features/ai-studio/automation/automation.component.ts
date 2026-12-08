@@ -102,27 +102,7 @@ const execTone: Tone = (v: string) => v === 'completed' ? 'ok' : v === 'failed' 
       <org-grid [data]="schedules" [options]="schedGrid" [isLoading]="schedLoading"></org-grid>
       <org-grid-pagination [page]="schedPage" [count]="schedTotal" [perPage]="schedPageSize" [loading]="schedLoading" (cb)="onSchedPage($event)"></org-grid-pagination>
     </section>
-  </div>`,
-  styles: [`
-    .auto{padding:16px;max-width:1100px;margin:0 auto}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .card{background:var(--card,#fff);border:1px solid var(--border,#eee);border-radius:10px;padding:14px;margin-bottom:14px}
-    .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}h3{margin:0;font-size:14px}h4{margin:16px 0 6px;font-size:13px}
-    .btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer;font-size:12px}
-    .btn.primary{background:#3467d6;color:#fff;border-color:#3467d6}.btn:disabled{opacity:.5;cursor:default}
-    .new{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.new input{padding:7px;border-radius:6px;border:1px solid var(--border,#ddd);background:inherit;color:inherit;flex:1;min-width:140px}
-    .field{margin-bottom:10px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
-    .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    input,select,textarea{width:100%;box-sizing:border-box;padding:7px;border-radius:6px;border:1px solid var(--border,#ddd);background:inherit;color:inherit;font-size:13px}
-    textarea{resize:vertical}
-    .chk{display:flex;gap:6px;align-items:center;font-size:13px;margin:4px 0 10px}
-    .chk input{width:auto}
-    .acts{display:flex;gap:8px;align-items:center;margin-bottom:6px}
-    .badge{font-size:11px;background:#eee;border-radius:10px;padding:2px 8px}.badge.on{background:#d9f2e4;color:#1a7f4b}
-    .mini{font-size:11px;padding:3px 8px;border-radius:8px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;cursor:pointer}
-    .runout{margin-top:10px;padding:8px;background:#f0f6ff;border-radius:8px;font-size:13px;white-space:pre-wrap}
-    .muted{color:var(--muted,#888);font-size:12px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--border,#f0f0f0);text-align:left}
-  `]
-})
+  </div>`})
 export class AutomationComponent implements OnInit {
   studio = inject(AiStudioService);
   popup = inject(PopupService);

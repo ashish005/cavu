@@ -8,7 +8,6 @@ import {ProductForm} from "../forms";
 @Component({
   selector: 'product-ce',
   templateUrl: './templates/product-ce.html',
-  styles: [`:host { display: contents;}`],
   standalone: false
 })
 export class ProductCEComponent extends ProductForm implements OnInit

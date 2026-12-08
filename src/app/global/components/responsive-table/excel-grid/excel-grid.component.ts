@@ -6,8 +6,7 @@ declare var XLSX: any;
 
 @Component({
   selector: 'excel-grid',
-  templateUrl: './excel-grid.html',
-  styleUrls: ['./excel-grid.css'], standalone: true, imports: [CommonModule, TableComponent]
+  templateUrl: './excel-grid.html', standalone: true, imports: [CommonModule, TableComponent]
 })
 export class ExcelGridComponent {
   gridOptions: any = {

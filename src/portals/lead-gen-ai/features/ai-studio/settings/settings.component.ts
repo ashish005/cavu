@@ -101,24 +101,7 @@ type Tab = 'industry' | 'integrations' | 'agency' | 'analytics' | 'backlog';
           <td>{{ r['Priority'] || '—' }}</td><td>{{ r['Status'] || '—' }}</td>
         </tr></tbody></table>
     </section>
-  </div>`,
-  styles: [`
-    .tabs{display:flex;gap:6px;flex-wrap:wrap}.stage-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-    .field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
-    input[type=range]{accent-color:#3467d6}
-    .item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--st-border,#e6e9f2)}
-    .item small{display:block;color:var(--st-muted,#6b7690)}
-    .prov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px}
-    .prov{border:1px solid var(--st-border,#e6e9f2);border-radius:10px;padding:10px}
-    .p-head{display:flex;justify-content:space-between;align-items:center}
-    .cap{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0;cursor:pointer}
-    .cap input{width:auto}
-    .scopes{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
-    .scope{font-size:10px;background:#eef1f8;border-radius:8px;padding:2px 7px;color:#475569}
-    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--st-border,#e6e9f2);text-align:left}
-    .filters{display:flex;gap:8px;margin-bottom:12px}
-  `]
-})
+  </div>`})
 export class SettingsComponent implements OnInit {
   studio = inject(AiStudioService); route = inject(ActivatedRoute);
   tab: Tab = 'industry';

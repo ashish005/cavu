@@ -210,10 +210,9 @@ class CourseForm {
     }
 }
 
-@Component({
+@Component({selector:'st-edit-course',
     standalone: false,
-  templateUrl: './templates/edit-course.html',
-  styles: [`:host{ display: contents; }`]
+  templateUrl: './templates/edit-course.html'
 })
 export class EditCourseComponent extends CourseForm implements OnInit{
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;

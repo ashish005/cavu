@@ -14,21 +14,6 @@ import {FormsModule} from "@angular/forms";
 @Component({
   selector: 'select-dropdown',
   templateUrl: './templates/select-dropdown.html',
-    styles: [
-        `.card {
-            position: relative;
-            display: -webkit-box;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            word-wrap: break-word;
-            background-color: #fff;
-            background-clip: border-box;
-            border: 1px solid rgba(0, 0, 0, 0.125);
-            border-radius: 0.25rem;
-        }
-        .card-body { flex: 1 1 auto; padding: 1.25rem; }`
-    ],
   standalone: true,
   imports: [CommonModule, FormsModule, NgSelectModule]
 })

@@ -2,9 +2,8 @@ import {ChangeDetectorRef, Component, Injector, OnInit, TemplateRef, ViewChild} 
 import {ActivatedRoute, Router} from "@angular/router";
 import {AuthService} from "@app-third-party";
 
-@Component({
+@Component({selector:'st-layout',
   templateUrl: './templates/layout.html',
-  styles: [`::ng-deep ng-component{ display: contents;}`],
   standalone: false
 })
 export class Layout implements OnInit  {

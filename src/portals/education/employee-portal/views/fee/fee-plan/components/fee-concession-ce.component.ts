@@ -16,8 +16,7 @@ import {FeeConcessionTypeService} from "../services/fee-concession.service";
 @Component({
   standalone: false,
   selector: 'fee-concession-ce',
-  templateUrl: './templates/fee-concession-ce.html',
-  styles: [`:host{ display: contents; }`]
+  templateUrl: './templates/fee-concession-ce.html'
 })
 export class FeeConcessionCeComponent extends FeeConcessionForm {
   calculationTypes = CalculationTypes;

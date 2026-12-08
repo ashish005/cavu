@@ -9,8 +9,7 @@ import {ViewExtender} from "@app-global";
 @Component({
     standalone: false,
     selector: 'fee-type',
-    templateUrl: './templates/fee-type.html',
-    styles: [`:host{ display: contents; }`]
+    templateUrl: './templates/fee-type.html'
 })
 export class FeeTypeSummaryView extends ViewExtender<FeeType> implements OnInit, OnDestroy {
     @ViewChild('feeTypeForm', { static: true }) public feeTypeForm;

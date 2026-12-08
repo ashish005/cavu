@@ -2,10 +2,9 @@ import {Component, OnInit, TemplateRef} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
 import {FeePlanPluginFactory} from "../services/fee-plan.factory";
 
-@Component({
+@Component({selector:'st-layout',
     standalone: false,
-  templateUrl: './layout.html',
-  styles: [':host ::ng-deep { display: contents; }']
+  templateUrl: './layout.html'
 })
 export class Layout implements OnInit {
   public actionTemplate: TemplateRef<any>;

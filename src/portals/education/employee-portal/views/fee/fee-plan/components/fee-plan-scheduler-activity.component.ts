@@ -16,7 +16,6 @@ import {
     standalone: false,
     selector: 'fee-plan-scheduled-activity',
     templateUrl: './templates/fee-plan-scheduled-activity.html',
-    styles: [`:host { display: contents; } ::ng-deep .month-container{ max-width: 25%; padding: 10px !important; }`],
     providers: [FeePlanSchedulerActivityService]
 })
 export class FeePlanSchedulerActivityComponent implements OnInit, OnDestroy {

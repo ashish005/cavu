@@ -4,10 +4,9 @@ import {GridUISwitchCellComponent, ViewExtender} from "@app-global";
 import {PaymentProvider, PaymentProviderQueryOptions} from "../domains/payment-provider.serializer";
 import {PaymentProviderService} from "../services/payment-provider.service";
 
-@Component({
+@Component({selector:'st-payment-provider',
   standalone: false,
   templateUrl: './templates/payment-provider.html',
-  styles: [`:host { display: contents; }`],
 })
 export class PaymentProviderView extends ViewExtender<PaymentProvider> implements OnInit, OnDestroy {
     override coreState: PaymentProviderQueryOptions = new PaymentProviderQueryOptions();

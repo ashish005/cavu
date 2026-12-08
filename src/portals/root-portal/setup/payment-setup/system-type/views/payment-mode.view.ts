@@ -7,10 +7,9 @@ import {PaymentSystemTypeLookup} from "../../lookup.serializer";
 import {PaymentModeService} from "../services/payment-mode.service";
 import {PaymentModeQueryOptions} from "../domains/payment-mode.serializer";
 
-@Component({
+@Component({selector:'st-payment-mode',
   standalone: false,
   templateUrl: './templates/payment-mode.html',
-  styles: [`:host { display: contents; }`],
 })
 export class PaymentModeView extends ViewExtender<PaymentGatewayByMode> implements OnInit, OnDestroy {
     override coreState: PaymentModeQueryOptions = new PaymentModeQueryOptions();

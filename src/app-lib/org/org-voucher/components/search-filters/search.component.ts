@@ -6,27 +6,7 @@ import {ReportService} from "../../services/report.service";
 @Component({
   standalone: false,
   selector: 'finance-account-search',
-  templateUrl: './templates/account-search.html',
-  styles: [`
-    .search-results {
-      width: 280px;
-      max-height: 200px;
-      border: 1px solid #dedede;
-      border-radius: 3px;
-      box-sizing: border-box;
-      overflow-y: auto;
-      z-index: 6;
-    }
-
-    .search-result {
-      background: white;
-      padding: 10px;
-    }
-
-    .search-result:nth-child(even) {
-      background: #fafafa;
-    }
-  `]
+  templateUrl: './templates/account-search.html'
 })
 export class FinanceAccountSearchComponent implements OnInit
 {

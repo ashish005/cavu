@@ -6,10 +6,9 @@ import {RailCountry, RailCountryQueryOptions} from "../domains/rail-country.seri
 import {PaymentSetupLookupAPIResolver} from "../../api.resolver";
 import {PaymentRailLookup} from "../../lookup.serializer";
 
-@Component({
+@Component({selector:'st-rail-country',
   standalone: false,
   templateUrl: './templates/country-rail.html',
-  styles: [`:host { display: contents; }`],
 })
 export class RailCountryView extends ViewExtender<RailCountry> implements OnInit, OnDestroy {
     rail: PaymentRailLookup;

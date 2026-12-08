@@ -1,10 +1,9 @@
 import {Component, OnInit, TemplateRef, ViewChild, ViewContainerRef} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 
-@Component({
+@Component({selector:'st-layout',
     standalone: false,
-  templateUrl: './layout.html',
-  styles: [':host ::ng-deep { display: contents; }']
+  templateUrl: './layout.html'
 })
 export class StudentFeeLayout implements OnInit {
   reportViewTypes: Array<any> = [

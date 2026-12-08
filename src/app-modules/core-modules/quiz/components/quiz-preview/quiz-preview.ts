@@ -1,10 +1,9 @@
 import {Component, EventEmitter, Input, OnChanges, Output} from "@angular/core";
 
-@Component({
+@Component({styleUrls:['./quiz-preview.scss'],
     standalone: false,
   selector: 'quiz-preview',
-  templateUrl: './quiz-preview.html',
-  styleUrls:['./quiz-preview.scss']
+  templateUrl: './quiz-preview.html'
 })
 export class QuizPreviewComponent implements OnChanges{
   @Input() qStage: any; // string = 'preview' || 'pass' || 'fail';
