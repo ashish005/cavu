@@ -133,28 +133,15 @@ export const EMPLOYEE_COMMON_ROUES = [
       },*/
 ];
 
-/**
- * Self-service group appended to every employee sidebar. The routes are mounted by
- * PortalCommonModuleRoutes / CoreCommonModuleRoutes, so they exist in every employee portal.
- */
-export const EMPLOYEE_ACCOUNT_NAV: any = {
-    key: 'My Account',
-    children: [
-        { routeTo: ['profile'], icon: "fa fa-user-circle-o", key: 'Profile' },
-        { routeTo: ['my-task'], icon: "fa fa-check-square-o", key: 'My Tasks' },
-        { routeTo: ['support'], icon: "fa fa-life-ring", key: 'Support' },
-        { routeTo: ['conversation'], icon: "fa fa-comments-o", key: 'Messages' },
-        { routeTo: ['docs'], icon: "fa fa-file-text-o", key: 'Docs' }
-    ]
-};
-
 const cloneNavGroups = (groups: any[]): any[] =>
     (groups || []).map(g => ({ ...g, children: [...(g.children || [])] }));
 
 /**
  * Builds the employee sidebar for any portal: permission-filtered work groups first,
- * then the shared business groups (EMPLOYEE_COMMON_ROUES unless `includeCommon` is false)
- * and the "My Account" group last. Groups/items accept `{ key, icon?, children: [{ routeTo, icon, key, code? }] }`;
+ * then the shared business groups (EMPLOYEE_COMMON_ROUES unless `includeCommon` is false).
+ * Self-service links (Profile, My Tasks, Messages, Docs, Support) live in the header
+ * user menu instead — see DEFAULT_ACCOUNT_MENU in org-header.
+ * Groups/items accept `{ key, icon?, children: [{ routeTo, icon, key, code? }] }`;
  * add sector groups by passing them as `workGroups` — no aside changes needed.
  */
 export function buildEmployeeNav(
@@ -164,8 +151,7 @@ export function buildEmployeeNav(
 ): any[] {
     return permService.getEmployeeNavList(cloneNavGroups([
         ...workGroups,
-        ...(includeCommon ? EMPLOYEE_COMMON_ROUES : []),
-        EMPLOYEE_ACCOUNT_NAV
+        ...(includeCommon ? EMPLOYEE_COMMON_ROUES : [])
     ]));
 }
 export { TableComponent } from "./components/responsive-table/table.component";

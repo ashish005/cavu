@@ -70,6 +70,7 @@ export const MyTaskRoutes: Routes = [
 
 export const MY_TASK_VIEWS = [
     MyTaskLayout,
+    MyTaskDashboardView,
     ManageMyTaskView, ManageMyScheduledTaskView, ManageMyCalendarView, ManageMyReminderView, ManageMyScheduledTaskLogView,
     ManageMyTaskBoardView, ManageMyCalendarTaskView,
     CALENDAR_VIEWS

@@ -8,6 +8,19 @@ import {AppSetup} from "../../../services/models";
 import {OrgLogoComponent} from "../org-logo/org-logo.component";
 import {SupportUiService} from "../../support-center/support.service";
 
+export interface AccountMenuItem { label: string; route: string[]; icon?: string }
+
+/** Self-service entries shown in the header user menu. Employee portals mount all of
+ *  these routes (profile, my-task, conversation, docs, support); portals without them
+ *  pass a reduced `[accountMenu]`. */
+export const DEFAULT_ACCOUNT_MENU: AccountMenuItem[] = [
+    { label: 'Profile', route: ['profile'], icon: 'fa fa-user-circle-o' },
+    { label: 'My Tasks', route: ['my-task'], icon: 'fa fa-check-square-o' },
+    { label: 'Messages', route: ['conversation'], icon: 'fa fa-comments-o' },
+    { label: 'Docs', route: ['docs'], icon: 'fa fa-file-text-o' },
+    { label: 'Support', route: ['support'], icon: 'fa fa-life-ring' }
+];
+
 @Component({
     selector: 'org-header',
     templateUrl: './org-header.html',
@@ -20,6 +33,7 @@ export class OrgHeaderComponent implements OnInit {
   orgOptions!: any;
   orgLookup!: any;
   @Input() isAdminView: boolean = false;
+  @Input() accountMenu: AccountMenuItem[] = DEFAULT_ACCOUNT_MENU;
     constructor(public injector: Injector, public appSetupService: AppSetupService,
                 public router: Router, public activatedRoute: ActivatedRoute,
                 private authService: AuthService, public support: SupportUiService) {
@@ -46,16 +60,16 @@ export class OrgHeaderComponent implements OnInit {
     }
 
     get initials(): string {
-      //const name = this.currentUser?.userName?.split(' ') || [];
-      const name = 'A C';
+      const raw = this.authService.username || this.email || '';
+      const parts = raw.split(/[^a-zA-Z]+/).filter(p => p.length > 0);
       let _name = '';
-      if (name?.length > 0) {
-        _name = name[0][0];
-        if (name[1] && name[1][0]) {
-          _name += ' ' + name[1][0];
+      if (parts.length > 0) {
+        _name = parts[0][0].toUpperCase();
+        if (parts[1]?.[0]) {
+          _name += ' ' + parts[1][0].toUpperCase();
         }
       }
-      return _name;
+      return _name || '?';
     }
 
   routeToUrl=(path)=> this.router.navigate([path], {relativeTo: this.activatedRoute});

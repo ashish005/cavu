@@ -1,6 +1,7 @@
 import {ChangeDetectorRef, Component, Injector, OnInit, TemplateRef, ViewChild} from "@angular/core";
 import {ActivatedRoute, Router, RouterLink, RouterModule} from "@angular/router";
 import { AppPermissionService, OrgLookupService, OrgLookup } from "@app-global";
+import { AccountMenuItem } from "../../../../app/global/components/org/org-header/org-header.component";
 import { AiStudioService } from "../../features/ai-studio/ai-studio.service";
 
 @Component({
@@ -32,6 +33,15 @@ export class MainLayout implements OnInit {
   }
 
   get wsRoutes() { return this.studio.workspace?.routes ?? []; }
+
+  /** Lead-gen mounts workspace-scoped routes only — no profile/tasks/conversation modules. */
+  get accountMenu(): AccountMenuItem[] {
+    const ws = this.studio.workspace?.key ?? 'business-growth';
+    return [
+      { label: 'Workspace Settings', route: [ws, 'settings'], icon: 'fa fa-sliders' },
+      { label: 'Operations', route: [ws, 'operations'], icon: 'fa fa-wrench' }
+    ];
+  }
 
   ngOnInit() {
     this.darkMode = localStorage.getItem('leadgen-theme') === 'dark';
