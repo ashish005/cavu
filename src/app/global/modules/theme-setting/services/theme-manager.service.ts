@@ -1,8 +1,6 @@
 import {Inject, Injectable, NgZone} from '@angular/core';
 import {DOCUMENT} from "@angular/common";
 import {BehaviorSubject} from "rxjs";
-import {OrgTheme} from "../domains/theme-setup.serializer";
-import {ColorOptions, LayoutOptions} from "../domains/theme-config";
 
 /** One appearance, as stored by the API (`v1/appearance`). */
 export interface Appearance {
@@ -70,10 +68,6 @@ const LEGACY_STYLE_IDS: Record<string, string> = {
  */
 @Injectable({providedIn: 'root'})
 export class ThemeManagerService {
-    /** Kept for older callers. */
-    defaultTheme: OrgTheme = <OrgTheme>{code: 'light', isBoxedLayout: false, isFixedAside: true, isFixedContent: true, isFoldedAside: false, isFullscreen: false, name: '1'};
-    selectedBaseThemeOption: string = 'light';
-    selectedThemeOption: string;
     public showThemeSetting = false;
     public toggleThemeSwitcher() { this.showThemeSetting = !this.showThemeSetting; }
 
@@ -158,7 +152,6 @@ export class ThemeManagerService {
         body.classList.remove('light', 'dark');
         body.classList.add(mode);
         html.style.colorScheme = mode;
-        this.selectedBaseThemeOption = mode;
 
         body.classList.toggle('cards-plain', a.cardHeaders === 'plain');
         body.classList.toggle('plain-header', a.headerStyle === 'plain');
@@ -175,7 +168,6 @@ export class ThemeManagerService {
         this.installStyle(style);
         // Browser chrome (mobile address bar, PWA title bar) in the style's colour.
         this.document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#0b1020' : (style?.swatch ?? APPEARANCE_STYLES[0].swatch));
-        this.selectedThemeOption = a.style;
         this.current$.next(a);
     }
 
@@ -209,14 +201,4 @@ export class ThemeManagerService {
     private writeCache(a: Appearance) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(a)); } catch { /* private mode */ }
     }
-
-    // Kept for older templates.
-    layouts: Array<LayoutOptions> = [];
-    themesOptions: Array<ColorOptions> = [
-        new ColorOptions({displayName: 'Light', class: 'light', value: 'light'}),
-        new ColorOptions({displayName: 'Dark', class: 'dark', value: 'dark'})
-    ];
-    get themes() { return this.styles.map(s => ({id: s.code, name: s.name, class: s.code})); }
-    updateThemeColor(_: any) {}
-    updateLayout(_: any) {}
 }

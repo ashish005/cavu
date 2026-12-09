@@ -10,28 +10,26 @@ export interface UserConfiguration {
 }
 
 export class OrgTheme {
-    fontId:number;
+    fontId: number;
     font: string;
     id: number | string;
-    isBoxedLayout: boolean;
-    isFixedAside: boolean;
-    isFixedContent: boolean;
-    isFoldedAside: boolean;
-    isFullscreen: boolean;
+    fixedAside: boolean;
+    fixedContent: boolean;
+    foldedAside: boolean;
+    boxed: boolean;
     name: string;
     code: string;
 
-    constructor(model: any = {}){
-        const { id, name, code, fontId, font, isBoxedLayout, isFixedAside, isFixedContent, isFoldedAside, isFullscreen} = model;
+    constructor(model: any = {}) {
+        const { id, name, code, fontId, font, fixedAside, fixedContent, foldedAside, boxed} = model;
 
         this.id = model.id;
         this.fontId = fontId;
         this.font = font;
-        this.isBoxedLayout = isBoxedLayout;
-        this.isFixedAside = isFixedAside;
-        this.isFixedContent = isFixedContent;
-        this.isFoldedAside = isFoldedAside;
-        this.isFullscreen = isFullscreen;
+        this.fixedAside = fixedAside;
+        this.fixedContent = fixedContent;
+        this.foldedAside = foldedAside;
+        this.boxed = boxed;
         this.name = name;
         this.code = code;
     }
@@ -44,11 +42,10 @@ export class OrgThemeSerializer {
 
     toJson(data: any): any {
         return {
-            isFixedAside: data.isFixedAside,
-            isFixedContent: data.isFixedContent,
-            isFoldedAside: data.isFoldedAside,
-            isBoxedLayout: data.isBoxedLayout,
-            isFullscreen: data.isFullscreen,
+            fixedAside: data.fixedAside,
+            fixedContent: data.fixedContent,
+            foldedAside: data.foldedAside,
+            boxed: data.boxed,
             code: data.code,
             name: data.name,
             fontId: data.fontId

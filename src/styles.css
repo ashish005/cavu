@@ -11077,34 +11077,34 @@ body {
   margin-top: auto
 }
 
-.fixed-content,.is-fullscreen {
+.fixed-content {
   height: 100%
 }
 
-.fixed-content .app,.is-fullscreen .app {
+.fixed-content .app {
   max-height: 100%;
   -ms-flex: 1;
   flex: 1
 }
 
-.fixed-content .app-header~.app,.is-fullscreen .app-header~.app {
+.fixed-content .app-header~.app {
   max-height: auto
 }
 
-.fixed-content .app-content .content-main,.is-fullscreen .app-content .content-main {
+.fixed-content .app-content .content-main {
   overflow: auto;
   -webkit-overflow-scrolling: touch
 }
 
-.fixed-content .app-content .content-footer,.is-fullscreen .app-content .content-footer {
+.fixed-content .app-content .content-footer {
   display: none
 }
 
-.fixed-content .app-aside>*,.is-fullscreen .app-aside>* {
+.fixed-content .app-aside>* {
   position: fixed
 }
 
-.fixed-content .app-header~.app .app-aside>*,.is-fullscreen .app-header~.app .app-aside>* {
+.fixed-content .app-header~.app .app-aside>* {
   max-height: calc(100% - 2.5rem)
 }
 
@@ -22318,9 +22318,9 @@ org-aside .aside-initials {
    overridden; same timing as FA4).
    ========================================================================== */
 .fa-spin {
-  display: inline-block;
-  -webkit-animation: fa-spin 2s infinite linear;
-  animation: fa-spin 2s infinite linear;
+  display: inline-block !important;
+  -webkit-animation: fa-spin 2s infinite linear !important;
+  animation: fa-spin 2s infinite linear !important;
 }
 @-webkit-keyframes fa-spin {
   0% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }

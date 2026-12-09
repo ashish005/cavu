@@ -248,7 +248,6 @@ export class ConfigurationService {
     }
 
     public resetUiSettings() {
-        this._uiSetting = this.themeManager.defaultTheme;
-        this.themeManager.applySetting(this._uiSetting);
+        this.themeManager.applySetting(null);
     }
 }

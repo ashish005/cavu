@@ -1,12 +1,11 @@
 interface OrgTheme {
-    fontId:number;
+    fontId: number;
     font: string;
     id: number | string;
-    isBoxedLayout: boolean;
-    isFixedAside: boolean;
-    isFixedContent: boolean;
-    isFoldedAside: boolean;
-    isFullscreen: boolean;
+    fixedAside: boolean;
+    fixedContent: boolean;
+    foldedAside: boolean;
+    boxed: boolean;
     name: string;
     code: string;
 }
