@@ -22086,6 +22086,9 @@ appearance-editor .ap-toggle.on { background: var(--ap-accent, #2196f3); } appea
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
+#appLoader.loading {
+  display: flex;
+}
 #appLoader .app-loader-card {
   display: flex;
   flex-direction: column;
@@ -22093,9 +22096,9 @@ appearance-editor .ap-toggle.on { background: var(--ap-accent, #2196f3); } appea
   gap: 14px;
   padding: 28px 40px;
   border-radius: 16px;
-  background: var(--au-surface, #ffffff);
-  border: 1px solid var(--au-border, rgba(15, 23, 42, .09));
-  box-shadow: var(--au-shadow-lg, 0 12px 32px -8px rgba(16, 24, 40, .18), 0 4px 10px -4px rgba(16, 24, 40, .08));
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .09);
+  box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .18), 0 4px 10px -4px rgba(16, 24, 40, .08);
   animation: app-loader-card-in .32s cubic-bezier(.2, .9, .3, 1.2);
 }
 /* Spinner: soft track ring with a two-segment arc head, turning slowly. */
@@ -22104,9 +22107,9 @@ appearance-editor .ap-toggle.on { background: var(--ap-accent, #2196f3); } appea
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 3px solid var(--au-primary-soft, rgba(30, 58, 110, .15));
-  border-top-color: var(--au-primary, #1e3a6e);
-  border-right-color: var(--au-primary, #1e3a6e);
+  border: 3px solid rgba(30, 58, 110, .15);
+  border-top-color: #1e3a6e;
+  border-right-color: #1e3a6e;
   animation: app-loader-spin 1.15s linear infinite;
 }
 #appLoader .app-loader-text {
@@ -22114,7 +22117,7 @@ appearance-editor .ap-toggle.on { background: var(--ap-accent, #2196f3); } appea
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--au-muted, #64748b);
+  color: #64748b;
 }
 #appLoader .app-loader-text::after {
   content: '';
