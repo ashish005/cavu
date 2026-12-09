@@ -22101,16 +22101,11 @@ appearance-editor .ap-toggle.on { background: var(--ap-accent, #2196f3); } appea
   box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .18), 0 4px 10px -4px rgba(16, 24, 40, .08);
   animation: app-loader-card-in .32s cubic-bezier(.2, .9, .3, 1.2);
 }
-/* Spinner: soft track ring with a two-segment arc head, turning slowly. */
+/* Spinner: Font Awesome icon for guaranteed animation */
 #appLoader .app-loader-ring {
-  display: block;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 3px solid rgba(30, 58, 110, .15);
-  border-top-color: #1e3a6e;
-  border-right-color: #1e3a6e;
-  animation: app-loader-spin 1.15s linear infinite;
+  font-size: 32px;
+  color: #1e3a6e;
+  animation: fa-spin 1s linear infinite;
 }
 #appLoader .app-loader-text {
   font-size: 12px;
@@ -22126,10 +22121,9 @@ appearance-editor .ap-toggle.on { background: var(--ap-accent, #2196f3); } appea
   text-align: left;
   animation: loader-dots 1.4s steps(4, end) infinite;
 }
-@keyframes app-loader-spin { to { transform: rotate(360deg); } }
 @keyframes app-loader-card-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  #appLoader .app-loader-ring { animation-duration: 2.4s; }
+  #appLoader .app-loader-ring { animation: none; }
   #appLoader .app-loader-card { animation: none; }
   #appLoader .app-loader-text::after { animation: none; content: '…'; }
 }

@@ -13,6 +13,12 @@ import {map, take} from "rxjs";
 
 function StartupServiceFactory(setupService: AppSetupService) { return () => setupService.loadApp(); }
 
+export const appSetupResolver = () => {
+  const setupService = inject(AppSetupService);
+  const router = inject(Router);
+  return setupService.loadApp().then(() => true);
+};
+
 export const appSetupGuard: CanActivateFn = (route, state) => {
   const setupService = inject(AppSetupService);
   const router = inject(Router);
@@ -43,6 +49,7 @@ const routes: Routes = [
   //{ path: '', redirectTo: 'docusign-sign', pathMatch: 'full' },
   {
     path: 'app',
+    resolve: { appSetup: appSetupResolver },
     canActivate: [ AuthGuard, appSetupGuard ],
     //canLoad: [ AuthGuard, appSetupGuard ],
     loadChildren: () => import('portals/portal-module').then(m => m.PortalModule)
