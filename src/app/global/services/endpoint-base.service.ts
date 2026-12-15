@@ -2,12 +2,12 @@ import {Injectable, Injector} from '@angular/core';
 import {HttpClient, HttpEventType, HttpHeaders, HttpRequest} from '@angular/common/http';
 import {EMPTY, lastValueFrom, mergeMap, switchMap, catchError, Observable, Subject, from, throwError, of, map, tap, finalize, retry, timer} from 'rxjs';
 
-import {environment} from "@app-environments";
 import {CoreQueryOptions, CoreResource, CoreResponse, CoreSerializer} from "./models/core-resource";
 import {AppSetupService} from "./app-setup.service";
 import {LoaderService} from "./loader.service";
 import {AlertService, MessageSeverity} from "../modules/alert";
 import {AuthService} from "@app-third-party";
+import {environment} from "@app-environments";
 
 interface ServerError {
     status: number;
@@ -88,6 +88,10 @@ export class CoreEndpointBase {
     protected get orgSetup() { return this.appSetupService.appSetup; }
     protected get baseSectorAPIUrl(): string { return this.appSetupService.baseSectorAPIUrl; }
     protected get leadSectorAPIUrl(): string { return this.appSetupService.leadSectorAPIUrl; }
+    public get eduSectorAPIUrl(): string { return this.appSetupService.eduSectorAPIUrl; }
+    public get rmsSectorAPIUrl(): string { return this.appSetupService.rmsSectorAPIUrl; }
+    public get hmsSectorAPIUrl(): string { return this.appSetupService.hmsSectorAPIUrl; }
+    public get tmsSectorAPIUrl(): string { return this.appSetupService.tmsSectorAPIUrl; }
 
     private getRequestHeaders(d) {
         //const { id: orgId, countryId } = this.orgSetup;
@@ -498,6 +502,32 @@ export class CoreResourceService<T extends CoreResource> extends ResourceService
 export class LeadResourceService<T extends CoreResource> extends ResourceService<T> {
     constructor(public override injector: Injector, protected endpoint: string, protected override serializer: CoreSerializer) {
         super(injector, serializer);
-        this.viewUrl = `${this.baseSectorAPIUrl}/${endpoint}`;
+        this.viewUrl = `${this.leadSectorAPIUrl}/${endpoint}`;
+    }
+}
+
+export class EduResourceService<T extends CoreResource> extends ResourceService<T> {
+    constructor(public override injector: Injector, protected endpoint: string, protected override serializer: CoreSerializer) {
+        super(injector, serializer);
+        this.viewUrl = `${this.eduSectorAPIUrl}/${endpoint}`;
+    }
+}
+export class RmsResourceService<T extends CoreResource> extends ResourceService<T> {
+    constructor(public override injector: Injector, protected endpoint: string, protected override serializer: CoreSerializer) {
+        super(injector, serializer);
+        this.viewUrl = `${this.rmsSectorAPIUrl}/${endpoint}`;
+    }
+}
+export class HmsResourceService<T extends CoreResource> extends ResourceService<T> {
+    constructor(public override injector: Injector, protected endpoint: string, protected override serializer: CoreSerializer) {
+        super(injector, serializer);
+        this.viewUrl = `${this.hmsSectorAPIUrl}/${endpoint}`;
+    }
+}
+
+export class TmsResourceService<T extends CoreResource> extends ResourceService<T> {
+    constructor(public override injector: Injector, protected endpoint: string, protected override serializer: CoreSerializer) {
+        super(injector, serializer);
+        this.viewUrl = `${this.tmsSectorAPIUrl}/${endpoint}`;
     }
 }

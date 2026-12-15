@@ -1,10 +1,10 @@
 import {Injectable, Injector} from '@angular/core';
-import {OrgResourceService} from "@app-global";
+import {RmsResourceService} from "@app-global";
 import {map, tap} from "rxjs/operators";
 import {ProjectResource, ProjectResourceSerializer} from "../domains/project-resource.serializer";
 
 @Injectable()
-export class ProjectResourceService extends OrgResourceService<ProjectResource>{
+export class ProjectResourceService extends RmsResourceService<ProjectResource>{
     constructor(public override injector: Injector) { super(injector, 'projectResource', new ProjectResourceSerializer()); }
 
     createEmployee(data){

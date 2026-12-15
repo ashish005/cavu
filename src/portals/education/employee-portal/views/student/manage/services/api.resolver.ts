@@ -2,10 +2,10 @@ import {Injectable, Injector, OnDestroy} from "@angular/core";
 import {Observable, Subject, Subscription, of, map, tap, catchError} from "rxjs";
 import {FeeLookup, FeeLookupSerializer} from "../domains/fee.lookup";
 import {ByOrgBatchLookup, ByOrgBatchLookupSerializer} from "../domains/org-batch.lookup";
-import {OrgResourceService} from "@app-global";
+import {EduResourceService} from "@app-global";
 
 @Injectable({ providedIn: 'root'})
-export class StudentBatchLookupService extends OrgResourceService<FeeLookup> implements OnDestroy {
+export class StudentBatchLookupService extends EduResourceService<FeeLookup> implements OnDestroy {
     masterType: FeeLookup;
     constructor(public override injector: Injector) { super(injector, 'feeLookup/student', new FeeLookupSerializer()); }
 
@@ -30,7 +30,7 @@ export class StudentBatchLookupService extends OrgResourceService<FeeLookup> imp
 }
 
 @Injectable()
-export class StudentOrgBatchLookupService extends OrgResourceService<ByOrgBatchLookup> {
+export class StudentOrgBatchLookupService extends EduResourceService<ByOrgBatchLookup> {
     masterType: ByOrgBatchLookup;
     constructor(public override injector: Injector) { super(injector, 'feeLookup/orgBatch', new ByOrgBatchLookupSerializer()); }
 

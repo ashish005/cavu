@@ -1,10 +1,10 @@
 import {map, tap} from "rxjs";
-import  { OrgResourceService } from "@app-global";
+import  { EduResourceService } from "@app-global";
 import {CourseLookup, CourseLookupSerializer} from "../domain/course.lookup";
 import {Injectable, Injector} from "@angular/core";
 
 @Injectable()
-export class CourseLookupService extends OrgResourceService<CourseLookup>{
+export class CourseLookupService extends EduResourceService<CourseLookup>{
     masterType: CourseLookup;
     constructor(public override injector: Injector) { super(injector, 'lookup/course-master-type', new CourseLookupSerializer()); }
 

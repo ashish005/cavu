@@ -1,11 +1,11 @@
 import {EventEmitter, Injectable, Injector} from "@angular/core";
 import {ActivatedRoute, ActivatedRouteSnapshot, Resolve, Router} from "@angular/router";
 import {SessionLookup, SessionLookupSerializer} from "../domains/lookup.serializer";
-import {ACTION_ENUM, ASIDE_CLASS, ASIDE_SIZE, SharedService, OrgResourceService} from "@app-global";
+import {ACTION_ENUM, ASIDE_CLASS, ASIDE_SIZE, SharedService, EduResourceService} from "@app-global";
 import { OrgBatchCreateEditComponent, SessionCreateEditComponent} from "../components";
 
 @Injectable()
-export class SessionAPIResolver extends OrgResourceService<SessionLookup> implements Resolve<any> {
+export class SessionAPIResolver extends EduResourceService<SessionLookup> implements Resolve<any> {
   masterType: SessionLookup;
   constructor(public override injector: Injector, private popupService: SharedService, public activatedRoute: ActivatedRoute) {
       super(injector, 'lookup/org-batch-session', new SessionLookupSerializer());

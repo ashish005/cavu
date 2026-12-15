@@ -1,5 +1,5 @@
 import {Injectable, Injector} from "@angular/core";
-import {CoreQueryOptions, CoreResource, OrgResourceService} from "@app-global";
+import {CoreQueryOptions, CoreResource, RmsResourceService} from "@app-global";
 
 export class RetainerQueryOptions extends CoreQueryOptions{
     projectId: string;
@@ -76,12 +76,12 @@ export class EstimateSerializer {
 }
 
 @Injectable()
-export class EstimateService extends OrgResourceService<Estimate>{
+export class EstimateService extends RmsResourceService<Estimate>{
     constructor(public override injector: Injector) { super(injector, 'project/estimate', new EstimateSerializer()); }
 }
 
 @Injectable()
-export class RetainerService extends OrgResourceService<Retainer>{
+export class RetainerService extends RmsResourceService<Retainer>{
     constructor(public override injector: Injector) { super(injector, 'invoice/retainer', new RetainerSerializer()); }
 }
 

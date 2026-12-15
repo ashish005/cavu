@@ -1,10 +1,10 @@
 import {Injectable, Injector} from '@angular/core';
-import  { OrgResourceService } from "@app-global";
+import  { RmsResourceService } from "@app-global";
 import { throwError, map, tap } from "rxjs";
 import {ProjectModule, ProjectModuleSerializer} from "../domains/project-module.serializer";
 
 @Injectable()
-export class ProjectModuleService extends OrgResourceService<ProjectModule>{
+export class ProjectModuleService extends RmsResourceService<ProjectModule>{
     //public get employeeUserId(){ return this.coreService.currentUser.id; }
     constructor(public override injector: Injector) { super(injector, 'projectModule', new ProjectModuleSerializer()); }
 

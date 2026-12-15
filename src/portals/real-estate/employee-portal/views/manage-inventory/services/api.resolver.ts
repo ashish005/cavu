@@ -1,11 +1,11 @@
 import {Injectable, Injector} from "@angular/core";
 import {ActivatedRouteSnapshot, Resolve, Router} from "@angular/router";
 import {ProductById, ProductByIdSerializer, ProductLookup, ProductLookupSerializer} from "../domains/product.lookup";
-import {ASIDE_CLASS, ASIDE_SIZE, SharedService, OrgResourceService } from "@app-global";
+import {ASIDE_CLASS, ASIDE_SIZE, SharedService, RmsResourceService } from "@app-global";
 import {MasterTypeLayout} from "../components/master-type.component";
 
 @Injectable()
-export class ProductLookupResolver extends OrgResourceService<ProductLookup> implements Resolve<any> {
+export class ProductLookupResolver extends RmsResourceService<ProductLookup> implements Resolve<any> {
     masterType: ProductLookup;
     public items : Array<any> = [
         { id:1, icon:"fa fa-dashboard", route: 'dashboard', name: "dashboard", sortOrder: 1 },
@@ -88,7 +88,7 @@ export class ProductLookupResolver extends OrgResourceService<ProductLookup> imp
 }
 
 @Injectable()
-export class ProductAPIResolver extends OrgResourceService<ProductById> implements Resolve<any> {
+export class ProductAPIResolver extends RmsResourceService<ProductById> implements Resolve<any> {
     product: ProductById;
 
     constructor(public override injector: Injector) { super(injector, 'product', new ProductByIdSerializer()); }

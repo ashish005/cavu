@@ -6,7 +6,7 @@ import {
     ViewChild
 } from "@angular/core";
 import {Subscription} from "rxjs";
-import {CoreQueryOptions, CoreResource, OrgResourceService} from "@app-global";
+import {CoreQueryOptions, CoreResource, RmsResourceService} from "@app-global";
 import {ProjectAPIResolver} from "../services";
 
 class WorkflowOrgProcessProjectMapperQueryOptions extends CoreQueryOptions{
@@ -81,7 +81,7 @@ export class WorkflowOrgProcessProjectMapperSerializer {
   standalone: false,
     templateUrl: './templates/org-project-process-workflow.html'
 })
-export class OrgWiseProjectProcessWorkflowView extends OrgResourceService<WorkflowOrgProcessProjectMapper> {
+export class OrgWiseProjectProcessWorkflowView extends RmsResourceService<WorkflowOrgProcessProjectMapper> {
     @ViewChild('popupOptionsTemplate', { static: true }) public popupOptionsTemplate: TemplateRef<any>;
     @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;
     isLoading: boolean = false;

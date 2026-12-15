@@ -1,5 +1,5 @@
 import {Injectable, Injector, OnDestroy} from "@angular/core";
-import {ASIDE_CLASS, ASIDE_SIZE, CoreResourceService, SharedService} from "@app-global"
+import {ASIDE_CLASS, ASIDE_SIZE, TmsResourceService, SharedService} from "@app-global"
 import {VehicleLookup, VehicleLookupSerializer} from "../domains/lookup";
 import {VehicleCeComponent} from "../components/vehicle-ce.component";
 import {VehicleInspectionComponent} from "../components/vehicle-inspection.component";
@@ -7,7 +7,7 @@ import {VehicleScheduleInspectionComponent} from "../components/vehicle-schedule
 import {VehicleInspectionHistoryComponent} from "../components/vehicle-inspection-history.component";
 
 @Injectable()
-export class VehicleAPIResolver extends CoreResourceService<VehicleLookup> {
+export class VehicleAPIResolver extends TmsResourceService<VehicleLookup> {
   masterType: VehicleLookup;
   constructor(public override injector: Injector, private sharedService: SharedService) {
      super(injector, `VehicleLookup`, new VehicleLookupSerializer());

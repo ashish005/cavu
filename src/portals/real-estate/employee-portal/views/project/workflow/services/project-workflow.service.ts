@@ -4,10 +4,10 @@ import {
     ProjectProcess, ProjectProcessSerializer,
 } from "../domains/project-process.serializer";
 import {map, tap} from "rxjs";
-import  { OrgResourceService } from "@app-global";
+import  { RmsResourceService } from "@app-global";
 
 @Injectable()
-export class ProjectWorkflowService extends OrgResourceService<ProjectProcess>{
+export class ProjectWorkflowService extends RmsResourceService<ProjectProcess>{
     //public get orgUserId(){ return this.coreService.currentUser.id; }
     constructor(public override injector: Injector) { super(injector, 'projectWorkflow', new ProjectProcessSerializer()); }
 

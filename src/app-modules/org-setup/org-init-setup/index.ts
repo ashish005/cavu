@@ -10,6 +10,7 @@ import {OrgWizardLayout} from "./layout/org-wizard-layout";
 import {OrgConfigView} from "./views/org-config.view";
 import {BranchSetupView} from "./views/branch-setup.view";
 import {SeedApplicationView} from "./views/seed-application.view";
+import {PreSeedCheckView} from "./views/pre-seed-check.view";
 import {FinalizeSetupView} from "./views/finalize-setup.view";
 import {SeedStatusComponent} from "./components/seed-status.component";
 
@@ -27,6 +28,7 @@ import {SeedStatusComponent} from "./components/seed-status.component";
                     {path: "", redirectTo: "config", pathMatch: "full"},
                     {path: "config", component: OrgConfigView, canActivate: [wizardStepGuard]},
                     {path: "branch", component: BranchSetupView, canActivate: [wizardStepGuard]},
+                    {path: "precheck", component: PreSeedCheckView, canActivate: [wizardStepGuard]},
                     {path: "seed", component: SeedApplicationView, canActivate: [wizardStepGuard]},
                     {path: "finalize", component: FinalizeSetupView, canActivate: [wizardStepGuard]},
                     {path: "**", redirectTo: "config"}
@@ -40,6 +42,7 @@ import {SeedStatusComponent} from "./components/seed-status.component";
         OrgWizardLayout,
         OrgConfigView,
         BranchSetupView,
+        PreSeedCheckView,
         SeedApplicationView,
         FinalizeSetupView,
         SeedStatusComponent

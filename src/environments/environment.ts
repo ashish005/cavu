@@ -11,5 +11,9 @@ export const environment = {
   },
   authBaseUrl: 'http://localhost:8090',
   tenantUrl: 'http://localhost:8080',
-  leadUrl: 'http://localhost:5260'
+  leadUrl: 'http://localhost:5260',
+  eduUrl: 'http://localhost:8180',
+  rmsUrl: 'http://localhost:8181',
+  hmsUrl: 'http://localhost:8182',
+  tmsUrl: 'http://localhost:8183'
 };

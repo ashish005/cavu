@@ -1,6 +1,6 @@
 import {Injectable, Injector} from "@angular/core";
 import {ActivatedRouteSnapshot, Resolve, Router, RouterStateSnapshot} from "@angular/router";
-import {ASIDE_CLASS, ASIDE_SIZE, SharedService, OrgResourceService} from "@app-global";
+import {ASIDE_CLASS, ASIDE_SIZE, SharedService, RmsResourceService} from "@app-global";
 import {
     ProjectAssociateCEComponent,
     ProjectModuleCeComponent
@@ -9,7 +9,7 @@ import {Project, ProjectSerializer} from "../domains/project.serializer";
 import {ProjectLookup, ProjectLookupSerializer} from "../domains/project.lookup";
 
 @Injectable()
-export class ProjectAPIResolver extends OrgResourceService<ProjectLookup> implements Resolve<any> {
+export class ProjectAPIResolver extends RmsResourceService<ProjectLookup> implements Resolve<any> {
     masterType: ProjectLookup;
     constructor(public override injector: Injector, public route: Router, public sharedService: SharedService) {
         super(injector, 'projectLookup', new ProjectLookupSerializer());
@@ -122,7 +122,7 @@ export class ProjectAPIResolver extends OrgResourceService<ProjectLookup> implem
 }
 
 @Injectable()
-export class ProjectByIdAPIResolver extends OrgResourceService<Project> implements Resolve<any> {
+export class ProjectByIdAPIResolver extends RmsResourceService<Project> implements Resolve<any> {
     project: Project;
     constructor(public override injector: Injector) { super(injector, 'project', new ProjectSerializer()); }
     resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {

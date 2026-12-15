@@ -1,8 +1,8 @@
 import {Injectable, Injector} from "@angular/core";
-import  { OrgResourceService } from "@app-global";
+import  { RmsResourceService } from "@app-global";
 import {RecurringInvoice, RecurringInvoiceSerializer} from "../domains/recurring-invoice.serializer";
 
 @Injectable()
-export class RecurringInvoiceService extends OrgResourceService<RecurringInvoice>{
+export class RecurringInvoiceService extends RmsResourceService<RecurringInvoice>{
     constructor(public override injector: Injector) { super(injector, 'invoice/recurring', new RecurringInvoiceSerializer()); }
 }

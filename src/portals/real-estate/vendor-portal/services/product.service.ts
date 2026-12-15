@@ -1,10 +1,10 @@
 import {Injectable, Injector} from '@angular/core';
-import { OrgResourceService } from "@app-global";
+import { RmsResourceService } from "@app-global";
 import {Product, ProductSerializer} from "../domains/product.serializer";
 import {catchError, take, tap} from "rxjs/operators";
 
 @Injectable()
-export class ProductService extends OrgResourceService<Product>{
+export class ProductService extends RmsResourceService<Product>{
    constructor(public override injector: Injector) {
     super(injector, 'product', new ProductSerializer());
   }

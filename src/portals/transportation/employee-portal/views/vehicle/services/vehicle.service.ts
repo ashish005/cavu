@@ -1,11 +1,11 @@
 import {EventEmitter, Injectable, Injector} from '@angular/core';
 import {throwError, map, tap, catchError, Observable} from "rxjs";
-import  { OrgResourceService, CoreResourceService } from "@app-global"
+import  { TmsResourceService } from "@app-global"
 import {Vehicle, VehicleSerializer} from "../domains/vehicle.serializer";
 import {VehiclePayout, VehiclePayoutSerializer} from "../domains/vehicle-payout.serializer";
 
 @Injectable()
-export class VehicleService extends OrgResourceService<Vehicle>{
+export class VehicleService extends TmsResourceService<Vehicle>{
     constructor(public override injector: Injector) { super(injector, 'vehicle', new VehicleSerializer()); }
 
     public getVehicleSchedule(vehicleId){
@@ -26,7 +26,7 @@ export class VehicleService extends OrgResourceService<Vehicle>{
 }
 
 @Injectable()
-export class VehiclePayoutService extends CoreResourceService<VehiclePayout>{
+export class VehiclePayoutService extends TmsResourceService<VehiclePayout>{
     refresh$: EventEmitter<boolean> = new EventEmitter<boolean>();
     constructor(public override injector: Injector) { super(injector, 'vehiclePayout', new VehiclePayoutSerializer()); }
 

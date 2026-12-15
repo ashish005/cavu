@@ -1,9 +1,9 @@
 import {Injectable, Injector, OnDestroy} from "@angular/core";
-import  { OrgResourceService } from "@app-global"
+import  { TmsResourceService } from "@app-global"
 import {ContractorLookup, ContractorLookupSerializer} from "../domains/lookup";
 
 @Injectable()
-export class ContractorAPIResolver extends OrgResourceService<ContractorLookup> {
+export class ContractorAPIResolver extends TmsResourceService<ContractorLookup> {
   masterType: ContractorLookup;
   constructor(public override injector: Injector) {
      super(injector, `VehicleLookup`, new ContractorLookupSerializer());

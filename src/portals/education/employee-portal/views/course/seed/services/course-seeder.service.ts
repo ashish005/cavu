@@ -1,9 +1,9 @@
 import {Injectable, Injector} from '@angular/core';
-import {OrgResourceService} from "@app-global";
+import {EduResourceService} from "@app-global";
 import {catchError} from "rxjs/operators";
 import {CourseSeed, CourseSeedSerializer} from "../domains/course-seed.serializer";
 @Injectable()
-export class CourseSeedService extends OrgResourceService<CourseSeed>{
+export class CourseSeedService extends EduResourceService<CourseSeed>{
   constructor(public override injector: Injector) {
     super(injector, 'seeder/course', new CourseSeedSerializer());
   }

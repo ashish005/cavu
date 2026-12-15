@@ -1,17 +1,17 @@
 import {EventEmitter, Injectable, Injector} from '@angular/core';
 import {throwError, map, tap, catchError, Observable } from "rxjs";
-import  { OrgResourceService } from "@app-global"
+import  { TmsResourceService } from "@app-global"
 import {Driver, DriverSerializer} from "../domains/driver.serializer";
 import {DriverPayout, DriverPayoutSerializer} from "../domains/driver-payout.serializer";
 import {DriverPayment, DriverPaymentSerializer} from "../domains/driver-payment.serializer";
 
 @Injectable()
-export class DriverService extends OrgResourceService<Driver>{
+export class DriverService extends TmsResourceService<Driver>{
     constructor(public override injector: Injector) { super(injector, 'driver', new DriverSerializer()); }
 }
 
 @Injectable()
-export class DriverPayoutService extends OrgResourceService<DriverPayout>{
+export class DriverPayoutService extends TmsResourceService<DriverPayout>{
     refresh$: EventEmitter<boolean> = new EventEmitter<boolean>();
     constructor(public override injector: Injector) { super(injector, 'driverPayout', new DriverPayoutSerializer()); }
 
@@ -35,6 +35,6 @@ export class DriverPayoutService extends OrgResourceService<DriverPayout>{
 }
 
 @Injectable()
-export class DriverPaymentService extends OrgResourceService<DriverPayment>{
+export class DriverPaymentService extends TmsResourceService<DriverPayment>{
     constructor(public override injector: Injector) { super(injector, 'driverPayment', new DriverPaymentSerializer()); }
 }

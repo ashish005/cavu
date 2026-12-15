@@ -1,10 +1,10 @@
 import {Injectable, Injector, OnDestroy} from "@angular/core";
-import {ASIDE_CLASS, ASIDE_SIZE, OrgResourceService, SharedService} from "@app-global"
+import {ASIDE_CLASS, ASIDE_SIZE, TmsResourceService, SharedService} from "@app-global"
 import {DriverLookup, DriverLookupSerializer} from "../domains/lookup";
 import {DriverCeComponent} from "../components/driver-ce.component";
 
 @Injectable()
-export class DriverAPIResolver extends OrgResourceService<DriverLookup> {
+export class DriverAPIResolver extends TmsResourceService<DriverLookup> {
   masterType: DriverLookup;
   constructor(public override injector: Injector, private sharedService: SharedService) {
      super(injector, `driverLookup`, new DriverLookupSerializer());

@@ -1,10 +1,10 @@
 import {Injectable, Injector} from "@angular/core";
 import {ActivatedRouteSnapshot, Resolve, Router, RouterStateSnapshot} from "@angular/router";
 import {ProjectLookup, ProjectLookupSerializer} from "../domains/project.lookup";
-import {ASIDE_CLASS, ASIDE_SIZE, SharedService, OrgResourceService } from "@app-global";
+import {ASIDE_CLASS, ASIDE_SIZE, SharedService, RmsResourceService } from "@app-global";
 
 @Injectable()
-export class ProjectAPIResolver extends OrgResourceService<ProjectLookup> implements Resolve<any>
+export class ProjectAPIResolver extends RmsResourceService<ProjectLookup> implements Resolve<any>
 {
     masterType: ProjectLookup;
     constructor(public override injector: Injector, public route: Router,

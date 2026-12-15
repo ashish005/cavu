@@ -2,12 +2,12 @@ import {EventEmitter, Injectable, Injector} from "@angular/core";
 import {ActivatedRoute, ActivatedRouteSnapshot, Resolve, Router} from "@angular/router";
 import {OrgStudentLookup, OrgStudentLookupSerializer} from "../domains/lookup.serializer";
 import {BehaviorSubject} from "rxjs";
-import {ASIDE_CLASS, ASIDE_SIZE, OrgResourceService, SharedService} from "@app-global"
+import {ASIDE_CLASS, ASIDE_SIZE, EduResourceService, SharedService} from "@app-global"
 import {CommunicationForm} from "../components/communication-form/communication-form";
 import {GuardianForm} from "../components";
 
 @Injectable()
-export class StudentAPIResolver extends OrgResourceService<OrgStudentLookup> implements Resolve<any> {
+export class StudentAPIResolver extends EduResourceService<OrgStudentLookup> implements Resolve<any> {
   masterType: OrgStudentLookup;
   constructor(public override injector: Injector, private popupService: SharedService) {
       super(injector, 'lookup/fee-master-type', new OrgStudentLookupSerializer());

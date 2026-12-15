@@ -1,10 +1,10 @@
 import {EventEmitter, Injectable, Injector} from "@angular/core";
 import {FeePlanLookup, FeePlanLookupSerializer} from "../domains/fee-plan.lookup";
-import {OrgResourceService} from "@app-global";
+import {EduResourceService} from "@app-global";
 import {Resolve} from "@angular/router";
 
 @Injectable({ providedIn: 'root' })
-export class FeePlanLookupService extends OrgResourceService<FeePlanLookup> implements Resolve<FeePlanLookup>{
+export class FeePlanLookupService extends EduResourceService<FeePlanLookup> implements Resolve<FeePlanLookup>{
   masterType: FeePlanLookup;
   constructor(public override injector: Injector) { super(injector, 'feeLookup', new FeePlanLookupSerializer()); }
 

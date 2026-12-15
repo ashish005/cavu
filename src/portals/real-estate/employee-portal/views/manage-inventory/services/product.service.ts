@@ -1,5 +1,5 @@
 import {Injectable, Injector} from '@angular/core';
-import  { OrgResourceService } from "@app-global";
+import  { RmsResourceService } from "@app-global";
 import {Product, ProductSerializer} from "../domains/product.serializer";
 import {ProductToken, ProductTokenSerializer} from "../domains/product-token.serializer";
 import {catchError, take, tap} from "rxjs/operators";
@@ -11,7 +11,7 @@ import {
 } from "../domains/product-variant.serializer";
 
 @Injectable()
-export class ProductService extends OrgResourceService<Product>{
+export class ProductService extends RmsResourceService<Product>{
   constructor(public override injector: Injector) { super(injector, 'product', new ProductSerializer()); }
 
     mapProductToVendor(productId, data){
@@ -57,20 +57,20 @@ export class ProductService extends OrgResourceService<Product>{
 }
 
 @Injectable()
-export class ProductVariantService extends OrgResourceService<ProductVariant>{
+export class ProductVariantService extends RmsResourceService<ProductVariant>{
     constructor(public override injector: Injector) { super(injector, 'ProductVariant', new ProductVariantSerializer()); }
 }
 
 @Injectable()
-export class ProductPriceService extends OrgResourceService<ProductPriceVariant>{
+export class ProductPriceService extends RmsResourceService<ProductPriceVariant>{
     constructor(public override injector: Injector) { super(injector, 'ProductPrice', new ProductPriceVariantSerializer()); }
 }
 
 @Injectable()
-export class ProductTokenService extends OrgResourceService<ProductToken>{
+export class ProductTokenService extends RmsResourceService<ProductToken>{
     constructor(public override injector: Injector) { super(injector, 'productToken', new ProductTokenSerializer()); }
 }
 @Injectable()
-export class ProductCategoryService extends OrgResourceService<ProductCategory>{
+export class ProductCategoryService extends RmsResourceService<ProductCategory>{
     constructor(public override injector: Injector) { super(injector, 'productCategory', new ProductCategorySerializer()); }
 }

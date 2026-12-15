@@ -1,10 +1,10 @@
 import {Injectable, Injector} from "@angular/core";
-import {OrgResourceService, SharedService} from "@app-global";
+import {TmsResourceService, SharedService} from "@app-global";
 import {PayoutPlanLookup, PayoutPlanLookupSerializer} from "../domains/payout-plan.lookup";
 import {ActivatedRouteSnapshot} from "@angular/router";
 
 @Injectable()
-export class PayoutPlanLookupService extends OrgResourceService<PayoutPlanLookup>{
+export class PayoutPlanLookupService extends TmsResourceService<PayoutPlanLookup>{
   masterType: PayoutPlanLookup;
   constructor(public override injector: Injector, public sharedService: SharedService) { super(injector, 'payoutPlanLookup', new PayoutPlanLookupSerializer()); }
 

@@ -1,9 +1,9 @@
 import {Injectable, Injector, OnDestroy} from "@angular/core";
-import  { OrgResourceService } from "@app-global"
+import  { TmsResourceService } from "@app-global"
 import {TrackerLookup, TrackerLookupSerializer} from "../domains/lookup";
 
 @Injectable()
-export class TrackerAPIResolver extends OrgResourceService<TrackerLookup> {
+export class TrackerAPIResolver extends TmsResourceService<TrackerLookup> {
   masterType: TrackerLookup;
   constructor(public override injector: Injector) {
      super(injector, `trackerLookup`, new TrackerLookupSerializer());

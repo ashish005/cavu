@@ -1,10 +1,10 @@
 import {Injectable, Injector} from "@angular/core";
 import {ActivatedRouteSnapshot, Resolve} from "@angular/router";
-import {OrgResourceService} from "@app-global";
+import {EduResourceService} from "@app-global";
 import {CourseLookup, CourseLookupSerializer} from "../domains/course.lookup";
 
 @Injectable()
-export class CourseSeederAPIResolver extends OrgResourceService<CourseLookup> implements Resolve<any> {
+export class CourseSeederAPIResolver extends EduResourceService<CourseLookup> implements Resolve<any> {
   masterType: CourseLookup;
   constructor(public override injector: Injector) {
     super(injector, `lookup/course-master-type`, new CourseLookupSerializer());

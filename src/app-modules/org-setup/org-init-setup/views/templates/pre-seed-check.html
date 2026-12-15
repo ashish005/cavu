@@ -1,0 +1,187 @@
+<div class="padding">
+    <div class="preseed">
+        <!-- Header -->
+        <div class="preseed-header">
+            <div class="preseed-title">
+                <span class="preseed-logo"><i class="fa fa-cube" aria-hidden="true"></i></span>
+                <div>
+                    <h3 class="preseed-heading">Pre-flight Check</h3>
+                    <p class="preseed-sub">
+                        Verify <strong>{{ branchName }}</strong> is ready before seed data is applied.
+                    </p>
+                </div>
+            </div>
+            <button type="button" class="preseed-recheck" (click)="recheck()" [disabled]="running">
+                <i class="fa" [ngClass]="running ? 'fa-circle-o-notch fa-spin' : 'fa-refresh'" aria-hidden="true"></i>
+                Recheck
+            </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="preseed-tabs" role="tablist">
+            <button type="button" role="tab" class="preseed-tab"
+                    [class.active]="activeTab === 'requirements'"
+                    [attr.aria-selected]="activeTab === 'requirements'"
+                    (click)="setTab('requirements')">
+                Requirements
+                <span class="preseed-badge" *ngIf="blockers > 0">{{ blockers }}</span>
+            </button>
+            <button type="button" role="tab" class="preseed-tab"
+                    [class.active]="activeTab === 'recommendations'"
+                    [attr.aria-selected]="activeTab === 'recommendations'"
+                    (click)="setTab('recommendations')">
+                Recommendations
+            </button>
+        </div>
+
+        <!-- Master-Detail -->
+        <div class="preseed-card">
+            <!-- Left: stepper -->
+            <div class="preseed-steps" *ngIf="activeTab === 'requirements'">
+                <button type="button" class="preseed-step"
+                        *ngFor="let step of requirements; let i = index"
+                        [class.selected]="selected?.id === step.id"
+                        [class.failed]="step.status === 'failed'"
+                        [class.passed]="step.status === 'passed'"
+                        [disabled]="!canSelect(step)"
+                        (click)="selectStep(step.id)">
+                    <span class="preseed-step-icon" [ngClass]="step.status">
+                        <i class="fa {{ iconFor(step.status) }}" aria-hidden="true"></i>
+                    </span>
+                    <span class="preseed-step-text">
+                        <span class="preseed-step-title">{{ step.title }}</span>
+                        <span class="preseed-step-sub" [ngClass]="step.status">{{ subtitleFor(step, i) }}</span>
+                    </span>
+                    <span class="preseed-step-line" *ngIf="i < requirements.length - 1" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <!-- Left: recommendations list -->
+            <div class="preseed-steps" *ngIf="activeTab === 'recommendations'">
+                <button type="button" class="preseed-step"
+                        *ngFor="let rec of recommendations"
+                        [class.selected]="selectedRec?.id === rec.id"
+                        (click)="selectStep(rec.id)">
+                    <span class="preseed-step-icon neutral">
+                        <i class="fa {{ rec.icon }}" aria-hidden="true"></i>
+                    </span>
+                    <span class="preseed-step-text">
+                        <span class="preseed-step-title">{{ rec.title }}</span>
+                        <span class="preseed-step-sub">{{ rec.summary }}</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Right: detail panel -->
+            <div class="preseed-detail" *ngIf="activeTab === 'requirements' && selected"
+                 [ngClass]="selected.status">
+                <div class="preseed-detail-bar"></div>
+
+                <!-- Diagnosis & Action -->
+                <section class="preseed-section">
+                    <h4 class="preseed-section-title" [ngClass]="selected.status">
+                        <i class="fa {{ selected.icon }}" aria-hidden="true"></i>
+                        {{ selected.title }}
+                    </h4>
+
+                    <dl class="preseed-meta">
+                        <div *ngFor="let m of selected.meta">
+                            <dt>{{ m.label }}</dt>
+                            <dd>{{ m.value }}</dd>
+                        </div>
+                    </dl>
+
+                    <p class="preseed-requirement">
+                        <ng-container *ngFor="let seg of selected.requirement">
+                            <code *ngIf="seg.code">{{ seg.text }}</code>
+                            <ng-container *ngIf="!seg.code">{{ seg.text }}</ng-container>
+                        </ng-container>
+                    </p>
+
+                    <button type="button" class="preseed-cta"
+                            *ngIf="selected.status === 'failed' && selected.fixLabel"
+                            (click)="remediate(selected)">
+                        <i class="fa fa-wrench" aria-hidden="true"></i> {{ selected.fixLabel }}
+                    </button>
+                    <div class="preseed-fixnote" *ngIf="selected.status === 'failed' && selected.fixNote">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i> {{ selected.fixNote }}
+                    </div>
+                    <div class="preseed-waiting" *ngIf="selected.status === 'waiting'">
+                        <i class="fa fa-clock-o" aria-hidden="true"></i>
+                        {{ subtitleFor(selected, requirements.indexOf(selected)) }}
+                    </div>
+                </section>
+
+                <!-- What happens next -->
+                <section class="preseed-section">
+                    <h5 class="preseed-next-title">What happens next</h5>
+                    <p class="preseed-next-text">{{ selected.next }}</p>
+                </section>
+
+                <!-- Technical details -->
+                <section class="preseed-section">
+                    <button type="button" class="preseed-tech-toggle" (click)="techOpen = !techOpen"
+                            [attr.aria-expanded]="techOpen">
+                        <i class="fa" [ngClass]="techOpen ? 'fa-chevron-down' : 'fa-chevron-right'" aria-hidden="true"></i>
+                        Technical details
+                    </button>
+                    <div class="preseed-tech" *ngIf="techOpen">
+                        <div class="preseed-tech-block">
+                            <h6>Diagnostic log</h6>
+                            <pre class="preseed-log">{{ selected.logs.join('\n') }}</pre>
+                        </div>
+                        <div class="preseed-tech-block">
+                            <h6>Detected paths</h6>
+                            <ul class="preseed-paths">
+                                <li *ngFor="let p of selected.paths"><code>{{ p }}</code></li>
+                            </ul>
+                        </div>
+                        <div class="preseed-tech-block">
+                            <h6>Environment</h6>
+                            <p class="preseed-versions">{{ selected.versions }}</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right: recommendation detail -->
+            <div class="preseed-detail" *ngIf="activeTab === 'recommendations' && selectedRec">
+                <div class="preseed-detail-bar neutral"></div>
+                <section class="preseed-section">
+                    <h4 class="preseed-section-title" [ngClass]="selectedRec.tone">
+                        <i class="fa {{ selectedRec.icon }}" aria-hidden="true"></i>
+                        {{ selectedRec.title }}
+                    </h4>
+                    <p class="preseed-next-text">{{ selectedRec.detail }}</p>
+                </section>
+            </div>
+
+            <div class="preseed-detail preseed-detail-empty" *ngIf="!selected && activeTab === 'requirements'">
+                <p class="text-muted">Select a check to see details.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="preseed-footer">
+            <span class="preseed-footer-status" *ngIf="blockers > 0">
+                <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+                {{ blockers }} requirement{{ blockers === 1 ? '' : 's' }} need attention
+            </span>
+            <span class="preseed-footer-status ok" *ngIf="allPassed && !stepDone">
+                <i class="fa fa-check-circle" aria-hidden="true"></i> All checks passed
+            </span>
+            <button type="button" class="preseed-continue" [disabled]="!allPassed || stepDone" (click)="continue()">
+                Continue to Seed Data <i class="fa fa-arrow-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<ng-template #pageTitleTemplate>
+    <div class="no-shadow">
+        <h6 class="mb-0">Pre-flight Check</h6>
+        <small class="float-left">Validate readiness before seeding</small>
+    </div>
+</ng-template>
+
+<ng-template #actionTemplate></ng-template>

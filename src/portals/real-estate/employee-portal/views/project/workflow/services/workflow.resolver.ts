@@ -1,10 +1,10 @@
 import {Injectable, Injector, OnDestroy} from "@angular/core";
 import {Subscription} from "rxjs";
-import  { OrgResourceService } from "@app-global";
+import  { RmsResourceService } from "@app-global";
 import {WorkflowPluginLookup, WorkflowPluginLookupSerializer} from "../domains/lookup";
 
 @Injectable()
-export class WorkflowPluginAPIResolver extends OrgResourceService<WorkflowPluginLookup> {
+export class WorkflowPluginAPIResolver extends RmsResourceService<WorkflowPluginLookup> {
   masterType: WorkflowPluginLookup;
   subscription : Subscription;
   constructor(public override injector: Injector) {

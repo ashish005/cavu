@@ -1,10 +1,10 @@
 import {EventEmitter, Injectable, Injector} from "@angular/core";
 import {FeePaymentLookup, FeePaymentLookupSerializer} from "../domain/fee-payment.lookup";
 import {Subscription} from "rxjs";
-import {OrgResourceService} from "@app-global";
+import {EduResourceService} from "@app-global";
 
 @Injectable()
-export class FeePaymentAPIResolver extends OrgResourceService<FeePaymentLookup>{
+export class FeePaymentAPIResolver extends EduResourceService<FeePaymentLookup>{
     masterType: FeePaymentLookup;
     isLoading: boolean;
     subscription: Subscription;

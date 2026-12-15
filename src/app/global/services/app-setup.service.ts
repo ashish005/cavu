@@ -31,6 +31,10 @@ export class AppSetupService {
     public get baseAPIUrl() { return environment.authBaseUrl + '/api'; }
     public get baseSectorAPIUrl(): string { return environment.tenantUrl + '/api'; }
     public get leadSectorAPIUrl(): string { return environment.leadUrl + '/api'; }
+    public get eduSectorAPIUrl(): string { return environment.eduUrl + '/api'; }
+    public get rmsSectorAPIUrl(): string { return environment.rmsUrl + '/api'; }
+    public get hmsSectorAPIUrl(): string { return environment.hmsUrl + '/api'; }
+    public get tmsSectorAPIUrl(): string { return environment.tmsUrl + '/api'; }
 
     constructor(private injector: Injector) {
         this.loaderService = injector.get(LoaderService);

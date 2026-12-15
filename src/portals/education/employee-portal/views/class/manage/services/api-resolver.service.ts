@@ -1,11 +1,11 @@
 import {ActivatedRouteSnapshot, Resolve} from "@angular/router";
 import {EventEmitter, Injectable, Injector} from "@angular/core";
-import { OrgResourceService, ASIDE_CLASS, ASIDE_SIZE, SharedService } from "@app-global";
+import { EduResourceService, ASIDE_CLASS, ASIDE_SIZE, SharedService } from "@app-global";
 import {LookupClassMasterType, LookupClassMasterTypeSerializer} from "../domains/lookup";
 import {OrgClassCreateEditComponent, StudyModeListComponent} from "../components";
 
 @Injectable()
-export class OrgClassModuleAPIResolver extends OrgResourceService<LookupClassMasterType> implements Resolve<any> {
+export class OrgClassModuleAPIResolver extends EduResourceService<LookupClassMasterType> implements Resolve<any> {
   masterType: LookupClassMasterType;
     constructor(public override injector: Injector, private popupService: SharedService) {
         super(injector, 'lookup/class', new LookupClassMasterTypeSerializer());

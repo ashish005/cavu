@@ -1,10 +1,10 @@
 import {Injectable, Injector} from "@angular/core";
 import {catchError, map, tap} from "rxjs/operators";
 import {FeePlan, FeePlanSerializer} from "../domains/fee-plan.serializer";
-import  { OrgResourceService } from "@app-global";
+import  { EduResourceService } from "@app-global";
 
 @Injectable()
-export class FeePlanService extends OrgResourceService<FeePlan>{
+export class FeePlanService extends EduResourceService<FeePlan>{
   constructor(public override injector: Injector) { super(injector, 'feePlan', new FeePlanSerializer()); }
     getDefaultFeeStructure(studyModeId, studyLevelId, feePlanId){
         return this.httpClient

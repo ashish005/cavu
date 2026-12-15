@@ -8,5 +8,9 @@ export const environment = {
     },
   authBaseUrl: 'https://auth.enrator.com',
     tenantUrl: 'https://api.enrator.com',
-    leadUrl: 'https://api.enrator.com'
+    leadUrl: 'https://lead.connect.enrator.com',
+    eduUrl: 'https://edu.connect.enrator.com',
+    rmsUrl: 'https://rms.connect.enrator.com',
+    hmsUrl: 'https://hms.connect.enrator.com',
+    tmsUrl: 'https://tms.connect.enrator.com'
 };

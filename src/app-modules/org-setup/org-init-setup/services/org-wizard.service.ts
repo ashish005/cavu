@@ -3,7 +3,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {BehaviorSubject, Observable} from "rxjs";
 import {AppSetupService} from "@app-global";
 
-export type WizardStepKey = 'config' | 'branch' | 'seed' | 'finalize';
+export type WizardStepKey = 'config' | 'branch' | 'precheck' | 'seed' | 'finalize';
 export type WizardStepStatus = 'pending' | 'completed' | 'skipped';
 
 export interface WizardStep {
@@ -44,6 +44,7 @@ export interface OrgConfigData {
 export const WIZARD_STEPS: ReadonlyArray<WizardStep> = [
     {key: 'config', title: 'Organization Configuration', description: 'Language, currency, timezone and calendar', icon: 'fa-cog', optional: false},
     {key: 'branch', title: 'Branch', description: 'Choose the branch to initialise', icon: 'fa-building', optional: false},
+    {key: 'precheck', title: 'Pre-flight Check', description: 'Verify environment readiness before seeding', icon: 'fa-clipboard', optional: false},
     {key: 'seed', title: 'Seed Data', description: 'Queue master and demo seed data', icon: 'fa-database', optional: true},
     {key: 'finalize', title: 'Finalize', description: 'Review and launch the application', icon: 'fa-check-circle', optional: false}
 ];

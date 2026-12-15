@@ -1,5 +1,5 @@
 import {Injectable, Injector} from '@angular/core';
-import  { OrgResourceService } from "@app-global"
+import  { EduResourceService } from "@app-global"
 import {HttpEventType, HttpRequest} from "@angular/common/http";
 import {ActivatedRouteSnapshot, Resolve, Router} from "@angular/router";
 import {Observable, throwError} from "rxjs";
@@ -7,7 +7,7 @@ import {catchError, map, tap} from "rxjs/operators";
 import {Student, StudentSerializer} from "../domains/student.serializer";
 
 @Injectable()
-export class StudentService extends OrgResourceService<Student> implements Resolve<any> {
+export class StudentService extends EduResourceService<Student> implements Resolve<any> {
   student: Student;
   constructor(public override injector: Injector) { super(injector, 'student', new StudentSerializer()); }
 

@@ -1,6 +1,6 @@
 import {EventEmitter, Injectable, Injector} from "@angular/core";
 import {ActivatedRoute, ActivatedRouteSnapshot, Resolve, Router} from "@angular/router";
-import  { OrgResourceService } from "@app-global"
+import  { EduResourceService } from "@app-global"
 import {CourseLookup, CourseLookupSerializer} from "../domains/course.lookup";
 import {StudyLevelType} from "../domains/study-type.serializer";
 import {ASIDE_CLASS, ASIDE_SIZE, SharedService} from "@app-global";
@@ -9,7 +9,7 @@ import {StudyTypeListComponent} from "../components/study-type-list/study-type-l
 import {EduPluginFactory} from "../../CoursePopup";
 
 @Injectable()
-export class CourseModuleAPIResolver extends OrgResourceService<CourseLookup> implements Resolve<any> {
+export class CourseModuleAPIResolver extends EduResourceService<CourseLookup> implements Resolve<any> {
   masterType: CourseLookup;
   public listData: any = { title: 'Master types', navList: [] };
     constructor(public override injector: Injector, private popupService: SharedService, private pluginFactory: EduPluginFactory) {

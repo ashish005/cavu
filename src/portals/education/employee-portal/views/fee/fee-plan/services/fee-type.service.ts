@@ -1,11 +1,11 @@
-import  { OrgResourceService } from "@app-global";
+import  { EduResourceService } from "@app-global";
 import {Injectable, Injector} from "@angular/core";
 import {FeeType, FeeTypeSerializer} from "../domains/fee-type.serializer";
 import {catchError, map, tap, throwError} from "rxjs";
 import {FeeTax} from "../domains/fee-tax.serializer";
 
 @Injectable()
-export class FeeTypeService extends OrgResourceService<FeeType> {
+export class FeeTypeService extends EduResourceService<FeeType> {
   constructor(public override injector: Injector) { super(injector, 'feeType', new FeeTypeSerializer());}
 
     updateDueFeeStructure(feeTypeId, feePlanId, feeStructureId) {

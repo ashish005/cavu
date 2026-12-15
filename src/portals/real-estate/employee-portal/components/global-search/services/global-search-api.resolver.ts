@@ -1,5 +1,5 @@
 import {Injectable, Injector, OnDestroy} from "@angular/core";
-import  { OrgResourceService, SharedService } from "@app-global"
+import  { RmsResourceService, SharedService } from "@app-global"
 
 import {
   GlobalSearchLookup,
@@ -7,7 +7,7 @@ import {
 } from "../domains/global-search-lookup";
 
 @Injectable()
-export class GlobalSearchLookupService extends OrgResourceService<GlobalSearchLookup> {
+export class GlobalSearchLookupService extends RmsResourceService<GlobalSearchLookup> {
   data: GlobalSearchLookup;
 
     constructor(public override injector: Injector, private popupService: SharedService) {

@@ -1,4 +1,4 @@
-import  { OrgResourceService } from "@app-global";
+import  { EduResourceService } from "@app-global";
 import {Injectable, Injector} from "@angular/core";
 import {catchError, map, take, tap} from "rxjs/operators";
 import {Observable, throwError} from "rxjs";
@@ -9,7 +9,7 @@ import {
 } from "../domains/student-user.serializer";
 
 @Injectable()
-export class StudentInformationService extends OrgResourceService<StudentUser>{
+export class StudentInformationService extends EduResourceService<StudentUser>{
   constructor(public override injector: Injector) {
     super(injector, 'student-portal/org-user', new StudentUserSerializer());
   }
