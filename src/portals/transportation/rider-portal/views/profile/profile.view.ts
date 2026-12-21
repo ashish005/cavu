@@ -1,0 +1,61 @@
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute, Router} from "@angular/router";
+import {RiderService} from "../../services/rider.service";
+import {Rider} from "../../domains/rider.serializer";
+
+@Component({
+  templateUrl: './profile.view.html',
+  standalone: false
+})
+export class ProfileView implements OnInit {
+  rider: Rider | null = null;
+  isLoading = true;
+  isEditing = false;
+  errorMsg: string = '';
+  successMsg: string = '';
+
+  constructor(
+    private riderService: RiderService,
+    private activatedRoute: ActivatedRoute,
+    private router: Router
+  ) {}
+
+  ngOnInit() {
+    this.loadProfile();
+  }
+
+  loadProfile() {
+    this.isLoading = true;
+    this.riderService.getMe().subscribe({
+      next: (data: any) => {
+        this.rider = data?.data || data;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        this.errorMsg = 'Failed to load profile';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  toggleEdit() {
+    this.isEditing = !this.isEditing;
+  }
+
+  saveProfile() {
+    if (!this.rider) return;
+    this.isLoading = true;
+    this.riderService.patch(this.rider.id, this.rider).subscribe({
+      next: () => {
+        this.successMsg = 'Profile updated successfully';
+        this.isEditing = false;
+        this.isLoading = false;
+        setTimeout(() => this.successMsg = '', 3000);
+      },
+      error: (err) => {
+        this.errorMsg = 'Failed to update profile';
+        this.isLoading = false;
+      }
+    });
+  }
+}

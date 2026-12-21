@@ -1,0 +1,92 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Documents (KYC)</h2>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-primary" (click)="refreshGrid()">
+        <i class="fa fa-refresh me-1"></i> Refresh
+      </button>
+      <button class="btn btn-primary" (click)="openUploadModal()">
+        <i class="fa fa-upload me-1"></i> Upload Document
+      </button>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>KYC Requirements:</strong> 
+    <ul class="mb-0 mt-2">
+      <li><strong>Aadhaar Card:</strong> Front and back photos required</li>
+      <li><strong>PAN Card:</strong> Photo required</li>
+      <li><strong>Driving License:</strong> Required for High Speed EV bookings</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <org-grid [data]="gridData"
+                [options]="gridOptions"
+                [isLoading]="isLoading"
+                (cbRemove)="actionRemoveCb($event)"></org-grid>
+      <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page"
+                           (cb)="moveToPage($event)"></org-grid-pagination>
+    </div>
+  </div>
+</div>
+
+<!-- Upload Document Modal -->
+<ng-template #uploadDocumentModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Upload KYC Document</h4>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-danger" *ngIf="uploadError">{{ uploadError }}</div>
+
+    <div class="mb-3">
+      <label class="form-label">Document Type <span class="text-danger">*</span></label>
+      <select class="form-select" [(ngModel)]="uploadForm.documentTypeId" required>
+        <option value="">Select document type...</option>
+        <option *ngFor="let type of documentTypes" [value]="type.id">{{ type.name }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Document Number <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" [(ngModel)]="uploadForm.documentNumber" 
+             placeholder="Enter document number" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Front Photo</label>
+      <input type="file" class="form-control" accept="image/*" (change)="onFileSelect($event, 'frontPhoto')">
+      <div *ngIf="uploadForm.frontPhoto" class="mt-2">
+        <img [src]="uploadForm.frontPhoto" class="img-thumbnail" style="max-height: 200px;" alt="Front photo">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Back Photo</label>
+      <input type="file" class="form-control" accept="image/*" (change)="onFileSelect($event, 'backPhoto')">
+      <div *ngIf="uploadForm.backPhoto" class="mt-2">
+        <img [src]="uploadForm.backPhoto" class="img-thumbnail" style="max-height: 200px;" alt="Back photo">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Expiry Date</label>
+      <input type="date" class="form-control" [(ngModel)]="uploadForm.expiresAt">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Additional Field Values (JSON)</label>
+      <textarea class="form-control" rows="3" [(ngModel)]="uploadForm.fieldValues" 
+                placeholder='{"key": "value"}'></textarea>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="uploadDocument()" [disabled]="isUploading">
+      <span *ngIf="isUploading" class="spinner-border spinner-border-sm me-2"></span>
+      Upload Document
+    </button>
+  </div>
+</ng-template>

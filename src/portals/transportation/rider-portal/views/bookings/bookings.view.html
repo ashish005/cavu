@@ -1,0 +1,79 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Bookings</h2>
+    <button class="btn btn-primary" (click)="openBookRideModal()">
+      <i class="fa fa-plus me-1"></i> Book a Ride
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <org-grid [data]="gridData"
+                [options]="gridOptions"
+                [isLoading]="isLoading"
+                (cbRemove)="actionRemoveCb($event)"></org-grid>
+      <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page"
+                           (cb)="moveToPage($event)"></org-grid-pagination>
+    </div>
+  </div>
+</div>
+
+<!-- Book Ride Modal -->
+<ng-template #bookRideModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Book a New Ride</h4>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-danger" *ngIf="bookError">{{ bookError }}</div>
+
+    <div class="mb-3">
+      <label class="form-label">Select Vehicle Model <span class="text-danger">*</span></label>
+      <select class="form-select" [(ngModel)]="bookRideForm.modelId" required>
+        <option value="">Choose a model...</option>
+        <option *ngFor="let model of availableModels" [value]="model.id">
+          {{ model.name }} ({{ model.category }}) - {{ model.rangeKm }}km range - ₹{{ model.dailyRent }}/day
+        </option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Duration <span class="text-danger">*</span></label>
+        <select class="form-select" [(ngModel)]="bookRideForm.durationDays" required>
+          <option value="3">3 Days</option>
+          <option value="5">5 Days</option>
+          <option value="7">7 Days</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Payment Mode</label>
+        <select class="form-select" [(ngModel)]="bookRideForm.paymentMode">
+          <option value="UPI">UPI</option>
+          <option value="CARD">Card</option>
+          <option value="NETBANKING">Net Banking</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" [(ngModel)]="bookRideForm.termsAccepted" id="termsAccepted" required>
+      <label class="form-check-label" for="termsAccepted">
+        I accept the Terms & Conditions including timely recharge before 6:00 PM on expiry date, 
+        EV IoT auto-blocking policy, and vehicle damage recovery terms.
+      </label>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>Note:</strong> Initial bookings are available strictly in 3, 5, or 7 day durations.
+      Security deposit is refundable upon clean vehicle return.
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="bookRide()" [disabled]="isBooking">
+      <span *ngIf="isBooking" class="spinner-border spinner-border-sm me-2"></span>
+      Pay & Confirm Booking
+    </button>
+  </div>
+</ng-template>

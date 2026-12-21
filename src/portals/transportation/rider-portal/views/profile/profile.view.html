@@ -1,0 +1,81 @@
+<div class="container py-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Profile</h2>
+        <button class="btn btn-outline-primary" (click)="toggleEdit()" *ngIf="!isEditing">
+          <i class="fa fa-edit me-1"></i> Edit
+        </button>
+        <div class="btn-group" *ngIf="isEditing">
+          <button class="btn btn-primary" (click)="saveProfile()" [disabled]="isLoading">
+            <i class="fa fa-save me-1"></i> Save
+          </button>
+          <button class="btn btn-outline-secondary" (click)="toggleEdit()">
+            <i class="fa fa-times me-1"></i> Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Loading profile...</p>
+  </div>
+
+  <div *ngIf="!isLoading && rider" class="card">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Full Name</label>
+          <input *ngIf="isEditing" type="text" class="form-control" [(ngModel)]="rider.name">
+          <p *ngIf="!isEditing" class="form-control-plaintext">{{ rider.name }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Email</label>
+          <input *ngIf="isEditing" type="email" class="form-control" [(ngModel)]="rider.emailId">
+          <p *ngIf="!isEditing" class="form-control-plaintext">{{ rider.emailId }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Mobile Number</label>
+          <input *ngIf="isEditing" type="tel" class="form-control" [(ngModel)]="rider.mobileNo" maxlength="10">
+          <p *ngIf="!isEditing" class="form-control-plaintext">{{ rider.mobileNo }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">City</label>
+          <input *ngIf="isEditing" type="text" class="form-control" [(ngModel)]="rider.city">
+          <p *ngIf="!isEditing" class="form-control-plaintext">{{ rider.city || 'Not set' }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Service Location</label>
+          <p class="form-control-plaintext">{{ rider.locationLabel || 'Not set' }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Referral Code</label>
+          <p class="form-control-plaintext">{{ rider.referralCode || 'Not set' }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Registration Date</label>
+          <p class="form-control-plaintext">{{ rider.registrationDate | date:'medium' }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Location Consent</label>
+          <input *ngIf="isEditing" type="checkbox" [(ngModel)]="rider.locationConsent" class="form-check-input">
+          <p *ngIf="!isEditing" class="form-control-plaintext">{{ rider.locationConsent ? 'Granted' : 'Not granted' }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Contacts Consent</label>
+          <input *ngIf="isEditing" type="checkbox" [(ngModel)]="rider.contactsConsent" class="form-check-input">
+          <p *ngIf="!isEditing" class="form-control-plaintext">{{ rider.contactsConsent ? 'Granted' : 'Not granted' }}</p>
+        </div>
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
+      <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !rider" class="alert alert-warning">
+    Profile not found. Please complete registration first.
+  </div>
+</div>

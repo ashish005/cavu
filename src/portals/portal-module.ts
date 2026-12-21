@@ -23,6 +23,7 @@ enum ORG_USER_TYPE {
   CLIENT = "customer",
   STUDENT_PARENT = "parent",
   DRIVER = "driver",
+  RIDER = "rider",
 };
 
 export const setupRoutesFactory = (setupService: AppSetupService, authService: AuthService) => {
@@ -103,8 +104,12 @@ export const setupRoutesFactory = (setupService: AppSetupService, authService: A
               case ORG_SECTOR.TRANSPORTATION:
                 if (userMasterType === ORG_USER_TYPE.EMPLOYEE) {
                   return import('portals/transportation/employee-portal/index').then(m => m.TransportationEmployeePortal);
+                } else if (userMasterType === ORG_USER_TYPE.CLIENT) {
+                  return import('portals/transportation/customer-portal/index').then(m => m.TransportationCustomerPortal);
                 } else if (userMasterType === ORG_USER_TYPE.DRIVER) {
                   return import('portals/transportation/driver-portal/index').then(m => m.TransportationDriverPortal);
+                } else if (userMasterType === ORG_USER_TYPE.RIDER) {
+                  return import('portals/transportation/rider-portal/index').then(m => m.TransportationRiderPortal);
                 }
                 break;
             }

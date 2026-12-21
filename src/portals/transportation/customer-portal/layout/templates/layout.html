@@ -1,0 +1,22 @@
+<header class="org-header theme flex-nowrap box-shadow">
+  <org-header></org-header>
+</header>
+<div class="app" id="app">
+  <org-aside showInbox="true" [data]="navList"></org-aside>
+  <div id="content" class="app-content box-shadow-0" role="main">
+    <div class="content-header white box-shadow" id="content-header">
+      <div class="navbar navbar-expand-lg">
+        <a class="d-lg-none mx-2" data-toggle="modal" data-target="#aside">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
+            <path d="M80 304h352v16H80zM80 248h352v16H80zM80 192h352v16H80z"></path>
+          </svg>
+        </a>
+        <div class="navbar-text nav-title flex" id="pageTitle"></div>
+        <ul class="nav flex-row order-lg-2"></ul>
+      </div>
+    </div>
+    <div class="content-main d-flex flex" id="content-main">
+      <router-outlet (activate)='onActivate($event)'></router-outlet>
+    </div>
+  </div>
+</div>
