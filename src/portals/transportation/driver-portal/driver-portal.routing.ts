@@ -2,7 +2,7 @@ import {Routes} from '@angular/router';
 import {MainLayout} from "./layout/layout";
 import {DashboardView} from "./views/dashboard/main";
 
-export const EMPLOYEE_Routes: Routes = [
+export const DRIVER_Routes: Routes = [
   {
     path: '',
     component: MainLayout,

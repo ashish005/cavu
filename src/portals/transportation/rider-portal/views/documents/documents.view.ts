@@ -1,7 +1,7 @@
 import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
 import {ViewExtender} from "@app-global";
-import {Document, DocumentSerializer, DocumentQueryOptions} from "./documents.serializer";
+import {Document} from "./documents.serializer";
 import {RiderService} from "../../services/rider.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
@@ -56,19 +56,49 @@ export class DocumentsView extends ViewExtender<Document> implements OnInit {
   }
 
   ngOnInit() {
-    super.populateGrid();
+    this.populateGrid();
     this.loadDocumentTypes();
+  }
+
+  override moveToPage(_pager?: any) { this.populateGrid(); }
+
+  override populateGrid() {
+    this.isLoading = true;
+    this.riderService.getMyDocuments().subscribe({
+      next: (data: any) => {
+        const list = Array.isArray(data) ? data : [];
+        this.gridData = list.map((d: any) => new Document({
+          id: d.id,
+          orgUnitId: d.orgUnitId,
+          renterId: d.renterId,
+          identityVerificationId: d.identityVerificationId,
+          documentTypeId: d.documentTypeId,
+          documentTypeName: d.documentType?.name,
+          documentNumber: d.documentNumber,
+          frontPhoto: d.frontPhoto,
+          backPhoto: d.backPhoto,
+          expiresAt: d.expiresAt,
+          fieldValues: d.fieldValues,
+          status: (d.status || '').toString().toUpperCase(),
+          createdAt: d.createdAt
+        }));
+        this.gridOptions.total = this.gridData.length;
+        this.isLoading = false;
+      },
+      error: () => { this.isLoading = false; }
+    });
   }
 
   override ngOnDestroy() { super.ngOnDestroy(); }
 
   loadDocumentTypes() {
-    // Load document types from lookup
-    this.documentTypes = [
-      { id: 1, name: 'Aadhaar Card' },
-      { id: 2, name: 'PAN Card' },
-      { id: 3, name: 'Driving License' }
-    ];
+    this.riderService.getDocumentTypes().subscribe({
+      next: (resp: any) => {
+        const list = resp?.entities || resp?.data || (Array.isArray(resp) ? resp : []);
+        this.documentTypes = list.map((t: any) => ({ id: t.id, name: t.name }));
+      },
+      error: () => { this.documentTypes = []; }
+    });
   }
 
   openUploadModal() {

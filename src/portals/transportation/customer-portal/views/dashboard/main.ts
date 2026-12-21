@@ -1,14 +1,18 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
+import {ViewExtender} from "@app-global";
+import {Customer} from "../../domains/customer.serializer";
+import {CustomerService} from "../../services/customer.service";
 
 @Component({
-  templateUrl: './main.html', standalone: false
+  templateUrl: './main.html', standalone: false,
+  providers: [CustomerService]
 })
-export class DashboardView implements OnInit {
-  title: string;
-  constructor(private activatedRoute: ActivatedRoute){
-    this.title = this.activatedRoute.snapshot.data['title'];
+export class DashboardView extends ViewExtender<Customer> implements OnInit {
+  constructor(public override activatedRoute: ActivatedRoute,
+              public override service: CustomerService) {
+    super(activatedRoute, service);
   }
 
-  ngOnInit(){}
+  ngOnInit() {}
 }

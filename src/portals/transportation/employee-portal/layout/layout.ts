@@ -11,46 +11,52 @@ import {AppPermissionService, buildEmployeeNav, GlobalModule} from "@app-global"
 export class MainLayout implements OnInit {
     public navList: Array<any> = buildEmployeeNav(this.permService, [
         {
-            key: 'Main',
+            key: 'Overview',
             children:[
                 { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'Dashboard' }
             ]
         },
         {
-            key: 'Fleet & Contracts',
+            key: 'Fleet',
             children:[
                 { routeTo: ['vehicle'], icon:"fa fa-truck", key: 'Vehicles' },
-                { routeTo: ['contractor'], icon:"fa fa-users", key: 'Contractors' },
-                { routeTo: ['vehicle/payout'], icon:"fa fa-money", key: 'Vehicle Payouts' },
-                { routeTo: ['contractor/payment'], icon:"fa fa-credit-card", key: 'Contractor Payments' }
-            ]
-        },
-        {
-            key: 'Maintenance',
-            children:[
-                { routeTo: ['vehicle/inspection'], icon:"fa fa-wrench", key: 'Inspections' }
-            ]
-        },
-        {
-            key: 'Drivers',
-            children:[
                 { routeTo: ['driver'], icon:"fa fa-id-card", key: 'Drivers' },
-                { routeTo: ['driver/payout'], icon:"fa fa-money", key: 'Driver Payouts' },
-                { routeTo: ['driver/payment'], icon:"fa fa-credit-card", key: 'Driver Payments' }
+                { routeTo: ['contractor'], icon:"fa fa-users", key: 'Contractors' }
             ]
         },
         {
-            key: 'Bookings',
+            key: 'Agreements',
+            children:[
+                { routeTo: ['payout-plan', 'driver-plan'], icon:"fa fa-money", key: 'Driver Payout Plan' },
+                { routeTo: ['payout-plan', 'vehicle-plan'], icon:"fa fa-money", key: 'Vehicle Payout Plan' }
+            ]
+        },
+        {
+            key: 'KYC',
+            children:[
+                { routeTo: ['vehicle/inspection'], icon:"fa fa-id-card-o", key: 'Verification' }
+            ]
+        },
+        {
+            key: 'Dispatch',
             children:[
                 { routeTo: ['booking/rcpt'], icon:"fa fa-file-text-o", key: 'Booking Receipts' },
                 { routeTo: ['booking/tracker'], icon:"fa fa-location-arrow", key: 'Trip Tracker' }
             ]
         },
         {
-            key: 'Payouts',
+            key: 'Compliance',
             children:[
-                { routeTo: ['payout-plan', 'driver-plan'], icon:"fa fa-money", key: 'Driver Payout Plan' },
-                { routeTo: ['payout-plan', 'vehicle-plan'], icon:"fa fa-money", key: 'Vehicle Payout Plan' }
+                { routeTo: ['vehicle/inspection'], icon:"fa fa-wrench", key: 'Inspections' }
+            ]
+        },
+        {
+            key: 'Master',
+            children:[
+                { routeTo: ['contractor/payment'], icon:"fa fa-credit-card", key: 'Contractor Payments' },
+                { routeTo: ['driver/payout'], icon:"fa fa-money", key: 'Driver Payouts' },
+                { routeTo: ['driver/payment'], icon:"fa fa-credit-card", key: 'Driver Payments' },
+                { routeTo: ['vehicle/payout'], icon:"fa fa-money", key: 'Vehicle Payouts' }
             ]
         }
     ]);

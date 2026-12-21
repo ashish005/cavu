@@ -1,0 +1,99 @@
+<div class="d-flex flex">
+  <div class="d-flex flex-column flex">
+    <div class="navbar flex-nowrap">
+      <a class="no-shadow">
+        <h6 class="mb-0">{{pageTitle}}</h6>
+        <small class="float-left pl-4">My Bookings</small>
+      </a>
+    </div>
+
+    <div *ngIf="loading" class="p-4 text-center">Loading...</div>
+    <div *ngIf="error && !loading" class="p-4 text-center text-danger">{{ error }}</div>
+
+    <div *ngIf="!loading" class="scroll-y d-flex flex-column flex box mb-0 bg-transparent p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <button class="btn btn-sm primary" (click)="createBooking()">
+          <i class="fa fa-plus pr-2"></i>New Booking
+        </button>
+      </div>
+
+      <div *ngIf="!gridData?.length" class="no-result p-4 text-center">
+        <div class="p-4 text-center">No bookings found.</div>
+      </div>
+
+      <org-grid *ngIf="gridData?.length"
+                [data]="gridData"
+                [options]="gridOptions"
+                [isLoading]="isLoading"
+                (cb)="actionCb($event)"
+                (cbRemove)="actionRemoveCb($event)">
+      </org-grid>
+
+      <div class="mt-auto">
+        <org-grid-pagination [count]="gridOptions.total" [perPage]="gridOptions.take" [page]="1"
+                             (cb)="moveToPage($event)"></org-grid-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Book Ride Modal -->
+<ng-template #bookRideModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Book a Ride</h4>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-danger" *ngIf="bookError">{{ bookError }}</div>
+
+    <div class="mb-3">
+      <label class="form-label">Booking Type <span class="text-danger">*</span></label>
+      <select class="form-select" [(ngModel)]="bookRideForm.bookingTypeId" required>
+        <option value="">Choose a type...</option>
+        <option *ngFor="let type of bookingTypes" [value]="type.id">{{ type.name }}</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Pickup Location <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" [(ngModel)]="bookRideForm.locationFrom" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Drop Location <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" [(ngModel)]="bookRideForm.locationTo" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Travel From <span class="text-danger">*</span></label>
+        <input type="datetime-local" class="form-control" [(ngModel)]="bookRideForm.travelDateFrom" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Travel To <span class="text-danger">*</span></label>
+        <input type="datetime-local" class="form-control" [(ngModel)]="bookRideForm.travelDateTo" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Distance (km) <span class="text-danger">*</span></label>
+        <input type="number" class="form-control" [(ngModel)]="bookRideForm.travelDistance" min="0" required>
+      </div>
+      <div class="col-md-6 mb-3 d-flex align-items-end">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="bookRideForm.includeRoundTrip" id="includeRoundTrip">
+          <label class="form-check-label" for="includeRoundTrip">Include round trip</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="submitBooking()" [disabled]="isBooking">
+      <span *ngIf="isBooking" class="spinner-border spinner-border-sm me-2"></span>
+      Confirm Booking
+    </button>
+  </div>
+</ng-template>

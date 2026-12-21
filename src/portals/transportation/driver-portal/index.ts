@@ -1,19 +1,18 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from "@angular/common";
 import {RouterModule} from "@angular/router";
-import {MainLayout} from "./layout/layout";
-import {EMPLOYEE_Routes} from "./driver-portal.routing";
+import {DRIVER_Routes} from "./driver-portal.routing";
 import {DashboardView} from "./views/dashboard/main";
-import {OrgDashboardComponent} from "@app-global";
+import {GlobalModule} from "@app-global";
 
 @NgModule({
   imports: [
     CommonModule,
-    RouterModule.forChild(EMPLOYEE_Routes),
-    OrgDashboardComponent
+    RouterModule.forChild(DRIVER_Routes),
+    GlobalModule
   ],
   providers: [ ],
-  declarations: [MainLayout, DashboardView]
+  declarations: [DashboardView]
 })
 
 export class TransportationDriverPortal{}

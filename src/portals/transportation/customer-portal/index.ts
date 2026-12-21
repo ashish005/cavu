@@ -1,19 +1,35 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from "@angular/common";
+import {FormsModule} from "@angular/forms";
 import {RouterModule} from "@angular/router";
 import {MainLayout} from "./layout/layout";
 import {CUSTOMER_Routes} from "./customer-portal.routing";
 import {DashboardView} from "./views/dashboard/main";
+import {ProfileView} from "./views/profile/main";
+import {BookingsView} from "./views/bookings/main";
+import {DocumentsView} from "./views/documents/main";
+import {NotificationsView} from "./views/notifications/main";
+import {CatalogView} from "./views/catalog/main";
+import {HubsView} from "./views/hubs/main";
 import {GlobalModule} from "@app-global";
 
 @NgModule({
   imports: [
     CommonModule,
+    FormsModule,
     RouterModule.forChild(CUSTOMER_Routes),
     GlobalModule
   ],
   providers: [],
-  declarations: [DashboardView]
+  declarations: [
+    DashboardView,
+    ProfileView,
+    BookingsView,
+    DocumentsView,
+    NotificationsView,
+    CatalogView,
+    HubsView
+  ]
 })
 
 export class TransportationCustomerPortal{}

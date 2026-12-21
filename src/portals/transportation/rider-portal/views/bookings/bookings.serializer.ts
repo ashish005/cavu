@@ -13,56 +13,38 @@ export class BookingQueryOptions extends CoreQueryOptions {
 export class Booking extends CoreResource {
     override id: string;
     riderId: string;
-    riderName: string;
-    riderMobile: string;
-    kycStatus: string;
-    dlVerified: boolean;
-    modelId: string;
-    modelName: string;
-    category: string;
-    durationDays: number;
-    rentalAmount: number;
-    securityDeposit: number;
-    totalPayable: number;
-    termsAccepted: boolean;
-    paymentStatus: string;
-    transactionId: string;
-    status: string;
-    allottedVehicleId: string;
-    allottedVehicleCode: string;
-    allottedRegNumber: string;
+    bookingTypeId: number;
+    bookingTypeName: string;
+    bookingDate: string;
+    travelDateFrom: string;
+    travelDateTo: string;
+    locationFrom: string;
+    locationTo: string;
+    travelDistance: number;
+    includeRoundTrip: boolean;
+    tripSheetId: number | null;
     createdAt: string;
 
     constructor(model: any = {}) {
         super();
         const {
-            id, riderId, riderName, riderMobile, kycStatus, dlVerified,
-            modelId, modelName, category, durationDays, rentalAmount,
-            securityDeposit, totalPayable, termsAccepted, paymentStatus,
-            transactionId, status, allottedVehicleId, allottedVehicleCode,
-            allottedRegNumber, createdAt
+            id, riderId, bookingTypeId, bookingTypeName, bookingDate,
+            travelDateFrom, travelDateTo, locationFrom, locationTo,
+            travelDistance, includeRoundTrip, tripSheetId, createdAt
         } = model;
 
         this.id = id;
         this.riderId = riderId;
-        this.riderName = riderName;
-        this.riderMobile = riderMobile;
-        this.kycStatus = kycStatus;
-        this.dlVerified = dlVerified;
-        this.modelId = modelId;
-        this.modelName = modelName;
-        this.category = category;
-        this.durationDays = durationDays;
-        this.rentalAmount = rentalAmount;
-        this.securityDeposit = securityDeposit;
-        this.totalPayable = totalPayable;
-        this.termsAccepted = termsAccepted;
-        this.paymentStatus = paymentStatus;
-        this.transactionId = transactionId;
-        this.status = status;
-        this.allottedVehicleId = allottedVehicleId;
-        this.allottedVehicleCode = allottedVehicleCode;
-        this.allottedRegNumber = allottedRegNumber;
+        this.bookingTypeId = bookingTypeId;
+        this.bookingTypeName = bookingTypeName;
+        this.bookingDate = bookingDate;
+        this.travelDateFrom = travelDateFrom;
+        this.travelDateTo = travelDateTo;
+        this.locationFrom = locationFrom;
+        this.locationTo = locationTo;
+        this.travelDistance = travelDistance;
+        this.includeRoundTrip = includeRoundTrip;
+        this.tripSheetId = tripSheetId;
         this.createdAt = createdAt;
     }
 }

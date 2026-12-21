@@ -28,52 +28,55 @@
     <div class="alert alert-danger" *ngIf="bookError">{{ bookError }}</div>
 
     <div class="mb-3">
-      <label class="form-label">Select Vehicle Model <span class="text-danger">*</span></label>
-      <select class="form-select" [(ngModel)]="bookRideForm.modelId" required>
-        <option value="">Choose a model...</option>
-        <option *ngFor="let model of availableModels" [value]="model.id">
-          {{ model.name }} ({{ model.category }}) - {{ model.rangeKm }}km range - ₹{{ model.dailyRent }}/day
+      <label class="form-label">Booking Type <span class="text-danger">*</span></label>
+      <select class="form-select" [(ngModel)]="bookRideForm.bookingTypeId" required>
+        <option value="">Choose a type...</option>
+        <option *ngFor="let type of bookingTypes" [value]="type.id">
+          {{ type.name }}
         </option>
       </select>
     </div>
 
     <div class="row">
       <div class="col-md-6 mb-3">
-        <label class="form-label">Duration <span class="text-danger">*</span></label>
-        <select class="form-select" [(ngModel)]="bookRideForm.durationDays" required>
-          <option value="3">3 Days</option>
-          <option value="5">5 Days</option>
-          <option value="7">7 Days</option>
-        </select>
+        <label class="form-label">Pickup Location <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" [(ngModel)]="bookRideForm.locationFrom" required>
       </div>
       <div class="col-md-6 mb-3">
-        <label class="form-label">Payment Mode</label>
-        <select class="form-select" [(ngModel)]="bookRideForm.paymentMode">
-          <option value="UPI">UPI</option>
-          <option value="CARD">Card</option>
-          <option value="NETBANKING">Net Banking</option>
-        </select>
+        <label class="form-label">Drop Location <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" [(ngModel)]="bookRideForm.locationTo" required>
       </div>
     </div>
 
-    <div class="form-check mb-3">
-      <input class="form-check-input" type="checkbox" [(ngModel)]="bookRideForm.termsAccepted" id="termsAccepted" required>
-      <label class="form-check-label" for="termsAccepted">
-        I accept the Terms & Conditions including timely recharge before 6:00 PM on expiry date, 
-        EV IoT auto-blocking policy, and vehicle damage recovery terms.
-      </label>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Travel From <span class="text-danger">*</span></label>
+        <input type="datetime-local" class="form-control" [(ngModel)]="bookRideForm.travelDateFrom" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Travel To <span class="text-danger">*</span></label>
+        <input type="datetime-local" class="form-control" [(ngModel)]="bookRideForm.travelDateTo" required>
+      </div>
     </div>
 
-    <div class="alert alert-info">
-      <strong>Note:</strong> Initial bookings are available strictly in 3, 5, or 7 day durations.
-      Security deposit is refundable upon clean vehicle return.
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Distance (km) <span class="text-danger">*</span></label>
+        <input type="number" class="form-control" [(ngModel)]="bookRideForm.travelDistance" min="0" required>
+      </div>
+      <div class="col-md-6 mb-3 d-flex align-items-end">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="bookRideForm.includeRoundTrip" id="includeRoundTrip">
+          <label class="form-check-label" for="includeRoundTrip">Include round trip</label>
+        </div>
+      </div>
     </div>
   </div>
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
     <button type="button" class="btn btn-primary" (click)="bookRide()" [disabled]="isBooking">
       <span *ngIf="isBooking" class="spinner-border spinner-border-sm me-2"></span>
-      Pay & Confirm Booking
+      Confirm Booking
     </button>
   </div>
 </ng-template>

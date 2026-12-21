@@ -1,0 +1,82 @@
+<div class="d-flex flex">
+  <div class="d-flex flex-column flex">
+    <div class="navbar flex-nowrap">
+      <a class="no-shadow">
+        <h6 class="mb-0">{{pageTitle}}</h6>
+        <small class="float-left pl-4">Profile</small>
+      </a>
+    </div>
+
+    <div *ngIf="loading" class="p-4 text-center">Loading...</div>
+    <div *ngIf="error && !loading" class="p-4 text-center text-danger">{{ error }}</div>
+
+    <div *ngIf="customer && !loading" class="scroll-y d-flex flex-column flex box mb-0 bg-transparent p-4">
+      <div class="row row-sm mb-3">
+        <div class="col-sm-6">
+          <div class="md-form-group">
+            <label>Name</label>
+            <div class="md-input disabled">{{ customer.name }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="md-form-group">
+            <label>Email</label>
+            <div class="md-input disabled">{{ customer.emailId }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="row row-sm mb-3">
+        <div class="col-sm-6">
+          <div class="md-form-group">
+            <label>Mobile</label>
+            <div class="md-input disabled">{{ customer.mobileNo }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="md-form-group">
+            <label>City</label>
+            <div class="md-input disabled">{{ customer.city || '-' }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="row row-sm mb-3">
+        <div class="col-sm-6">
+          <div class="md-form-group">
+            <label>Location</label>
+            <div class="md-input disabled">{{ customer.locationLabel || '-' }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="md-form-group">
+            <label>Registration Date</label>
+            <div class="md-input disabled">{{ customer.registrationDate || '-' }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="row row-sm mb-3">
+        <div class="col-sm-12">
+          <div class="md-form-group">
+            <label>Referral Code</label>
+            <div class="md-input disabled">{{ customer.referralCode || '-' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="customer.activities?.length" class="mt-4">
+        <h6 class="pb-0">Recent Activity</h6>
+        <table class="table small-table text-sm">
+          <thead>
+          <tr><th>Action</th><th>Details</th><th>Timestamp</th></tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let a of customer.activities">
+            <td>{{ a.action }}</td>
+            <td>{{ a.details || '-' }}</td>
+            <td>{{ a.timestamp }}</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

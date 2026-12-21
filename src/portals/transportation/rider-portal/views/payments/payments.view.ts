@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
 import {ViewExtender} from "@app-global";
-import {Payment, PaymentSerializer, PaymentQueryOptions} from "./payments.serializer";
+import {Payment} from "./payments.serializer";
 import {RiderService} from "../../services/rider.service";
 
 @Component({
@@ -38,7 +38,35 @@ export class PaymentsView extends ViewExtender<Payment> implements OnInit {
   }
 
   ngOnInit() {
-    super.populateGrid();
+    this.populateGrid();
+  }
+
+  override moveToPage(_pager?: any) { this.populateGrid(); }
+
+  override populateGrid() {
+    this.isLoading = true;
+    this.riderService.getMyPayments().subscribe({
+      next: (data: any) => {
+        const list = Array.isArray(data) ? data : [];
+        this.gridData = list.map((p: any) => new Payment({
+          id: p.transactionId || p.id,
+          idempotencyKey: p.idempotencyKey,
+          riderId: p.renterId,
+          vehicleNumber: p.vehicleNumber,
+          type: p.type,
+          paymentMode: p.mode,
+          amount: p.amount,
+          status: (p.status || '').toString().toUpperCase(),
+          referenceId: p.referenceId,
+          notes: p.notes,
+          verifiedServerSide: p.verifiedServerSide,
+          createdAt: p.processedAt ?? p.createdAt
+        }));
+        this.gridOptions.total = this.gridData.length;
+        this.isLoading = false;
+      },
+      error: () => { this.isLoading = false; }
+    });
   }
 
   override ngOnDestroy() { super.ngOnDestroy(); }

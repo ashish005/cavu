@@ -1,5 +1,5 @@
 import {EventEmitter, Injectable, Injector} from '@angular/core';
-import {throwError, map, tap, catchError, Observable} from "rxjs";
+import {throwError, catchError, Observable} from "rxjs";
 import  { TmsResourceService } from "@app-global"
 import {Vehicle, VehicleSerializer} from "../domains/vehicle.serializer";
 import {VehiclePayout, VehiclePayoutSerializer} from "../domains/vehicle-payout.serializer";
@@ -34,7 +34,6 @@ export class VehiclePayoutService extends TmsResourceService<VehiclePayout>{
         return this.httpClient
             .patch(`${this.viewUrl}/${payslipId}/generate-payslip`, { payslipId: payslipId }, this.requestHeaders)
             .pipe(
-                tap((resp: any) => console.log('read logged')),
                 catchError((error)=>{ return throwError(error); })
             );
     }
@@ -43,7 +42,6 @@ export class VehiclePayoutService extends TmsResourceService<VehiclePayout>{
         return this.httpClient
             .post(`${this.viewUrl}/${payslipId}/payment`, { payslipId: payslipId }, this.requestHeaders)
             .pipe(
-                tap((resp: any) => console.log('read logged')),
                 catchError((error)=>{ return throwError(error); })
             );
     }

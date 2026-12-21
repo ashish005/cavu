@@ -13,14 +13,33 @@ export class MainLayout implements OnInit {
         {
             key: 'Main',
             children:[
-                { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'Dashboard' }
+                { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'Dashboard' },
+                { routeTo: ['bookings'], icon:"fa fa-calendar-check-o", key: 'My Bookings' }
             ]
         },
         {
-            key: 'Account',
+            key: 'Catalog',
+            children:[
+                { routeTo: ['catalog'], icon:"fa fa-car", key: 'Vehicle Catalog' }
+            ]
+        },
+        {
+            key: 'Hubs',
+            children:[
+                { routeTo: ['hubs'], icon:"fa fa-map-marker", key: 'Service Hubs' }
+            ]
+        },
+        {
+            key: 'KYC',
             children:[
                 { routeTo: ['profile'], icon:"fa fa-user", key: 'Profile' },
-                { routeTo: ['bookings'], icon:"fa fa-motorcycle", key: 'My Bookings' },
+                { routeTo: ['documents'], icon:"fa fa-file-text-o", key: 'Documents' }
+            ]
+        },
+        {
+            key: 'Notifications',
+            children:[
+                { routeTo: ['notifications'], icon:"fa fa-bell", key: 'Notifications' },
             ]
         }
     ];

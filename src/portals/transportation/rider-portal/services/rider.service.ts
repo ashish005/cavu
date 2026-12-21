@@ -18,6 +18,11 @@ export class RiderService extends TmsResourceService<Rider> {
         return this.httpClient.get(`${this.viewUrl}/me`, this.requestHeaders);
     }
 
+    // Update own profile - PUT /api/riders/me
+    updateMe(data: any) {
+        return this.httpClient.put(`${this.viewUrl}/me`, data, this.requestHeaders);
+    }
+
     // Custom me endpoints
     getMyBookings() {
         return this.httpClient.get(`${this.viewUrl}/me/bookings`, this.requestHeaders);
@@ -66,5 +71,15 @@ export class RiderService extends TmsResourceService<Rider> {
     // Damage report via rental-agreements/{id}/damages endpoint
     reportDamage(rentalId: string, data: any) {
         return this.httpClient.post(`${this.tmsSectorAPIUrl}/rental-agreements/${rentalId}/damages`, data, this.requestHeaders);
+    }
+
+    // Ride booking types lookup - GET /api/ride-booking-types
+    getBookingTypes() {
+        return this.httpClient.get(`${this.tmsSectorAPIUrl}/ride-booking-types`, this.requestHeaders);
+    }
+
+    // Document types lookup - GET /api/document-types
+    getDocumentTypes() {
+        return this.httpClient.get(`${this.tmsSectorAPIUrl}/document-types`, this.requestHeaders);
     }
 }

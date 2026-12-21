@@ -45,7 +45,15 @@ export class ProfileView implements OnInit {
   saveProfile() {
     if (!this.rider) return;
     this.isLoading = true;
-    this.riderService.patch(this.rider.id, this.rider).subscribe({
+    this.riderService.updateMe({
+      name: this.rider.name,
+      mobileNo: this.rider.mobileNo,
+      emailId: this.rider.emailId,
+      city: this.rider.city,
+      locationLabel: this.rider.locationLabel,
+      locationConsent: this.rider.locationConsent,
+      contactsConsent: this.rider.contactsConsent
+    }).subscribe({
       next: () => {
         this.successMsg = 'Profile updated successfully';
         this.isEditing = false;

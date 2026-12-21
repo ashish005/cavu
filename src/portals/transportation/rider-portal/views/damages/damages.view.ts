@@ -1,7 +1,7 @@
 import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
 import {ViewExtender} from "@app-global";
-import {Damage, DamageSerializer, DamageQueryOptions} from "./damages.serializer";
+import {Damage} from "./damages.serializer";
 import {RiderService} from "../../services/rider.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
@@ -53,7 +53,7 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
       {headerName: 'Status', field: 'settlementStatus', width: 100,
         cellRenderer: (params: any) => {
           const status = params.value;
-          const badgeClass = status === 'PAID' ? 'badge bg-success' : 
+          const badgeClass = (status === 'SETTLED' || status === 'PAID') ? 'badge bg-success' : 
                             status === 'WAIVED' ? 'badge bg-secondary' : 'badge bg-warning';
           return `<span class="${badgeClass}">${status}</span>`;
         }
@@ -64,8 +64,42 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
   }
 
   ngOnInit() {
-    super.populateGrid();
+    this.populateGrid();
     this.loadActiveRentals();
+  }
+
+  override moveToPage(_pager?: any) { this.populateGrid(); }
+
+  override populateGrid() {
+    this.isLoading = true;
+    this.riderService.getMyDamages().subscribe({
+      next: (data: any) => {
+        const list = Array.isArray(data) ? data : [];
+        this.gridData = list.map((d: any) => new Damage({
+          id: d.id,
+          rentalId: d.agreementId,
+          riderId: d.renterId,
+          vehicleId: d.vehicleId,
+          registrationNumber: d.vehicle?.registrationNumber,
+          source: d.source,
+          category: d.category,
+          description: d.description,
+          photos: d.photos,
+          damageAmount: d.damageAmount,
+          recoveryAmount: d.recoveryAmount,
+          paidAmount: d.paidAmount,
+          outstandingAmount: d.outstandingAmount,
+          settlementStatus: (d.settlementStatus || '').toString().toUpperCase(),
+          authorizedBy: d.authorizedBy,
+          adminNotes: d.adminNotes,
+          createdAt: d.createdAt,
+          updatedAt: d.updatedAt
+        }));
+        this.gridOptions.total = this.gridData.length;
+        this.isLoading = false;
+      },
+      error: () => { this.isLoading = false; }
+    });
   }
 
   override ngOnDestroy() { super.ngOnDestroy(); }
