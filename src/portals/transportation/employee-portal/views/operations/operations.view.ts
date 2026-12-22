@@ -10,7 +10,7 @@ interface OpsTab { id: string; label: string; }
   selector: 'app-operations-view',
   templateUrl: './operations.view.html',
   styles: [`
-    .ops-body { display: flex; flex-direction: column; min-height: 0; }
+    .ops-body { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
     .ops-body > * { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
   `],
   standalone: false

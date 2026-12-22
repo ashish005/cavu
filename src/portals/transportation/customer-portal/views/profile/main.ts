@@ -20,7 +20,12 @@ export class ProfileView extends ViewExtender<Customer> implements OnInit {
   }
 
   ngOnInit() {
+    this.refresh();
+  }
+
+  refresh() {
     this.loading = true;
+    this.error = null;
     this.service.getMe().subscribe({
       next: (res: Customer) => {
         this.customer = new Customer(res);

@@ -11,7 +11,7 @@ import {GlobalModule} from "@app-global";
         CommonModule,
         FormsModule,
         RouterModule.forChild([
-            { path: 'queue', component: KycManageView },
+            { path: 'queue', component: KycManageView, data: { title: 'KYC Review', header: 'KYC Review' } },
         ]),
         GlobalModule
     ],

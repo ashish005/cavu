@@ -7,7 +7,7 @@ interface Tab { id: string; label: string; }
   selector: 'app-customer-trips-view',
   templateUrl: './trips.view.html',
   styles: [`
-    .tab-body { display: flex; flex-direction: column; }
+    .tab-body { display: flex; flex-direction: column; overflow-y: auto; }
     .tab-body > * { flex: 1 1 auto; min-height: 0; }
   `],
   standalone: false

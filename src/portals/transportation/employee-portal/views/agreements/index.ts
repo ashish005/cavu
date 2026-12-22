@@ -13,8 +13,8 @@ import {GlobalModule} from "@app-global";
         FormsModule,
         RouterModule.forChild([
             { path: 'list', pathMatch: 'full', redirectTo: 'agreements' },
-            { path: 'agreements', component: AgreementManageView },
-            { path: 'payments', component: PaymentManageView },
+            { path: 'agreements', component: AgreementManageView, data: { title: 'Rental Agreements', header: 'Rental Agreements' } },
+            { path: 'payments', component: PaymentManageView, data: { title: 'Rental Payments', header: 'Rental Payments' } },
         ]),
         GlobalModule
     ],

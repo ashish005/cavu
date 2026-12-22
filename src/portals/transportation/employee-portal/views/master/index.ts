@@ -17,10 +17,10 @@ import {GlobalModule} from "@app-global";
         FormsModule,
         RouterModule.forChild([
             { path: '', component: MasterStudioView, data: { title: 'Master Data', header: 'Master Data' } },
-            { path: 'service-locations', component: ServiceLocationView },
-            { path: 'rental-plans', component: RentalPlanView },
-            { path: 'rental-vehicle-models', component: RentalVehicleModelView },
-            { path: 'ride-booking-types', component: RideBookingTypeView },
+            { path: 'service-locations', component: ServiceLocationView, data: { title: 'Service Locations', header: 'Service Locations' } },
+            { path: 'rental-plans', component: RentalPlanView, data: { title: 'Rental Plans', header: 'Rental Plans' } },
+            { path: 'rental-vehicle-models', component: RentalVehicleModelView, data: { title: 'Rental Models', header: 'Rental Models' } },
+            { path: 'ride-booking-types', component: RideBookingTypeView, data: { title: 'Booking Types', header: 'Booking Types' } },
         ]),
         GlobalModule
     ],

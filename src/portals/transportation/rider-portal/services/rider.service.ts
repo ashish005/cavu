@@ -86,4 +86,9 @@ export class RiderService extends TmsResourceService<Rider> {
     getDocumentTypes() {
         return this.httpClient.get(`${this.tmsSectorAPIUrl}/document-types`, this.requestHeaders);
     }
+
+    // Service locations lookup - GET /api/service-locations (registration picker)
+    getServiceLocations() {
+        return this.httpClient.get(`${this.tmsSectorAPIUrl}/service-locations`, this.requestHeaders);
+    }
 }

@@ -1,14 +1,11 @@
-<div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>My Damages</h2>
-    <div class="d-flex gap-2">
-      <button class="btn btn-outline-primary" (click)="refreshGrid()">
-        <i class="fa fa-refresh me-1"></i> Refresh
-      </button>
-      <button class="btn btn-warning" (click)="openReportDamageModal()">
-        <i class="fa fa-plus me-1"></i> Report Damage
-      </button>
-    </div>
+<div>
+  <div class="d-flex justify-content-end gap-2 mb-3">
+    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()">
+      <i class="fa fa-refresh me-1"></i> Refresh
+    </button>
+    <button class="btn btn-sm btn-warning" (click)="openReportDamageModal()">
+      <i class="fa fa-plus me-1"></i> Report Damage
+    </button>
   </div>
 
   <div class="card">

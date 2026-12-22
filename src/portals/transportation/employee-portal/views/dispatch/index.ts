@@ -12,8 +12,8 @@ import {GlobalModule} from "@app-global";
         FormsModule,
         RouterModule.forChild([
             { path: 'list', pathMatch: 'full', redirectTo: 'trips' },
-            { path: 'trips', component: TripManageView },
-            { path: 'assignments', component: AssignmentManageView },
+            { path: 'trips', component: TripManageView, data: { title: 'Trip Sheets', header: 'Trip Sheets' } },
+            { path: 'assignments', component: AssignmentManageView, data: { title: 'Vehicle Assignments', header: 'Vehicle Assignments' } },
         ]),
         GlobalModule
     ],

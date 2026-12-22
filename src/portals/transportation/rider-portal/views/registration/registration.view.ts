@@ -14,6 +14,7 @@ export class RegistrationView implements OnInit {
   isLoading = false;
   errorMsg: string = '';
   successMsg: string = '';
+  serviceLocations: any[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -33,7 +34,15 @@ export class RegistrationView implements OnInit {
     });
   }
 
-  ngOnInit(){}
+  ngOnInit(){
+    this.riderService.getServiceLocations().subscribe({
+      next: (resp: any) => {
+        const raw = Array.isArray(resp) ? resp : (resp?.entities || resp?.data || []);
+        this.serviceLocations = raw.filter((l: any) => l.isActive !== false);
+      },
+      error: () => { this.serviceLocations = []; }
+    });
+  }
 
   onSubmit() {
     if (this.registrationForm.invalid) {

@@ -1,14 +1,12 @@
-<div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Notifications <span class="badge bg-warning ms-2">{{ unreadCount }} unread</span></h2>
-    <div class="d-flex gap-2">
-      <button class="btn btn-outline-primary" (click)="refreshGrid()">
-        <i class="fa fa-refresh me-1"></i> Refresh
-      </button>
-      <button class="btn btn-primary" (click)="markAllRead()" *ngIf="unreadCount > 0">
-        <i class="fa fa-check-double me-1"></i> Mark All Read
-      </button>
-    </div>
+<div>
+  <div class="d-flex justify-content-end gap-2 mb-3">
+    <span class="badge bg-warning text-dark align-self-center" *ngIf="unreadCount > 0">{{ unreadCount }} unread</span>
+    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()">
+      <i class="fa fa-refresh me-1"></i> Refresh
+    </button>
+    <button class="btn btn-sm btn-primary" (click)="markAllRead()" *ngIf="unreadCount > 0">
+      <i class="fa fa-check-double me-1"></i> Mark All Read
+    </button>
   </div>
 
   <div class="card">

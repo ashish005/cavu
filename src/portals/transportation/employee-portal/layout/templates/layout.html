@@ -12,11 +12,15 @@
           </svg>
         </a>
         <div class="navbar-text nav-title flex" id="pageTitle"></div>
-        <ul class="nav flex-row order-lg-2"></ul>
+<!--        <ng-template *ngTemplateOutlet="pageTitleTemplate"></ng-template>-->
+        <ng-template *ngTemplateOutlet="actionTemplate"></ng-template>
       </div>
     </div>
+    <div class="p-2"><app-breadcrumb></app-breadcrumb></div>
     <div class="content-main d-flex flex" id="content-main">
       <router-outlet (activate)='onActivate($event)'></router-outlet>
     </div>
   </div>
 </div>
+<ng-template #actionTemplate>
+</ng-template>

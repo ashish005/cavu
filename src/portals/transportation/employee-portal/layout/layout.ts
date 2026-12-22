@@ -2,11 +2,12 @@ import {ChangeDetectorRef, Component, OnInit} from "@angular/core";
 import {ActivatedRoute, Router, RouterModule} from "@angular/router";
 import {CommonModule} from "@angular/common";
 import {AppPermissionService, buildEmployeeNav, GlobalModule} from "@app-global";
+import {ReactiveFormsModule} from "@angular/forms";
 
 @Component({
   templateUrl: './templates/layout.html',
   standalone: true,
-  imports: [CommonModule, GlobalModule, RouterModule]
+    imports: [CommonModule, GlobalModule, RouterModule, ReactiveFormsModule]
 })
 export class MainLayout implements OnInit {
     public navList: Array<any> = buildEmployeeNav(this.permService, [
