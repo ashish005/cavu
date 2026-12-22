@@ -42,11 +42,25 @@
     <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
 
     <div class="row">
-      <div class="col-md-6 mb-3">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Renter Type <span class="text-danger">*</span></label>
+        <select class="form-select" [(ngModel)]="createForm.renterKind" (ngModelChange)="createForm.renterId = ''">
+          <option value="rider">Rider</option>
+          <option value="customer">Customer</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-3" *ngIf="createForm.renterKind === 'rider'">
         <label class="form-label">Rider <span class="text-danger">*</span></label>
         <select class="form-select" [(ngModel)]="createForm.renterId" required>
           <option value="">Choose rider...</option>
           <option *ngFor="let r of riders" [value]="r.id">{{ r.name }} ({{ r.mobileNo }})</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-3" *ngIf="createForm.renterKind === 'customer'">
+        <label class="form-label">Customer <span class="text-danger">*</span></label>
+        <select class="form-select" [(ngModel)]="createForm.renterId" required>
+          <option value="">Choose customer...</option>
+          <option *ngFor="let c of customers" [value]="c.id">{{ c.name }} ({{ c.mobileNo }})</option>
         </select>
       </div>
       <div class="col-md-6 mb-3">

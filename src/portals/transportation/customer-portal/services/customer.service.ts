@@ -10,7 +10,11 @@ import {
     Notification, NotificationSerializer,
     VehicleModel, VehicleModelSerializer,
     RentalPlan, RentalPlanSerializer,
-    ServiceLocation, ServiceLocationSerializer
+    ServiceLocation, ServiceLocationSerializer,
+    Agreement, AgreementSerializer,
+    Payment, PaymentSerializer,
+    Damage, DamageSerializer,
+    ActivityItem, ActivityItemSerializer
 } from "../domains/customer.serializer";
 
 /**
@@ -26,6 +30,11 @@ import {
  *   POST   /api/customers/me/notifications/{id}/read - mark notification read
  *   GET    /api/customers/me/documents       - own documents
  *   POST   /api/customers/me/documents       - upload document
+ *   GET    /api/customers/me/agreements      - own rental agreements (IoT key view)
+ *   GET    /api/customers/me/payments        - own rental payments
+ *   GET    /api/customers/me/damages        - own damage records
+ *   POST   /api/customers/me/agreements/{id}/damages - report damage on own agreement
+ *   GET    /api/customers/me/activity        - own activity feed
  */
 @Injectable()
 export class CustomerService extends TmsResourceService<Customer> {
@@ -116,6 +125,47 @@ export class CustomerService extends TmsResourceService<Customer> {
     /** POST /api/customers/me/documents */
     uploadDocument(data: any) {
         return this.httpClient.post(`${this.viewUrl}/me/documents`, data, this.requestHeaders);
+    }
+
+    private toList<T>(resp: any, serializer: { fromJson(json: any): T }): CoreResponse<T[]> {
+        const raw = Array.isArray(resp) ? resp : (resp?.entities || resp?.data || []);
+        return new CoreResponse<T[]>({
+            isSuccess: true,
+            message: "",
+            entities: raw.map((x: any) => serializer.fromJson(x)),
+            count: resp?.count ?? raw.length,
+            hasNext: false,
+            hasPrevious: false
+        });
+    }
+
+    /** GET /api/customers/me/agreements -> CoreResponse<Agreement[]> */
+    getMyAgreements(): Observable<CoreResponse<Agreement[]>> {
+        return this.httpClient.get<any>(`${this.viewUrl}/me/agreements`, this.requestHeaders)
+            .pipe(map(resp => this.toList(resp, new AgreementSerializer())));
+    }
+
+    /** GET /api/customers/me/payments -> CoreResponse<Payment[]> */
+    getMyPayments(): Observable<CoreResponse<Payment[]>> {
+        return this.httpClient.get<any>(`${this.viewUrl}/me/payments`, this.requestHeaders)
+            .pipe(map(resp => this.toList(resp, new PaymentSerializer())));
+    }
+
+    /** GET /api/customers/me/damages -> CoreResponse<Damage[]> */
+    getMyDamages(): Observable<CoreResponse<Damage[]>> {
+        return this.httpClient.get<any>(`${this.viewUrl}/me/damages`, this.requestHeaders)
+            .pipe(map(resp => this.toList(resp, new DamageSerializer())));
+    }
+
+    /** POST /api/customers/me/agreements/{id}/damages */
+    reportDamage(agreementId: number | string, data: any) {
+        return this.httpClient.post(`${this.viewUrl}/me/agreements/${agreementId}/damages`, data, this.requestHeaders);
+    }
+
+    /** GET /api/customers/me/activity -> CoreResponse<ActivityItem[]> */
+    getMyActivity(): Observable<CoreResponse<ActivityItem[]>> {
+        return this.httpClient.get<any>(`${this.viewUrl}/me/activity`, this.requestHeaders)
+            .pipe(map(resp => this.toList(resp, new ActivityItemSerializer())));
     }
 
     /** GET /api/document-types -> document type options for the upload form */

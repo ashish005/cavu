@@ -386,3 +386,240 @@ export class ServiceLocationSerializer {
     fromJson(json: any): ServiceLocation { return new ServiceLocation(json); }
     toJson(model: any): any { return model; }
 }
+
+export class AgreementQueryOptions extends CoreQueryOptions {
+    constructor(data: any = {}) {
+        super(data);
+    }
+
+    override toQueryString() {
+        return super.getParamByObject({});
+    }
+}
+
+export class Agreement extends CoreResource {
+    override id: string;
+    agreementRef: string;
+    renterId: string;
+    rentalVehicleModelId: number;
+    rentalPlanId: number | null;
+    modelName: string;
+    category: string;
+    planName: string;
+    duration: number;
+    durationUnit: string;
+    rate: number;
+    securityDeposit: number;
+    totalPayable: number;
+    paymentStatus: string;
+    agreementStatus: string;
+    allottedVehicleId: number | null;
+    allottedRegNumber: string;
+    allottedFleetCode: string;
+    vehicleRegNumber: string;
+    pickupLocationName: string;
+    dropoffLocationName: string;
+    agreementDate: string;
+    startAt: string;
+    expiryAt: string;
+    completedAt: string;
+    terminationReason: string;
+
+    constructor(model: any = {}) {
+        super();
+        const {
+            id, agreementRef, renterId, rentalVehicleModelId, rentalPlanId,
+            model: vehicleModel, plan, duration, durationUnit, rate, securityDeposit, totalPayable,
+            paymentStatus, agreementStatus, allottedVehicleId, allottedRegNumber,
+            allottedFleetCode, allottedVehicle, pickupLocation, dropoffLocation,
+            agreementDate, startAt, expiryAt, completedAt, terminationReason
+        } = model;
+
+        this.id = id;
+        this.agreementRef = agreementRef;
+        this.renterId = renterId;
+        this.rentalVehicleModelId = rentalVehicleModelId;
+        this.rentalPlanId = rentalPlanId;
+        this.modelName = vehicleModel?.rentalName ?? vehicleModel?.name;
+        this.category = vehicleModel?.category;
+        this.planName = plan?.code ?? plan?.planType;
+        this.duration = duration;
+        this.durationUnit = durationUnit;
+        this.rate = rate;
+        this.securityDeposit = securityDeposit;
+        this.totalPayable = totalPayable;
+        this.paymentStatus = (paymentStatus || '').toString().toUpperCase();
+        this.agreementStatus = (agreementStatus || '').toString().toUpperCase();
+        this.allottedVehicleId = allottedVehicleId;
+        this.allottedRegNumber = allottedRegNumber;
+        this.allottedFleetCode = allottedFleetCode;
+        this.vehicleRegNumber = allottedVehicle?.registrationNumber;
+        this.pickupLocationName = pickupLocation?.name;
+        this.dropoffLocationName = dropoffLocation?.name;
+        this.agreementDate = agreementDate;
+        this.startAt = startAt;
+        this.expiryAt = expiryAt;
+        this.completedAt = completedAt;
+        this.terminationReason = terminationReason;
+    }
+}
+
+export class AgreementSerializer {
+    fromJson(json: any): Agreement { return new Agreement(json); }
+    toJson(model: any): any { return model; }
+}
+
+export class PaymentQueryOptions extends CoreQueryOptions {
+    constructor(data: any = {}) {
+        super(data);
+    }
+
+    override toQueryString() {
+        return super.getParamByObject({});
+    }
+}
+
+export class Payment extends CoreResource {
+    override id: string;
+    transactionId: string;
+    idempotencyKey: string;
+    renterId: string;
+    vehicleNumber: string;
+    type: string;
+    mode: string;
+    amount: number;
+    status: string;
+    referenceId: string;
+    notes: string;
+    verifiedServerSide: boolean;
+    processedAt: string;
+    createdAt: string;
+
+    constructor(model: any = {}) {
+        super();
+        const {
+            id, transactionId, idempotencyKey, renterId, vehicleNumber, type, mode,
+            amount, status, referenceId, notes, verifiedServerSide, processedAt, createdAt
+        } = model;
+
+        this.id = id;
+        this.transactionId = transactionId;
+        this.idempotencyKey = idempotencyKey;
+        this.renterId = renterId;
+        this.vehicleNumber = vehicleNumber;
+        this.type = (type || '').toString().toUpperCase();
+        this.mode = (mode || '').toString().toUpperCase();
+        this.amount = amount;
+        this.status = (status || '').toString().toUpperCase();
+        this.referenceId = referenceId;
+        this.notes = notes;
+        this.verifiedServerSide = verifiedServerSide;
+        this.processedAt = processedAt;
+        this.createdAt = createdAt;
+    }
+}
+
+export class PaymentSerializer {
+    fromJson(json: any): Payment { return new Payment(json); }
+    toJson(model: any): any { return model; }
+}
+
+export class DamageQueryOptions extends CoreQueryOptions {
+    constructor(data: any = {}) {
+        super(data);
+    }
+
+    override toQueryString() {
+        return super.getParamByObject({});
+    }
+}
+
+export class Damage extends CoreResource {
+    override id: string;
+    damageRef: string;
+    agreementId: number;
+    renterId: string;
+    vehicleId: number;
+    registrationNumber: string;
+    source: string;
+    category: string;
+    description: string;
+    photos: string;
+    damageAmount: number;
+    recoveryAmount: number;
+    paidAmount: number;
+    outstandingAmount: number;
+    settlementStatus: string;
+    authorizedBy: string;
+    adminNotes: string;
+    createdAt: string;
+    updatedAt: string;
+
+    constructor(model: any = {}) {
+        super();
+        const {
+            id, damageRef, agreementId, renterId, vehicleId, vehicle, source,
+            category, description, photos, damageAmount, recoveryAmount, paidAmount,
+            outstandingAmount, settlementStatus, authorizedBy, adminNotes, createdAt, updatedAt
+        } = model;
+
+        this.id = id;
+        this.damageRef = damageRef;
+        this.agreementId = agreementId;
+        this.renterId = renterId;
+        this.vehicleId = vehicleId;
+        this.registrationNumber = vehicle?.registrationNumber;
+        this.source = source;
+        this.category = category;
+        this.description = description;
+        this.photos = photos;
+        this.damageAmount = damageAmount;
+        this.recoveryAmount = recoveryAmount;
+        this.paidAmount = paidAmount;
+        this.outstandingAmount = outstandingAmount;
+        this.settlementStatus = (settlementStatus || '').toString().toUpperCase();
+        this.authorizedBy = authorizedBy;
+        this.adminNotes = adminNotes;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+}
+
+export class DamageSerializer {
+    fromJson(json: any): Damage { return new Damage(json); }
+    toJson(model: any): any { return model; }
+}
+
+export class ActivityQueryOptions extends CoreQueryOptions {
+    constructor(data: any = {}) {
+        super(data);
+    }
+
+    override toQueryString() {
+        return super.getParamByObject({});
+    }
+}
+
+export class ActivityItem extends CoreResource {
+    override id: string;
+    customerId: string;
+    action: string;
+    details: string;
+    timestamp: string;
+
+    constructor(model: any = {}) {
+        super();
+        const { id, customerId, action, details, timestamp } = model;
+
+        this.id = id;
+        this.customerId = customerId;
+        this.action = action;
+        this.details = details;
+        this.timestamp = timestamp;
+    }
+}
+
+export class ActivityItemSerializer {
+    fromJson(json: any): ActivityItem { return new ActivityItem(json); }
+    toJson(model: any): any { return model; }
+}

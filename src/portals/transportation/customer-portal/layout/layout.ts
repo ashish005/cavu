@@ -15,7 +15,7 @@ export class MainLayout implements OnInit {
             children:[
                 { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'Dashboard' },
                 { routeTo: ['explore'], icon:"fa fa-compass", key: 'Explore' },
-                { routeTo: ['bookings'], icon:"fa fa-calendar-check-o", key: 'My Bookings' },
+                { routeTo: ['trips'], icon:"fa fa-calendar-check-o", key: 'My Trips' },
                 { routeTo: ['account'], icon:"fa fa-user", key: 'My Account' }
             ]
         }

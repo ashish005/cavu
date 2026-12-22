@@ -12,6 +12,7 @@ export class AccountView {
   tabs: Tab[] = [
     { id: 'profile', label: 'Profile' },
     { id: 'documents', label: 'Documents' },
+    { id: 'activity', label: 'Activity' },
     { id: 'notifications', label: 'Notifications' }
   ];
   active = 'profile';

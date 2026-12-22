@@ -24,6 +24,7 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
   isSaving = false;
 
   riders: any[] = [];
+  customers: any[] = [];
   models: any[] = [];
   plans: any[] = [];
   vehicles: any[] = [];
@@ -100,6 +101,7 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
   loadLookups() {
     const u = (r: any) => Array.isArray(r) ? r : (r?.entities || r?.data || []);
     this.lookups.riders().subscribe(r => this.riders = u(r));
+    this.lookups.customers().subscribe(r => this.customers = u(r));
     this.lookups.rentalVehicleModels().subscribe(r => this.models = u(r));
     this.lookups.rentalPlans().subscribe(r => this.plans = u(r));
     this.lookups.rentalVehicles().subscribe(r => this.vehicles = u(r));
@@ -109,7 +111,7 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
 
   openCreate() {
     this.createForm = {
-      renterId: '', rentalVehicleModelId: '', rentalPlanId: '',
+      renterKind: 'rider', renterId: '', rentalVehicleModelId: '', rentalPlanId: '',
       customerType: 'Rider', allottedVehicleId: '', assignedDriverId: '',
       pickupLocationId: '', dropoffLocationId: ''
     };
@@ -120,13 +122,14 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
   submitCreate() {
     const f = this.createForm;
     if (!f.renterId || !f.rentalVehicleModelId || !f.rentalPlanId) {
-      this.error = 'Rider, vehicle model and plan are required';
+      this.error = 'Renter, vehicle model and plan are required';
       return;
     }
     this.isSaving = true;
     this.error = null;
     (this.service as AgreementService).createAgreement({
-      renterId: f.renterId,
+      renterId: f.renterKind === 'rider' ? f.renterId : null,
+      customerId: f.renterKind === 'customer' ? f.renterId : null,
       rentalVehicleModelId: Number(f.rentalVehicleModelId),
       rentalPlanId: Number(f.rentalPlanId),
       customerType: f.customerType,

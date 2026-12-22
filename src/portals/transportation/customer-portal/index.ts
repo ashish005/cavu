@@ -13,6 +13,11 @@ import {CatalogView} from "./views/catalog/main";
 import {HubsView} from "./views/hubs/main";
 import {ExploreView} from "./views/explore/explore.view";
 import {AccountView} from "./views/account/account.view";
+import {CustomerTripsView} from "./views/trips/trips.view";
+import {AgreementsView} from "./views/agreements/agreements.view";
+import {PaymentsView} from "./views/payments/payments.view";
+import {DamagesView} from "./views/damages/damages.view";
+import {ActivityView} from "./views/activity/activity.view";
 import {GlobalModule} from "@app-global";
 
 @NgModule({
@@ -32,7 +37,12 @@ import {GlobalModule} from "@app-global";
     CatalogView,
     HubsView,
     ExploreView,
-    AccountView
+    AccountView,
+    CustomerTripsView,
+    AgreementsView,
+    PaymentsView,
+    DamagesView,
+    ActivityView
   ]
 })
 

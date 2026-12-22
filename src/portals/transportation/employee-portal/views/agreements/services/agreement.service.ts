@@ -59,6 +59,11 @@ export class AgreementLookupService extends TmsResourceService<any> {
         return this.httpClient.get<any[]>(`${this.tmsSectorAPIUrl}/riders${q}`, this.requestHeaders);
     }
 
+    customers(search?: string) {
+        const q = search ? `?search=${encodeURIComponent(search)}` : '';
+        return this.httpClient.get<any[]>(`${this.tmsSectorAPIUrl}/customers${q}`, this.requestHeaders);
+    }
+
     rentalVehicleModels() { return this.httpClient.get<any>(`${this.tmsSectorAPIUrl}/rental-vehicle-models`, this.requestHeaders); }
     rentalPlans() { return this.httpClient.get<any>(`${this.tmsSectorAPIUrl}/rental-plans`, this.requestHeaders); }
     rentalVehicles() { return this.httpClient.get<any>(`${this.tmsSectorAPIUrl}/rental-vehicles`, this.requestHeaders); }
