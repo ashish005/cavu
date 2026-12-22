@@ -1,80 +1,121 @@
-<div>
-  <div class="d-flex justify-content-end mb-3">
-    <div class="input-group" style="max-width: 340px;">
-      <input type="text" class="form-control form-control-sm" [(ngModel)]="search"
-             placeholder="Search name, mobile, email" (keyup.enter)="searchRiders()">
-      <button class="btn btn-sm btn-outline-secondary" (click)="searchRiders()">
-        <i class="fa fa-search"></i>
-      </button>
+<div class="tms-panel">
+  <div class="tms-filterbar">
+    <div class="tms-field" style="flex:1 1 240px;max-width:320px">
+      <label>Search Riders</label>
+      <div class="input-group">
+        <input type="text" class="form-control" [(ngModel)]="search" placeholder="Name, mobile, email" (keyup.enter)="searchRiders()">
+        <button class="btn btn-outline-secondary" type="button" (click)="searchRiders()"><i class="fa fa-search"></i></button>
+      </div>
+    </div>
+    <div class="tms-field">
+      <label>KYC Status</label>
+      <select class="form-select" [(ngModel)]="clientGrid.status" (change)="applyFilters()">
+        <option value="">All</option>
+        <option value="1">Pending</option>
+        <option value="2">Verified</option>
+        <option value="3">Rejected</option>
+        <option value="4">Expired</option>
+      </select>
+    </div>
+    <div class="tms-spacer"></div>
+    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh me-1"></i>Refresh</button>
+  </div>
+
+  <div class="tms-scroll">
+    <div *ngIf="loading" class="tms-empty"><i class="fa fa-spinner fa-spin"></i>Loading...</div>
+    <div *ngIf="error && !loading" class="alert alert-danger m-3">{{ error }}</div>
+
+    <div class="tms-split" *ngIf="!loading && !error">
+      <!-- Rider queue -->
+      <div class="tms-split-list">
+        <div class="tms-split-list-head">
+          <span>Rider Queue</span>
+          <span class="badge bg-secondary">{{gridOptions.total}}</span>
+        </div>
+        <div class="tms-split-list-body">
+          <div class="tms-empty" *ngIf="!gridData?.length" style="padding:30px 10px">
+            <i class="fa fa-id-card-o"></i><div>No riders found</div>
+          </div>
+          <div class="tms-row" *ngFor="let r of gridData" [class.active]="selected===r" (click)="review(r)">
+            <div class="tms-avatar">{{initials(r)}}</div>
+            <div class="tms-row-main">
+              <div class="tms-row-top">
+                <span class="tms-row-title">{{r.name}}</span>
+                <span class="tms-row-time">{{r.registrationDate | date:'MMM d, y'}}</span>
+              </div>
+              <div class="tms-row-preview">{{r.mobileNo}} · {{r.city || r.emailId}}</div>
+              <div class="tms-row-meta">
+                <span class="tms-badge-dot" *ngIf="r.pendingDocuments > 0"></span>
+                <span class="tms-chip-mini" [ngClass]="{'badge bg-warning': kycLabel(r)==='Pending', 'badge bg-success': kycLabel(r)==='Verified', 'badge bg-danger': kycLabel(r)==='Rejected' || kycLabel(r)==='Expired'}">{{kycLabel(r)}}</span>
+                <span class="tms-chip-mini" *ngIf="r.pendingDocuments > 0">{{r.pendingDocuments}} pending docs</span>
+                <i class="fa fa-shield text-success" *ngIf="r.backgroundCheckDone" title="Background check done"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verification detail -->
+      <div class="tms-split-detail">
+        <ng-container *ngIf="selected; else noSelection">
+          <div class="tms-detail-head">
+            <div>
+              <h5 class="tms-detail-title">{{selected.name}}</h5>
+              <div class="tms-detail-sub">{{selected.mobileNo}} · {{selected.emailId}} · {{selected.city}}</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge" [ngClass]="{'bg-warning': kycLabel(selected)==='Pending', 'bg-success': kycLabel(selected)==='Verified', 'bg-danger': kycLabel(selected)==='Rejected' || kycLabel(selected)==='Expired'}">
+                {{kycLabel(selected)}}
+              </span>
+              <button class="btn btn-sm" [ngClass]="verification?.backgroundCheckDone ? 'btn-outline-success' : 'btn-outline-secondary'"
+                      (click)="toggleBackgroundCheck()" [disabled]="isSaving || !verification">
+                <i class="fa fa-shield me-1"></i>Bg Check {{ verification?.backgroundCheckDone ? 'Done' : 'Pending' }}
+              </button>
+            </div>
+          </div>
+          <div class="tms-detail-body">
+            <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
+            <div class="tms-kv mb-2" *ngIf="verification">
+              <div><div class="k">Verification Status</div><div class="v"><span [innerHTML]="badge(docStatus(verification.status))"></span></div></div>
+              <div *ngIf="verification.expiresAt"><div class="k">Expires</div><div class="v">{{ verification.expiresAt }}</div></div>
+              <div><div class="k">Documents</div><div class="v">{{documents.length}}</div></div>
+            </div>
+
+            <div class="tms-section-title">Verification Documents</div>
+            <div *ngIf="documents?.length">
+              <div class="tms-doc-row" *ngFor="let d of documents">
+                <div class="doc-icon"><i class="fa fa-file-text-o"></i></div>
+                <div class="doc-main">
+                  <div class="doc-name">{{ d.documentType?.name || ('Type ' + d.documentTypeId) }}</div>
+                  <div class="doc-meta">{{ d.documentNumber }} · <span [innerHTML]="badge(docStatus(d.status))"></span> · Exp {{ d.expiresAt || '—' }}</div>
+                </div>
+                <ng-container *ngIf="d.status !== 'Verified' && d.status !== 2">
+                  <button class="btn btn-sm btn-success" (click)="verify(d)" [disabled]="isSaving">Verify</button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="askReject(d)">Reject</button>
+                </ng-container>
+                <span *ngIf="rejectDocId === d.id" class="d-inline-flex align-items-center">
+                  <input type="text" class="form-control form-control-sm me-1" style="width: 160px;"
+                         [(ngModel)]="rejectReason" placeholder="Reason">
+                  <button class="btn btn-sm btn-danger" (click)="submitReject()" [disabled]="isSaving">OK</button>
+                </span>
+              </div>
+            </div>
+            <div *ngIf="!documents?.length" class="text-muted p-3 text-center">No documents submitted yet.</div>
+          </div>
+        </ng-container>
+        <ng-template #noSelection>
+          <div class="tms-split-detail-empty">
+            <i class="fa fa-id-card-o"></i>
+            <div>Select a rider to review their KYC</div>
+          </div>
+        </ng-template>
+      </div>
     </div>
   </div>
 
-  <div *ngIf="loading" class="p-4 text-center">Loading...</div>
-  <div *ngIf="error && !loading" class="alert alert-danger">{{ error }}</div>
-
-  <div *ngIf="!loading" class="card">
-    <div class="card-body">
-      <org-grid *ngIf="gridData?.length"
-                [data]="gridData"
-                [options]="gridOptions"
-                [isLoading]="isLoading"
-                (cb)="review($event)">
-      </org-grid>
-      <div *ngIf="!gridData?.length" class="text-center text-muted py-5">No riders found.</div>
-
-      <org-grid-pagination [count]="gridOptions.total" [perPage]="gridOptions.take" [page]="1"
-                           (cb)="moveToPage($event)"></org-grid-pagination>
-    </div>
+  <div class="tms-pager" *ngIf="gridData?.length">
+    <org-grid-pagination [count]="gridOptions.total" [perPage]="clientGrid.take" [page]="clientGrid.page" [hasTopBorder]="false"
+                         (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
 </div>
-
-<ng-template #reviewModal let-modal>
-  <div class="modal-header">
-    <h4 class="modal-title">KYC Review — {{ selected?.name }}</h4>
-    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
-  </div>
-  <div class="modal-body">
-    <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
-
-    <div class="d-flex justify-content-between align-items-center mb-3" *ngIf="verification">
-      <div>
-        <span class="me-2">Verification:</span>
-        <span [innerHTML]="badge(docStatus(verification.status))"></span>
-        <span class="ms-3" *ngIf="verification.expiresAt">Expires: {{ verification.expiresAt }}</span>
-      </div>
-      <button class="btn btn-sm" [ngClass]="verification.backgroundCheckDone ? 'btn-outline-success' : 'btn-outline-secondary'"
-              (click)="toggleBackgroundCheck()" [disabled]="isSaving">
-        <i class="fa fa-shield me-1"></i>Background Check {{ verification.backgroundCheckDone ? 'Done' : 'Pending' }}
-      </button>
-    </div>
-
-    <table class="table table-sm" *ngIf="documents?.length">
-      <thead>
-        <tr><th>Type</th><th>Number</th><th>Status</th><th>Expires</th><th class="text-end">Actions</th></tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let d of documents">
-          <td>{{ d.documentType?.name || ('Type ' + d.documentTypeId) }}</td>
-          <td>{{ d.documentNumber }}</td>
-          <td><span [innerHTML]="badge(docStatus(d.status))"></span></td>
-          <td>{{ d.expiresAt || '—' }}</td>
-          <td class="text-end">
-            <ng-container *ngIf="d.status !== 'Verified' && d.status !== 2">
-              <button class="btn btn-sm btn-success me-1" (click)="verify(d)" [disabled]="isSaving">Verify</button>
-              <button class="btn btn-sm btn-outline-danger" (click)="askReject(d)">Reject</button>
-            </ng-container>
-            <span *ngIf="rejectDocId === d.id" class="d-inline-flex align-items-center">
-              <input type="text" class="form-control form-control-sm me-1" style="width: 160px;"
-                     [(ngModel)]="rejectReason" placeholder="Reason">
-              <button class="btn btn-sm btn-danger" (click)="submitReject()" [disabled]="isSaving">OK</button>
-            </span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <div *ngIf="!documents?.length" class="text-muted p-3 text-center">No documents submitted yet.</div>
-  </div>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Close</button>
-  </div>
-</ng-template>

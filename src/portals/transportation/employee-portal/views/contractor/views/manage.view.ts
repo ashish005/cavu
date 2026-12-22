@@ -9,7 +9,9 @@ import {Contractor, ContractorQueryOptions} from "../domains/contractor.serializ
 import {ContractorService} from "../services/contractor.service";
 
 @Component({
-    templateUrl: './templates/manage.html', standalone: false
+    selector: 'app-contractor-manage',
+    templateUrl: './templates/manage.html', styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
+  standalone: false
 })
 export class ContractorManageView extends ViewExtender<Contractor> implements OnInit, OnDestroy {
   override coreState: ContractorQueryOptions = new ContractorQueryOptions();

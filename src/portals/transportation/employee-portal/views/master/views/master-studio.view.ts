@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, TemplateRef, ViewChild} from '@angular/core';
 
 interface StudioTab { id: string; label: string; }
 
@@ -7,19 +7,16 @@ interface StudioTab { id: string; label: string; }
     selector: 'app-master-studio-view',
     templateUrl: './master-studio.html',
     styles: [`
-        .studio-body { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
-        .studio-body > * { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+        :host { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; }
     `],
     standalone: false
 })
 export class MasterStudioView {
+  @ViewChild('actionTemplate', {static: true}) actionTemplate!: TemplateRef<any>;
     tabs: StudioTab[] = [
         { id: 'locations', label: 'Service Locations' },
         { id: 'plans', label: 'Rental Plans' },
         { id: 'models', label: 'Rental Models' },
         { id: 'booking-types', label: 'Booking Types' }
     ];
-    active = 'locations';
-
-    select(id: string) { this.active = id; }
 }

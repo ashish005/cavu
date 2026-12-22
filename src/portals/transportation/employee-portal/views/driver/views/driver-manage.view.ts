@@ -10,7 +10,9 @@ import {DriverService} from "../services/driver.service";
 import {DriverAPIResolver} from "../services/api.resolver";
 
 @Component({
+    selector: 'app-driver-manage',
     templateUrl: './templates/manage.html',
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class DriverManageView extends ViewExtender<Driver> implements OnInit, OnDestroy{
@@ -33,6 +35,7 @@ export class DriverManageView extends ViewExtender<Driver> implements OnInit, On
     }
 
     ngOnInit(){
+        this.apiResolver.resolve();
         super.populateGrid();
     }
     override ngOnDestroy(){ super.ngOnDestroy(); }

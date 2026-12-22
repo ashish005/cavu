@@ -7,7 +7,9 @@ import {VehiclePayoutPlan, VehiclePayoutPlanQueryOptions} from "../domains/vehic
 import {VehiclePayoutPlanCeComponent} from "../components/vehicle-plan-ce.component";
 
 @Component({
+  selector: 'app-vehicle-plan-manage',
   templateUrl: './templates/manage.html',
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class VehiclePlanManageView extends ViewExtender<VehiclePayoutPlan> implements OnInit, OnDestroy {
@@ -21,7 +23,7 @@ export class VehiclePlanManageView extends ViewExtender<VehiclePayoutPlan> imple
       ];
   }
 
-  ngOnInit(){ this.populateGrid(); }
+  ngOnInit(){ this.apiResolver.resolve(this.activatedRoute.snapshot); this.populateGrid(); }
   override ngOnDestroy(){ super.ngOnDestroy(); }
 
     createNew() {

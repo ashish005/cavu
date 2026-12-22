@@ -1,28 +1,30 @@
-<div>
-  <div class="d-flex justify-content-end gap-2 mb-3">
-    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()">
-      <i class="fa fa-refresh me-1"></i> Refresh
-    </button>
-    <button class="btn btn-sm btn-primary" (click)="openCreate()">
-      <i class="fa fa-plus me-1"></i> New Assignment
-    </button>
+<div class="tms-panel">
+  <div class="tms-filterbar">
+    <div class="tms-field">
+      <label>Search</label>
+      <input class="form-control" type="text" [(ngModel)]="clientGrid.query" (keyup.enter)="applyFilters()" placeholder="Search...">
+    </div>
+    <div class="tms-spacer"></div>
+    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh me-1"></i>Refresh</button>
+    <button type="button" class="btn btn-primary" (click)="openCreate()"><i class="fa fa-plus me-1"></i>New Assignment</button>
   </div>
-
-  <div *ngIf="loading" class="p-4 text-center">Loading...</div>
-  <div *ngIf="error && !loading" class="alert alert-danger">{{ error }}</div>
-
-  <div *ngIf="!loading" class="card">
-    <div class="card-body">
+  <div class="tms-scroll">
+    <div *ngIf="loading" class="tms-empty"><i class="fa fa-spinner fa-spin"></i>Loading...</div>
+    <div *ngIf="error && !loading" class="alert alert-danger m-3">{{ error }}</div>
+    <div *ngIf="!loading && !error" class="tms-card"><div class="card-body">
       <org-grid *ngIf="gridData?.length"
                 [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading">
       </org-grid>
-      <div *ngIf="!gridData?.length" class="text-center text-muted py-5">No assignments found.</div>
-
-      <org-grid-pagination [count]="gridOptions.total" [perPage]="gridOptions.take" [page]="1"
-                           (cb)="moveToPage($event)"></org-grid-pagination>
-    </div>
+      <div *ngIf="!gridData?.length" class="tms-empty"><i class="fa fa-inbox"></i>No assignments found</div>
+    </div></div>
+  </div>
+  <div class="tms-pager">
+    <org-grid-pagination [count]="gridOptions.total" [perPage]="clientGrid.take" [page]="clientGrid.page" [hasTopBorder]="false"
+                         (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
 </div>
 

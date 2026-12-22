@@ -9,7 +9,9 @@ import {DriverPayment, DriverPaymentQueryOptions} from "../domains/driver-paymen
 import {DriverPaymentService} from "../services/driver.service";
 
 @Component({
+    selector: 'app-driver-payment',
     templateUrl: './templates/payout-payment.html',
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class DriverPaymentManageView extends ViewExtender<DriverPayment> implements OnInit, OnDestroy{

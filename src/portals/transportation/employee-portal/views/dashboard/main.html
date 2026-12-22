@@ -1,2 +1,7 @@
 <!-- Portlets for this member (type, roles, permissions, plan) come from the tenant API; see Settings › Dashboards. -->
-<org-dashboard class="d-flex flex"></org-dashboard>
+<org-dashboard #dash class="d-flex flex" [showToolbar]="false"></org-dashboard>
+<ng-template #actionTemplate>
+  <button type="button" class="btn btn-sm white" (click)="dash.load()" [disabled]="dash?.loading" title="Refresh dashboard">
+    <i class="fa fa-refresh" [class.fa-spin]="dash?.loading"></i>
+  </button>
+</ng-template>

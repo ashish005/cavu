@@ -11,7 +11,9 @@ import {VehicleAPIResolver} from "../services/api.resolver";
 import {VehicleScheduleInspectionActionCell} from "../grid-cells/vehicle-grid-cell.component";
 
 @Component({
+    selector: 'app-vehicle-manage',
     templateUrl: './templates/manage.html',
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class VehicleManageView extends ViewExtender<Vehicle> implements OnInit, OnDestroy{
@@ -36,7 +38,7 @@ export class VehicleManageView extends ViewExtender<Vehicle> implements OnInit, 
         ];
     }
 
-    ngOnInit(){ super.populateGrid(); }
+    ngOnInit(){ this.apiResolver.resolve(); super.populateGrid(); }
     override ngOnDestroy(){ super.ngOnDestroy(); }
 
     actionCb(row: Vehicle){

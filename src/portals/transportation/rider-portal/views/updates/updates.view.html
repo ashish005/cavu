@@ -1,18 +1,10 @@
-<div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Alerts &amp; Activity</h2>
-    <ul class="nav nav-pills">
-      <li class="nav-item" *ngFor="let t of tabs">
-        <a class="nav-link" [class.active]="active === t.id" style="cursor:pointer" (click)="select(t.id)">
-          {{ t.label }}
-        </a>
-      </li>
-    </ul>
-  </div>
-
-  <div class="tab-body">
-    <app-rider-notifications *ngIf="active === 'notifications'"></app-rider-notifications>
-    <app-rider-activity *ngIf="active === 'activity'"></app-rider-activity>
-    <app-rider-documents *ngIf="active === 'documents'"></app-rider-documents>
+<div class="tms-screen">
+  <ng-template #actionTemplate>
+    <div class="nav nav-pills">
+<a *ngFor="let t of tabs" class="nav-link" [routerLink]="[t.id]" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ t.label }}</a>
+    </div>
+  </ng-template>
+  <div class="tms-body">
+    <router-outlet></router-outlet>
   </div>
 </div>

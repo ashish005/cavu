@@ -1,15 +1,21 @@
-import {ChangeDetectorRef, Component, OnInit} from "@angular/core";
-import {ActivatedRoute, Router, RouterModule} from "@angular/router";
+import {ChangeDetectorRef, Component, OnInit, TemplateRef} from "@angular/core";
+import {ActivatedRoute, NavigationEnd, Router, RouterModule} from "@angular/router";
 import {CommonModule} from "@angular/common";
 import {AppPermissionService, buildEmployeeNav, GlobalModule} from "@app-global";
 import {ReactiveFormsModule} from "@angular/forms";
+import {filter} from "rxjs/operators";
 
 @Component({
   templateUrl: './templates/layout.html',
+  host: {'class': 'tms-shell'},
   standalone: true,
     imports: [CommonModule, GlobalModule, RouterModule, ReactiveFormsModule]
 })
 export class MainLayout implements OnInit {
+    public pageTitleTemplate: TemplateRef<any>;
+    public actionTemplate: TemplateRef<any>;
+    public pageTitle = '';
+    public pageIcon = 'fa fa-th';
     public navList: Array<any> = buildEmployeeNav(this.permService, [
         {
             key: 'Overview',
@@ -18,63 +24,48 @@ export class MainLayout implements OnInit {
             ]
         },
         {
-            key: 'Fleet',
+            key: 'Manage',
             children:[
-                { routeTo: ['vehicle'], icon:"fa fa-truck", key: 'Vehicles' },
-                { routeTo: ['driver'], icon:"fa fa-id-card", key: 'Drivers' },
-                { routeTo: ['contractor'], icon:"fa fa-users", key: 'Contractors' }
-            ]
-        },
-        {
-            key: 'Operations',
-            children:[
-                { routeTo: ['operations'], icon:"fa fa-cogs", key: 'Agreements, KYC & Dispatch' }
-            ]
-        },
-        {
-            key: 'Master Data',
-            children:[
-                { routeTo: ['master-data'], icon:"fa fa-database", key: 'Master Data Studio' }
-            ]
-        },
-        {
-            key: 'Agreements',
-            children:[
-                { routeTo: ['payout-plan', 'driver-plan'], icon:"fa fa-money", key: 'Driver Payout Plan' },
-                { routeTo: ['payout-plan', 'vehicle-plan'], icon:"fa fa-money", key: 'Vehicle Payout Plan' }
-            ]
-        },
-        {
-            key: 'Compliance',
-            children:[
-                { routeTo: ['vehicle/inspection'], icon:"fa fa-id-card-o", key: 'Verification' },
-                { routeTo: ['vehicle/inspection'], icon:"fa fa-wrench", key: 'Inspections' }
-            ]
-        },
-        {
-            key: 'Dispatch',
-            children:[
-                { routeTo: ['booking/rcpt'], icon:"fa fa-file-text-o", key: 'Booking Receipts' },
-                { routeTo: ['booking/tracker'], icon:"fa fa-location-arrow", key: 'Trip Tracker' }
-            ]
-        },
-        {
-            key: 'Master',
-            children:[
-                { routeTo: ['contractor/payment'], icon:"fa fa-credit-card", key: 'Contractor Payments' },
-                { routeTo: ['driver/payout'], icon:"fa fa-money", key: 'Driver Payouts' },
-                { routeTo: ['driver/payment'], icon:"fa fa-credit-card", key: 'Driver Payments' },
-                { routeTo: ['vehicle/payout'], icon:"fa fa-money", key: 'Vehicle Payouts' }
+                { routeTo: ['fleet'], icon:"fa fa-truck", key: 'Fleet' },
+                { routeTo: ['operations'], icon:"fa fa-cogs", key: 'Operations' },
+                { routeTo: ['finance'], icon:"fa fa-money", key: 'Finance' },
+                { routeTo: ['master-data'], icon:"fa fa-database", key: 'Master Data' }
             ]
         }
     ]);
     constructor(public router: Router, public activatedRoute: ActivatedRoute,
                 public cdref: ChangeDetectorRef, public permService: AppPermissionService){}
 
-    ngOnInit() {}
+    ngOnInit() {
+        this.updateTitle();
+        this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+            .subscribe(() => { this.updateTitle(); this.pageTitleTemplate = null; this.actionTemplate = null; });
+    }
 
-    onActivate(componentRef){}
-    ngAfterContentChecked() { this.cdref.detectChanges(); }
+    private updateTitle() {
+        let r = this.router.routerState.snapshot.root;
+        while (r.firstChild) r = r.firstChild;
+        this.pageTitle = r.data?.['title'] || r.data?.['header'] || '';
+        this.pageIcon = r.data?.['icon'] || 'fa fa-th';
+    }
+
+    private activatedComponent: any = null;
+
+    onActivate(componentRef){
+        this.activatedComponent = componentRef || null;
+        this.syncTemplates();
+    }
+
+    private syncTemplates() {
+        const c = this.activatedComponent;
+        this.pageTitleTemplate = c?.pageTitleTemplate || null;
+        this.actionTemplate = c?.actionTemplate || null;
+    }
+
+    ngAfterContentChecked() {
+        this.syncTemplates();
+        this.cdref.detectChanges();
+    }
 
     routeToUrl=(path)=> this.router.navigate([path], {relativeTo: this.activatedRoute});
 }

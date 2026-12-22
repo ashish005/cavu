@@ -74,6 +74,29 @@ export class ViewExtender<T> {
         this.updateGrid(this.coreState);
     }
 
+    /** Re-run the grid query from page 1 — used by filter bars. */
+    applyFilters(){
+        if (this.coreState) {
+            this.coreState.page = 1;
+            this.coreState.skip = 0;
+        }
+        this.populateGrid();
+    }
+
+    /** Clear the common TMS query fields and re-run. */
+    resetFilters(){
+        const cs: any = this.coreState;
+        if (cs) {
+            cs.code = '';
+            cs.search = '';
+            cs.vehicleId = null;
+            cs.tillDate = '';
+            cs.page = 1;
+            cs.skip = 0;
+        }
+        this.populateGrid();
+    }
+
     refreshGrid = () => { this.populateGrid(); }
     //actionCb(row: any){}
     actionRemoveCb(e){}

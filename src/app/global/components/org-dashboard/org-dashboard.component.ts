@@ -154,7 +154,7 @@ export class OrgPortletComponent implements OnInit {
     template: `
         <div class="d-flex flex-column flex scroll-y">
             <div class="p-3">
-                <div class="d-flex align-items-center mb-3">
+                <div class="d-flex align-items-center mb-3" *ngIf="showToolbar">
                     <div class="flex">
                         <h5 class="mb-0">{{ title || 'Dashboard' }}</h5>
                         <small class="text-muted" *ngIf="board?.userTypeName">{{ board?.userTypeName }}</small>
@@ -179,6 +179,8 @@ export class OrgPortletComponent implements OnInit {
 })
 export class OrgDashboardComponent implements OnInit {
     @Input() title: string | null = null;
+    /** Set false when the host page header already shows the title and refresh action. */
+    @Input() showToolbar = true;
     private readonly destroyRef = inject(DestroyRef);
     board: MyDashboard | null = null;
     loading = false;

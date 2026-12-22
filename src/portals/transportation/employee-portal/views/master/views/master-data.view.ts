@@ -6,6 +6,7 @@ import {
     RentalVehicleModelService, RideBookingTypeService
 } from "../services/master-data.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {ClientGrid} from "@app-global";
 
 export interface MasterColumn {
     headerName: string;
@@ -52,6 +53,7 @@ export abstract class MasterDataViewBase extends ViewExtender<any> implements On
     editing: any = null;
     form: any = {};
     vehicleModels: any[] = [];
+    clientGrid!: ClientGrid;
 
     constructor(
         public override activatedRoute: ActivatedRoute,
@@ -76,6 +78,7 @@ export abstract class MasterDataViewBase extends ViewExtender<any> implements On
                 : undefined,
             ...(c.format ? { valueFormatter: c.format } : {})
         }));
+        this.clientGrid = new ClientGrid(this.config.columns.map(c => c.field));
         this.populateGrid();
         if (this.config.lookup === 'vehicleModels') {
             this.service.vehicleModels().subscribe({
@@ -98,12 +101,21 @@ export abstract class MasterDataViewBase extends ViewExtender<any> implements On
         return [];
     }
 
+    applyClientView() {
+        const v = this.clientGrid.view();
+        this.gridData = v.rows;
+        this.gridOptions.total = v.total;
+    }
+
+    override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+    override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+
     override populateGrid() {
         this.loading = true;
         this.service.listAll().subscribe({
             next: (data: any) => {
-                this.gridData = Array.isArray(data) ? data : [];
-                this.gridOptions.total = this.gridData.length;
+                this.clientGrid.setData(Array.isArray(data) ? data : []);
+                this.applyClientView();
                 this.loading = false;
                 this.isLoading = false;
                 this.error = null;
@@ -116,7 +128,7 @@ export abstract class MasterDataViewBase extends ViewExtender<any> implements On
         });
     }
 
-    override moveToPage(_pager?: any) { this.populateGrid(); }
+    override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
     openCreate() {
         this.editing = null;
@@ -209,7 +221,8 @@ const CATEGORIES = ['EvScooter', 'EvBike', 'Bike', 'Scooter', 'Car', 'Suv', 'Tru
   selector: 'app-service-location-view',
     templateUrl: './master-data.html',
     providers: [ServiceLocationService],
-    standalone: false
+    styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
+  standalone: false
 })
 export class ServiceLocationView extends MasterDataViewBase {
     override config: MasterConfig = {
@@ -246,6 +259,7 @@ export class ServiceLocationView extends MasterDataViewBase {
   selector: 'app-rental-plan-view',
     templateUrl: './master-data.html',
     providers: [RentalPlanService],
+    styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
     standalone: false
 })
 export class RentalPlanView extends MasterDataViewBase {
@@ -290,6 +304,7 @@ export class RentalPlanView extends MasterDataViewBase {
   selector: 'app-rental-vehicle-model-view',
     templateUrl: './master-data.html',
     providers: [RentalVehicleModelService],
+    styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
     standalone: false
 })
 export class RentalVehicleModelView extends MasterDataViewBase {
@@ -333,6 +348,7 @@ export class RentalVehicleModelView extends MasterDataViewBase {
   selector: 'app-ride-booking-type-view',
     templateUrl: './master-data.html',
     providers: [RideBookingTypeService],
+    styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
     standalone: false
 })
 export class RideBookingTypeView extends MasterDataViewBase {

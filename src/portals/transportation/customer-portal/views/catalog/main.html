@@ -1,64 +1,82 @@
-<div>
-  <div class="d-flex justify-content-end gap-2 mb-3">
-    <button class="btn btn-sm btn-outline-secondary" (click)="loadModels()">
-      <i class="fa fa-refresh me-1"></i> Refresh
-    </button>
+<div class="tms-panel">
+  <div class="tms-filterbar">
+    <div class="tms-field" style="flex:1 1 260px;max-width:340px">
+      <label>Search</label>
+      <input class="form-control" type="text" [(ngModel)]="clientGrid.query" (keyup.enter)="applyFilters()" placeholder="Search models, manufacturers...">
+    </div>
+    <div class="tms-spacer"></div>
+    <button class="btn btn-sm btn-outline-secondary" (click)="loadModels()"><i class="fa fa-refresh me-1"></i>Refresh</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
   </div>
 
-  <div *ngIf="loading" class="p-4 text-center">Loading...</div>
-  <div *ngIf="error && !loading" class="alert alert-danger">{{ error }}</div>
+  <div class="tms-scroll">
+    <div class="alert alert-danger m-3" *ngIf="error">{{ error }}</div>
 
-  <div *ngIf="!loading && !error">
-    <div class="card">
-      <div class="card-body">
-        <org-grid *ngIf="gridData?.length"
-                  [data]="gridData"
-                  [options]="gridOptions"
-                  [isLoading]="isLoading"
-                  (cb)="selectModel($event)"
-                  (cbRemove)="actionRemoveCb($event)">
-        </org-grid>
-        <div *ngIf="!gridData?.length" class="text-center text-muted py-5">
-          No vehicle models available.
-        </div>
-
-        <org-grid-pagination [count]="gridOptions.total" [perPage]="gridOptions.take" [page]="1"
-                             (cb)="moveToPage($event)"></org-grid-pagination>
+    <!-- Filter chips — gallery pattern -->
+    <div class="px-3 pt-3" *ngIf="allModels.length">
+      <div class="tms-chips mb-2">
+        <span class="tms-chip-mini me-1" style="background:#eef4ff;color:var(--st-primary,#007bff)">Type</span>
+        <span class="tms-chip" [class.active]="!typeFilter" (click)="setTypeFilter('')">All<span class="count">{{allModels.length}}</span></span>
+        <span class="tms-chip" *ngFor="let t of distinctTypes" [class.active]="typeFilter===t" (click)="setTypeFilter(t)">{{t}}</span>
+      </div>
+      <div class="tms-chips mb-3">
+        <span class="tms-chip-mini me-1" style="background:#eef4ff;color:var(--st-primary,#007bff)">Transmission</span>
+        <span class="tms-chip" [class.active]="!transFilter" (click)="setTransFilter('')">All</span>
+        <span class="tms-chip" *ngFor="let t of distinctTrans" [class.active]="transFilter===t" (click)="setTransFilter(t)">{{t}}</span>
+      </div>
+      <div class="tms-chips mb-3">
+        <span class="tms-chip-mini me-1" style="background:#eef4ff;color:var(--st-primary,#007bff)">Fuel</span>
+        <span class="tms-chip" [class.active]="!fuelFilter" (click)="setFuelFilter('')">All</span>
+        <span class="tms-chip" *ngFor="let f of distinctFuels" [class.active]="fuelFilter===f" (click)="setFuelFilter(f)">{{f}}</span>
       </div>
     </div>
 
-    <div *ngIf="selectedModel" class="card mt-3">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h5 class="mb-0">{{ selectedModel.name }}</h5>
-          <span class="badge bg-primary">{{ selectedModel.manufacturerName }}</span>
-        </div>
-        <div class="row row-sm mb-2">
-          <div class="col-sm-6"><small class="text-muted">Type: {{ selectedModel.vehicleTypeName }}</small></div>
-          <div class="col-sm-6"><small class="text-muted">Seats: {{ selectedModel.seatingCapacity }}</small></div>
-        </div>
-        <div class="row row-sm mb-2">
-          <div class="col-sm-6"><small class="text-muted">Transmission: {{ selectedModel.transmission }}</small></div>
-          <div class="col-sm-6"><small class="text-muted">Fuel: {{ selectedModel.fuelType }}</small></div>
-        </div>
-        <div class="row row-sm mb-2">
-          <div class="col-sm-6"><small class="text-muted">AC: {{ selectedModel.ac ? 'Yes' : 'No' }}</small></div>
-          <div class="col-sm-6">
-            <small class="text-muted">Plan: {{ getPlanForModel(selectedModel)?.planName || '-' }}</small>
+    <div class="px-3 pb-3">
+      <div class="tms-cardgrid" *ngIf="!isLoading">
+        <div class="tms-gcard" *ngFor="let m of gridData">
+          <div class="tms-gcard-media">
+            <img *ngIf="m.imageUrl" [src]="m.imageUrl" [alt]="m.name" style="width:100%;height:100%;object-fit:cover">
+            <i *ngIf="!m.imageUrl" class="fa fa-car"></i>
+          </div>
+          <div class="tms-gcard-body">
+            <div class="tms-gcard-title">{{m.name}}</div>
+            <div class="tms-gcard-meta">
+              <div><i class="fa fa-building-o me-1"></i>{{m.manufacturerName}} · {{m.vehicleTypeName}}</div>
+              <div>
+                <span class="tms-chip-mini me-1"><i class="fa fa-users me-1"></i>{{m.seatingCapacity}}</span>
+                <span class="tms-chip-mini me-1"><i class="fa fa-cog me-1"></i>{{m.transmission}}</span>
+                <span class="tms-chip-mini me-1"><i class="fa fa-gas-pump me-1"></i>{{m.fuelType}}</span>
+                <span class="tms-chip-mini" *ngIf="m.ac"><i class="fa fa-snowflake-o me-1"></i>AC</span>
+              </div>
+            </div>
+          </div>
+          <div class="tms-gcard-foot">
+            <div class="tms-gcard-price" *ngIf="getPlanForModel(m) as plan">
+              {{plan.dailyRate | number:'1.0-0'}} <small>/ day</small>
+            </div>
+            <div class="tms-gcard-price" *ngIf="!getPlanForModel(m)">—</div>
+            <button class="btn btn-sm btn-primary" (click)="selectModel(m); reserve()">
+              <i class="fa fa-calendar-check-o me-1"></i>Book
+            </button>
           </div>
         </div>
-        <div class="row row-sm mb-3">
-          <div class="col-sm-6">
-            <small class="text-muted">Daily Rate: {{ getPlanForModel(selectedModel)?.dailyRate || '-' }}</small>
-          </div>
-          <div class="col-sm-6">
-            <small class="text-muted">Security Deposit: {{ getPlanForModel(selectedModel)?.securityDeposit || '-' }}</small>
-          </div>
-        </div>
-        <button class="btn btn-primary" (click)="reserve()">
-          <i class="fa fa-calendar-check-o me-1"></i>Book a Ride
-        </button>
+      </div>
+
+      <div class="tms-empty" *ngIf="!isLoading && !gridData?.length">
+        <i class="fa fa-car"></i>
+        <div>No vehicles match your filters</div>
+      </div>
+      <div class="text-center py-4" *ngIf="isLoading"><i class="fa fa-spinner fa-spin fa-2x text-muted"></i></div>
+
+      <div class="tms-gallery-foot" *ngIf="allModels.length">
+        <span>Showing <b>{{visibleCount}}</b> of {{allModels.length}} vehicles</span>
       </div>
     </div>
+  </div>
+
+  <div class="tms-pager">
+    <org-grid-pagination [hasTopBorder]="false" [count]="clientGrid.view().total" [perPage]="clientGrid.take" [page]="clientGrid.page"
+                         (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
 </div>

@@ -3,6 +3,7 @@ import {ActivatedRoute} from "@angular/router";
 import {ViewExtender} from "@app-global";
 import {AgreementService, AgreementLookupService} from "../services/agreement.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {ClientGrid} from "@app-global";
 
 const TERMINAL = ['Completed', 'Cancelled', 'Terminated', 'Expired'];
 const CUSTOMER_TYPES = ['Rider', 'Lessee', 'CabPartner', 'FleetClient'];
@@ -12,6 +13,7 @@ const PAYMENT_METHODS = ['Cash', 'Online', 'EnricherAiPay'];
   selector: 'app-agreement-manage',
   templateUrl: './agreement-manage.html',
   providers: [AgreementService, AgreementLookupService],
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class AgreementManageView extends ViewExtender<any> implements OnInit {
@@ -22,6 +24,7 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
   error: string | null = null;
   actionError = '';
   isSaving = false;
+  clientGrid = new ClientGrid(['agreementRef','renterId','allottedRegNumber','agreementStatus','paymentStatus','modelName'], 'agreementStatus');
 
   riders: any[] = [];
   customers: any[] = [];
@@ -82,8 +85,8 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
     this.loading = true;
     (this.service as AgreementService).listAll().subscribe({
       next: (data: any) => {
-        this.gridData = Array.isArray(data) ? data : [];
-        this.gridOptions.total = this.gridData.length;
+        this.clientGrid.setData(Array.isArray(data) ? data : []);
+        this.applyClientView();
         this.loading = false;
         this.isLoading = false;
         this.error = null;
@@ -96,7 +99,15 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
     });
   }
 
-  override moveToPage(_pager?: any) { this.populateGrid(); }
+  applyClientView() {
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   loadLookups() {
     const u = (r: any) => Array.isArray(r) ? r : (r?.entities || r?.data || []);

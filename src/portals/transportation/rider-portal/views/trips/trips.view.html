@@ -1,19 +1,10 @@
-<div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">My Trips</h2>
-    <ul class="nav nav-pills">
-      <li class="nav-item" *ngFor="let t of tabs">
-        <a class="nav-link" [class.active]="active === t.id" style="cursor:pointer" (click)="select(t.id)">
-          {{ t.label }}
-        </a>
-      </li>
-    </ul>
-  </div>
-
-  <div class="tab-body">
-    <app-rider-bookings *ngIf="active === 'bookings'"></app-rider-bookings>
-    <app-rider-rentals *ngIf="active === 'rentals'"></app-rider-rentals>
-    <app-rider-payments *ngIf="active === 'payments'"></app-rider-payments>
-    <app-rider-damages *ngIf="active === 'damages'"></app-rider-damages>
+<div class="tms-screen">
+  <ng-template #actionTemplate>
+    <div class="nav nav-pills">
+<a *ngFor="let t of tabs" class="nav-link" [routerLink]="[t.id]" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ t.label }}</a>
+    </div>
+  </ng-template>
+  <div class="tms-body">
+    <router-outlet></router-outlet>
   </div>
 </div>

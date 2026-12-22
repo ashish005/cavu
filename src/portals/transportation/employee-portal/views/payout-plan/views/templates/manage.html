@@ -1,32 +1,21 @@
-<div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h2 class="mb-0">{{pageTitle}}</h2>
-      <small class="text-muted">Driver and vehicle payout plans</small>
-    </div>
-    <div class="d-flex gap-2">
-      <button class="btn btn-outline-secondary" (click)="refreshGrid()">
-        <i class="fa fa-refresh me-1"></i> Refresh
-      </button>
-      <button class="btn btn-primary" (click)="createNew()">
-        <i class="fa fa-plus me-1"></i> New Payout Plan
-      </button>
-    </div>
+<div class="tms-panel">
+  <div class="tms-filterbar">
+    <div class="tms-spacer"></div>
+    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh me-1"></i>Refresh</button>
+    <button type="button" class="btn btn-primary" (click)="createNew()"><i class="fa fa-plus me-1"></i>New Payout Plan</button>
   </div>
-
-  <div class="card">
-    <div class="card-body">
+  <div class="tms-scroll">
+    <div class="tms-card"><div class="card-body">
       <org-grid [data]="gridData"
                 [options]="gridOptions"
-                [isLoading] = "isLoading"
+                [isLoading]="isLoading"
                 (cb)="actionCb($event)"
                 (update)="updateGrid($event)"
                 (cbRemove)="actionRemoveCb($event)"></org-grid>
-      <div *ngIf="!isLoading && !gridData?.length" class="text-center text-muted py-5">
-        No payout plans found. Create one to get started.
-      </div>
-      <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page"
-                           (cb)="moveToPage($event)"></org-grid-pagination>
-    </div>
+    </div></div>
+    <div class="tms-empty" *ngIf="!isLoading && !gridData?.length"><i class="fa fa-inbox"></i>No payout plans found</div>
+  </div>
+  <div class="tms-pager">
+    <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page" [hasTopBorder]="false" (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
 </div>

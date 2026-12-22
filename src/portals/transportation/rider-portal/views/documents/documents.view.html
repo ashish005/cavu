@@ -1,35 +1,30 @@
-<div>
-  <div class="d-flex justify-content-end gap-2 mb-3">
-    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()">
-      <i class="fa fa-refresh me-1"></i> Refresh
-    </button>
-    <button class="btn btn-sm btn-primary" (click)="openUploadModal()">
-      <i class="fa fa-upload me-1"></i> Upload Document
-    </button>
+<div class="tms-panel">
+  <div class="tms-filterbar">
+    <div class="tms-field">
+      <label>Search</label>
+      <input class="form-control" type="text" [(ngModel)]="clientGrid.query" (keyup.enter)="applyFilters()" placeholder="Search...">
+    </div>
+    <div class="tms-spacer"></div>
+    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()"> <i class="fa fa-refresh me-1"></i> Refresh </button>
+    <button class="btn btn-sm btn-primary" (click)="openUploadModal()"> <i class="fa fa-upload me-1"></i> Upload Document </button>    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
   </div>
-
-  <div class="alert alert-info">
-    <strong>KYC Requirements:</strong> 
-    <ul class="mb-0 mt-2">
-      <li><strong>Aadhaar Card:</strong> Front and back photos required</li>
-      <li><strong>PAN Card:</strong> Photo required</li>
-      <li><strong>Driving License:</strong> Required for High Speed EV bookings</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-body">
-      <org-grid [data]="gridData"
+  <div class="tms-scroll">
+    <div class="alert alert-danger m-3" *ngIf="error">{{ error }}</div>
+    <div class="tms-card"><div class="card-body">
+<org-grid [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading"
                 (cbRemove)="actionRemoveCb($event)"></org-grid>
-      <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page"
+    </div></div>
+
+  </div>
+  <div class="tms-pager">
+<org-grid-pagination [hasTopBorder]="false" [count]="gridOptions?.total" [perPage]="clientGrid.take" [page]="clientGrid.page"
                            (cb)="moveToPage($event)"></org-grid-pagination>
-    </div>
   </div>
 </div>
 
-<!-- Upload Document Modal -->
 <ng-template #uploadDocumentModal let-modal>
   <div class="modal-header">
     <h4 class="modal-title">Upload KYC Document</h4>

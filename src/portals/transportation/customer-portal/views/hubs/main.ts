@@ -1,18 +1,21 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender} from "@app-global";
+import {ViewExtender, ClientGrid} from "@app-global";
 import {CoreResponse} from "@app-global";
 import {ServiceLocation} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
 
 @Component({
   selector: 'app-customer-hubs',
-  templateUrl: './main.html', standalone: false,
+  templateUrl: './main.html', styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
+  standalone: false,
   providers: [CustomerService]
 })
 export class HubsView extends ViewExtender<ServiceLocation> implements OnInit {
   loading = false;
   error: string | null = null;
+
+  clientGrid = new ClientGrid();
 
   constructor(public override activatedRoute: ActivatedRoute,
               public override service: CustomerService) {
@@ -34,7 +37,18 @@ export class HubsView extends ViewExtender<ServiceLocation> implements OnInit {
     this.loadLocations();
   }
 
-  override moveToPage(_pager?: any) { this.loadLocations(); }
+  applyClientView() {
+    if (!this.clientGrid.searchable.length) {
+      this.clientGrid.searchable = (this.gridOptions?.columnDefs || []).map((c: any) => c.field).filter(Boolean);
+    }
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   loadLocations() {
     this.loading = true;
@@ -43,7 +57,8 @@ export class HubsView extends ViewExtender<ServiceLocation> implements OnInit {
         this.loading = false;
         this.isLoading = false;
         this.gridData = resp.entities?.map((l: any) => new ServiceLocation(l)) || [];
-        this.gridOptions.total = resp.count || 0;
+        this.clientGrid.setData(this.gridData);
+        this.applyClientView();
         this.error = null;
       },
       error: (err: any) => {

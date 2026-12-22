@@ -4,6 +4,7 @@ import {ViewExtender} from "@app-global";
 import {TripSheetService, VehicleAssignmentService} from "../services/dispatch.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {TmsResourceService} from "@app-global";
+import {ClientGrid} from "@app-global";
 import {Injector, Injectable} from "@angular/core";
 
 const passThrough = { fromJson: (j: any) => j, toJson: (m: any) => m };
@@ -29,6 +30,7 @@ export class DispatchLookupService extends TmsResourceService<any> {
   selector: 'app-trip-manage',
   templateUrl: './trip-manage.html',
   providers: [TripSheetService, DispatchLookupService],
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class TripManageView extends ViewExtender<any> implements OnInit {
@@ -48,6 +50,7 @@ export class TripManageView extends ViewExtender<any> implements OnInit {
   selected: any = null;
   startForm: any = {};
   completeForm: any = { lines: [] as any[] };
+  clientGrid = new ClientGrid(['trackerNo','driver.fullName','vehicle.vehicleNo','fromDate','tillDate']);
 
   constructor(
     public override activatedRoute: ActivatedRoute,
@@ -83,8 +86,8 @@ export class TripManageView extends ViewExtender<any> implements OnInit {
     this.loading = true;
     (this.service as TripSheetService).listAll().subscribe({
       next: (data: any) => {
-        this.gridData = Array.isArray(data) ? data : [];
-        this.gridOptions.total = this.gridData.length;
+        this.clientGrid.setData(Array.isArray(data) ? data : []);
+        this.applyClientView();
         this.loading = false;
         this.isLoading = false;
         this.error = null;
@@ -97,7 +100,15 @@ export class TripManageView extends ViewExtender<any> implements OnInit {
     });
   }
 
-  override moveToPage(_pager?: any) { this.populateGrid(); }
+  applyClientView() {
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   pendingLines(sheet: any): any[] {
     return (sheet?.lines || []).filter((l: any) => l.approvalStatus !== 'Approved');
@@ -235,6 +246,7 @@ export class AssignmentManageView extends ViewExtender<any> implements OnInit {
   vehicles: any[] = [];
   shifts: any[] = [];
   createForm: any = {};
+  clientGrid = new ClientGrid(['id','vehicleId','driverId','transportShiftId']);
 
   constructor(
     public override activatedRoute: ActivatedRoute,
@@ -271,8 +283,8 @@ export class AssignmentManageView extends ViewExtender<any> implements OnInit {
     this.loading = true;
     (this.service as VehicleAssignmentService).listAll().subscribe({
       next: (data: any) => {
-        this.gridData = Array.isArray(data) ? data : [];
-        this.gridOptions.total = this.gridData.length;
+        this.clientGrid.setData(Array.isArray(data) ? data : []);
+        this.applyClientView();
         this.loading = false;
         this.isLoading = false;
         this.error = null;
@@ -285,7 +297,15 @@ export class AssignmentManageView extends ViewExtender<any> implements OnInit {
     });
   }
 
-  override moveToPage(_pager?: any) { this.populateGrid(); }
+  applyClientView() {
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   openCreate() {
     this.createForm = { vehicleId: '', driverId: '', transportShiftId: '', validFrom: '', validTill: '', isDirectRider: false, hasRideProvider: false };

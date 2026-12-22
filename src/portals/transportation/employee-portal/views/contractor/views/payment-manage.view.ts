@@ -9,8 +9,10 @@ import {ContractorPayment, ContractorPaymentQueryOptions} from "../domains/contr
 import {ContractorPaymentService} from "../services/contractor.service";
 
 @Component({
+    selector: 'app-contractor-payment',
     templateUrl: './templates/payment.html',
-    standalone: false
+    styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
+  standalone: false
 })
 export class ContractorPaymentManageView extends ViewExtender<ContractorPayment> implements OnInit, OnDestroy{
   override coreState: ContractorPaymentQueryOptions = new ContractorPaymentQueryOptions();

@@ -9,8 +9,10 @@ import {BookingReceiptService} from "../services/tracker.service";
 import {BookingReceipt, BookingReceiptQueryOptions} from "../domains/booking-receipt.serializer";
 
 @Component({
+    selector: 'app-booking-rcpt',
     templateUrl: './templates/manage.html',
     providers: [BookingReceiptService],
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class BookingRcptManageView extends ViewExtender<BookingReceipt> implements OnInit, OnDestroy {

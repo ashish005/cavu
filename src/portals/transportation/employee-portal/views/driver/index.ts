@@ -4,7 +4,6 @@ import {NgModule} from "@angular/core";
 import {DriverAPIResolver} from "./services/api.resolver";
 import {DriverPaymentService, DriverPayoutService, DriverService} from "./services/driver.service";
 import {DriverManageView} from "./views/driver-manage.view";
-import {RouterModule} from "@angular/router";
 import {DriverPayoutManageView} from "./views/driver-payout-manage.view";
 import {DriverPaymentManageView} from "./views/driver-payment-manage.view";
 import {Driver_GRID_COLUMN_CELL_COMPONENTS} from "./grid-cells";
@@ -16,26 +15,12 @@ import {GlobalModule} from "@app-global";
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        RouterModule.forChild([
-            {
-                path: '', data: {title: 'Driver', header:'Driver Management'},
-                resolve: { items: DriverAPIResolver },
-                component: DriverManageView
-            },
-            {
-                path: 'payout', data: {title: 'Driver Payout', header:'Driver Payout Management'},
-                component: DriverPayoutManageView
-            },
-            {
-                path: 'payment', data: {title: 'Payment', header:'Payment Management'},
-                component: DriverPaymentManageView
-            }
-        ]),
         GlobalModule
     ],
     providers: [
         DriverAPIResolver, DriverService, DriverPayoutService, DriverPaymentService
     ],
-    declarations: [DriverManageView, DriverPayoutManageView, DriverPaymentManageView, Driver_GRID_COLUMN_CELL_COMPONENTS, DRIVER_COMPONENT]
+    declarations: [DriverManageView, DriverPayoutManageView, DriverPaymentManageView, Driver_GRID_COLUMN_CELL_COMPONENTS, DRIVER_COMPONENT],
+    exports: [DriverManageView, DriverPayoutManageView, DriverPaymentManageView]
 })
 export class DriverModule {}

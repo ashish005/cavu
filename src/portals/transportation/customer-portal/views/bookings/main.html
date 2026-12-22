@@ -1,34 +1,33 @@
-<div>
-  <div class="d-flex justify-content-end gap-2 mb-3">
-    <button class="btn btn-sm btn-outline-secondary" (click)="populateGrid()">
-      <i class="fa fa-refresh me-1"></i> Refresh
-    </button>
-    <button class="btn btn-sm btn-primary" (click)="createBooking()">
-      <i class="fa fa-plus me-1"></i> New Booking
-    </button>
+<div class="tms-panel">
+  <div class="tms-filterbar">
+    <div class="tms-field">
+      <label>Search</label>
+      <input class="form-control" type="text" [(ngModel)]="clientGrid.query" (keyup.enter)="applyFilters()" placeholder="Search...">
+    </div>
+    <div class="tms-spacer"></div>
+    <button class="btn btn-sm btn-outline-secondary" (click)="populateGrid()"> <i class="fa fa-refresh me-1"></i> Refresh </button>
+    <button class="btn btn-sm btn-primary" (click)="createBooking()"> <i class="fa fa-plus me-1"></i> New Booking </button>    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
   </div>
-
-  <div *ngIf="loading" class="p-4 text-center">Loading...</div>
-  <div *ngIf="error && !loading" class="alert alert-danger">{{ error }}</div>
-
-  <div *ngIf="!loading && !error" class="card">
-    <div class="card-body">
-      <org-grid *ngIf="gridData?.length"
+  <div class="tms-scroll">
+    <div class="alert alert-danger m-3" *ngIf="error">{{ error }}</div>
+    <div class="tms-card"><div class="card-body">
+<org-grid *ngIf="gridData?.length"
                 [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading"
                 (cb)="actionCb($event)"
                 (cbRemove)="actionRemoveCb($event)">
       </org-grid>
-      <div *ngIf="!gridData?.length" class="text-center text-muted py-5">No bookings found.</div>
+    </div></div>
 
-      <org-grid-pagination [count]="gridOptions.total" [perPage]="gridOptions.take" [page]="1"
+  </div>
+  <div class="tms-pager">
+<org-grid-pagination [hasTopBorder]="false" [count]="gridOptions.total" [perPage]="clientGrid.take" [page]="clientGrid.page"
                            (cb)="moveToPage($event)"></org-grid-pagination>
-    </div>
   </div>
 </div>
 
-<!-- Book Ride Modal -->
 <ng-template #bookRideModal let-modal>
   <div class="modal-header">
     <h4 class="modal-title">Book a Ride</h4>

@@ -10,7 +10,9 @@ import {VehiclePayoutService} from "../services/vehicle.service";
 import {PaymentCellComponent, PayslipCellComponent} from "../grid-cells/vehicle-grid-cell.component";
 
 @Component({
+    selector: 'app-vehicle-payout',
     templateUrl: './templates/payout.html',
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class VehiclePayoutManageView extends ViewExtender<VehiclePayout> implements OnInit, OnDestroy{

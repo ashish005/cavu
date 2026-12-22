@@ -9,6 +9,7 @@ export class PayoutPlanLookupService extends TmsResourceService<PayoutPlanLookup
   constructor(public override injector: Injector, public sharedService: SharedService) { super(injector, 'payoutPlanLookup', new PayoutPlanLookupSerializer()); }
 
   resolve(route: ActivatedRouteSnapshot) {
+    if (this.masterType) { return Promise.resolve(true); }
     const success = (results) => {
       this.masterType = results['data'];
     };

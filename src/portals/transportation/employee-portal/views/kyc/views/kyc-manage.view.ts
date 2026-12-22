@@ -1,8 +1,7 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender} from "@app-global";
+import {ViewExtender, ClientGrid} from "@app-global";
 import {KycService} from "../services/kyc.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 const VERIFICATION_STATUS: any = { 1: 'Pending', 2: 'Verified', 3: 'Rejected', 4: 'Expired' };
 const DOC_STATUS: any = { 1: 'Pending', 2: 'Verified', 3: 'Rejected', 4: 'Expired' };
@@ -11,16 +10,16 @@ const DOC_STATUS: any = { 1: 'Pending', 2: 'Verified', 3: 'Rejected', 4: 'Expire
   selector: 'app-kyc-manage',
   templateUrl: './kyc-manage.html',
   providers: [KycService],
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class KycManageView extends ViewExtender<any> implements OnInit {
-  @ViewChild('reviewModal') reviewModal!: TemplateRef<any>;
-
   loading = false;
   error: string | null = null;
   actionError = '';
   isSaving = false;
   search = '';
+  clientGrid = new ClientGrid([], 'identityVerificationStatus');
 
   selected: any = null;
   verification: any = null;
@@ -30,8 +29,7 @@ export class KycManageView extends ViewExtender<any> implements OnInit {
 
   constructor(
     public override activatedRoute: ActivatedRoute,
-    public override service: KycService,
-    private modalService: NgbModal
+    public override service: KycService
   ) {
     super(activatedRoute, service);
     this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
@@ -64,8 +62,8 @@ export class KycManageView extends ViewExtender<any> implements OnInit {
     this.loading = true;
     this.service.listAll(this.search || undefined).subscribe({
       next: (data: any) => {
-        this.gridData = Array.isArray(data) ? data : [];
-        this.gridOptions.total = this.gridData.length;
+        this.clientGrid.setData(Array.isArray(data) ? data : []);
+        this.applyClientView();
         this.loading = false;
         this.isLoading = false;
         this.error = null;
@@ -78,7 +76,15 @@ export class KycManageView extends ViewExtender<any> implements OnInit {
     });
   }
 
-  override moveToPage(_pager?: any) { this.populateGrid(); }
+  applyClientView() {
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.search = ''; this.populateGrid(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   searchRiders() { this.populateGrid(); }
 
@@ -88,8 +94,11 @@ export class KycManageView extends ViewExtender<any> implements OnInit {
     this.documents = [];
     this.rejectDocId = null;
     this.actionError = '';
-    this.modalService.open(this.reviewModal, { size: 'lg', centered: true });
-    this.service.verification(row.id).subscribe({
+    this.loadVerification();
+  }
+
+  private loadVerification() {
+    this.service.verification(this.selected.id).subscribe({
       next: (resp: any) => {
         this.verification = resp?.verification || null;
         this.documents = resp?.documents || [];
@@ -136,12 +145,19 @@ export class KycManageView extends ViewExtender<any> implements OnInit {
   }
 
   private reloadVerification() {
-    this.service.verification(this.selected.id).subscribe({
-      next: (resp: any) => {
-        this.verification = resp?.verification || null;
-        this.documents = resp?.documents || [];
-        this.populateGrid();
-      }
-    });
+    this.loadVerification();
+    this.populateGrid();
+  }
+
+  initials(r: any): string {
+    return ((r?.name || '?').trim().split(/\s+/).slice(0, 2).map((w: string) => w[0]).join('') || '?').toUpperCase();
+  }
+
+  kycLabel(r: any): string {
+    const s = r?.identityVerificationStatus;
+    if (s === 2 || s === 'Verified' || s === '2') return 'Verified';
+    if (s === 3 || s === 'Rejected' || s === '3') return 'Rejected';
+    if (s === 4 || s === 'Expired' || s === '4') return 'Expired';
+    return 'Pending';
   }
 }

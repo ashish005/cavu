@@ -15,9 +15,11 @@ import {
 } from "../grid-cells/tracker-grid-cell.component";
 
 @Component({
+    selector: 'app-tracker-manage',
     templateUrl: './templates/manage.html',
     providers: [TrackerService],
-    standalone: false
+    styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
+  standalone: false
 })
 export class TrackerManageView extends ViewExtender<Tracker> implements OnInit, OnDestroy{
   override coreState: TrackerQueryOptions = new TrackerQueryOptions();

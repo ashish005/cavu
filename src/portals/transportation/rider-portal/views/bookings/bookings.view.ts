@@ -1,6 +1,6 @@
 import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender} from "@app-global";
+import {ViewExtender, ClientGrid} from "@app-global";
 import {Booking} from "./bookings.serializer";
 import {RiderService} from "../../services/rider.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
@@ -9,6 +9,7 @@ import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
   selector: 'app-rider-bookings',
   templateUrl: './bookings.view.html',
   providers: [RiderService],
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class BookingsView extends ViewExtender<Booking> implements OnInit {
@@ -25,6 +26,9 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
   bookingTypes: any[] = [];
   isBooking = false;
   bookError: string = '';
+
+  clientGrid = new ClientGrid();
+  error: string | null = null;
 
   constructor(
     public override activatedRoute: ActivatedRoute,
@@ -63,7 +67,18 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
 
   override ngOnDestroy() { super.ngOnDestroy(); }
 
-  override moveToPage(_pager?: any) { this.populateGrid(); }
+    applyClientView() {
+    if (!this.clientGrid.searchable.length) {
+      this.clientGrid.searchable = (this.gridOptions?.columnDefs || []).map((c: any) => c.field).filter(Boolean);
+    }
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   override populateGrid() {
     this.isLoading = true;
@@ -85,7 +100,8 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
           tripSheetId: b.tripSheetId,
           createdAt: b.createdAt
         }));
-        this.gridOptions.total = this.gridData.length;
+        this.clientGrid.setData(this.gridData);
+        this.applyClientView();
         this.isLoading = false;
       },
       error: () => { this.isLoading = false; }

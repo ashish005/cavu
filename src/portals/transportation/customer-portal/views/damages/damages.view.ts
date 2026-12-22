@@ -1,6 +1,6 @@
 import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender} from "@app-global";
+import {ViewExtender, ClientGrid} from "@app-global";
 import {CoreResponse} from "@app-global";
 import {Damage, Agreement} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
@@ -8,7 +8,8 @@ import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
   selector: 'app-customer-damages',
-  templateUrl: './damages.view.html', standalone: false,
+  templateUrl: './damages.view.html', styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
+  standalone: false,
   providers: [CustomerService]
 })
 export class DamagesView extends ViewExtender<Damage> implements OnInit {
@@ -24,6 +25,9 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
   damageCategories = ['Body Panel', 'Headlight/Indicator', 'Side Mirror/Brake Lever', 'Charger/Battery', 'Tyre/Wheel', 'Seat/Chassis', 'Other'];
   isReporting = false;
   reportError: string = '';
+
+  clientGrid = new ClientGrid();
+  error: string | null = null;
 
   constructor(
     public override activatedRoute: ActivatedRoute,
@@ -63,14 +67,26 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
     this.loadActiveAgreements();
   }
 
-  override moveToPage(_pager?: any) { this.populateGrid(); }
+    applyClientView() {
+    if (!this.clientGrid.searchable.length) {
+      this.clientGrid.searchable = (this.gridOptions?.columnDefs || []).map((c: any) => c.field).filter(Boolean);
+    }
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   override populateGrid() {
     this.isLoading = true;
     this.customerService.getMyDamages().subscribe({
       next: (resp: CoreResponse<Damage[]>) => {
         this.gridData = resp.entities || [];
-        this.gridOptions.total = this.gridData.length;
+        this.clientGrid.setData(this.gridData);
+        this.applyClientView();
         this.isLoading = false;
       },
       error: () => { this.isLoading = false; }

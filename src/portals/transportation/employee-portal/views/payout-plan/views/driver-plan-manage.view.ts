@@ -7,7 +7,9 @@ import {DriverPayoutPlanService} from "../services/driver-payout-plan.service";
 import {DriverPayoutPlanCeComponent} from "../components/driver-plan-ce.component";
 
 @Component({
+  selector: 'app-driver-plan-manage',
   templateUrl: './templates/manage.html',
+  styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
   standalone: false
 })
 export class DriverPlanManageView extends ViewExtender<DriverPayoutPlan> implements OnInit, OnDestroy {
@@ -22,7 +24,7 @@ export class DriverPlanManageView extends ViewExtender<DriverPayoutPlan> impleme
       ];
   }
 
-  ngOnInit(){ this.populateGrid(); }
+  ngOnInit(){ this.apiResolver.resolve(this.activatedRoute.snapshot); this.populateGrid(); }
   override ngOnDestroy(){ super.ngOnDestroy(); }
 
   createNew() {

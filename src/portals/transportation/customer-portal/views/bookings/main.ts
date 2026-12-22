@@ -1,6 +1,6 @@
 import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender} from "@app-global";
+import {ViewExtender, ClientGrid} from "@app-global";
 import {CoreResponse} from "@app-global";
 import {Booking} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
@@ -8,7 +8,8 @@ import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
   selector: 'app-customer-bookings',
-  templateUrl: './main.html', standalone: false,
+  templateUrl: './main.html', styles: [`:host{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;}`],
+  standalone: false,
   providers: [CustomerService]
 })
 export class BookingsView extends ViewExtender<Booking> implements OnInit {
@@ -19,6 +20,8 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
   bookRideForm: any = {};
   isBooking = false;
   bookError: string = '';
+
+  clientGrid = new ClientGrid();
 
   constructor(public override activatedRoute: ActivatedRoute,
               public override service: CustomerService,
@@ -52,7 +55,18 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
     this.loadBookingTypes();
   }
 
-  override moveToPage(_pager?: any) { this.populateGrid(); }
+    applyClientView() {
+    if (!this.clientGrid.searchable.length) {
+      this.clientGrid.searchable = (this.gridOptions?.columnDefs || []).map((c: any) => c.field).filter(Boolean);
+    }
+    const v = this.clientGrid.view();
+    this.gridData = v.rows;
+    this.gridOptions.total = v.total;
+  }
+
+  override applyFilters() { this.clientGrid.page = 1; this.applyClientView(); }
+  override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
+  override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
   override populateGrid() {
     this.loading = true;
@@ -64,7 +78,8 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
           ...b,
           bookingTypeName: b.bookingType?.name ?? b.bookingTypeName
         }));
-        this.gridOptions.total = this.gridData.length;
+        this.clientGrid.setData(this.gridData);
+        this.applyClientView();
         this.error = null;
       },
       error: (err: any) => {

@@ -1,22 +1,81 @@
-<div>
-  <div class="d-flex justify-content-end gap-2 mb-3">
-    <span class="badge bg-warning text-dark align-self-center" *ngIf="unreadCount > 0">{{ unreadCount }} unread</span>
-    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()">
-      <i class="fa fa-refresh me-1"></i> Refresh
-    </button>
-    <button class="btn btn-sm btn-primary" (click)="markAllRead()" *ngIf="unreadCount > 0">
-      <i class="fa fa-check-double me-1"></i> Mark All Read
-    </button>
+<div class="tms-panel">
+  <div class="tms-filterbar">
+    <div class="tms-field" style="flex:1 1 240px;max-width:320px">
+      <label>Search</label>
+      <input class="form-control" type="text" [(ngModel)]="query" (keyup.enter)="applyFilter()" placeholder="Search notifications...">
+    </div>
+    <div class="tms-chips" *ngIf="distinctTypes.length">
+      <span class="tms-chip" [class.active]="!typeFilter" (click)="typeFilter='';applyFilter()">All</span>
+      <span class="tms-chip" *ngFor="let t of distinctTypes" [class.active]="typeFilter===t" (click)="typeFilter=t;applyFilter()">{{t}}</span>
+    </div>
+    <div class="tms-spacer"></div>
+    <button class="btn btn-sm btn-outline-secondary" (click)="load()"><i class="fa fa-refresh me-1"></i>Refresh</button>
+    <button class="btn btn-sm btn-primary" (click)="markAllRead()" *ngIf="unreadCount > 0"><i class="fa fa-check-double me-1"></i>Mark All Read<span class="badge bg-light text-dark ms-1">{{unreadCount}}</span></button>
   </div>
 
-  <div class="card">
-    <div class="card-body">
-      <org-grid [data]="gridData"
-                [options]="gridOptions"
-                [isLoading]="isLoading"
-                (cbRemove)="actionRemoveCb($event)"></org-grid>
-      <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page"
-                           (cb)="moveToPage($event)"></org-grid-pagination>
+  <div class="tms-scroll">
+    <div class="alert alert-danger m-3" *ngIf="error">{{ error }}</div>
+    <div class="tms-split">
+      <!-- List pane -->
+      <div class="tms-split-list">
+        <div class="tms-split-list-head">
+          <span>Notifications</span>
+          <span class="badge bg-secondary">{{filtered.length}}</span>
+        </div>
+        <div class="tms-split-list-body">
+          <div class="tms-empty" *ngIf="!isLoading && !filtered.length" style="padding:30px 10px">
+            <i class="fa fa-bell-o"></i><div>No notifications</div>
+          </div>
+          <div class="tms-row" *ngFor="let n of filtered" [class.active]="selected===n" [class.unread]="!n.isRead" (click)="select(n)">
+            <div class="tms-avatar"><i [class]="'fa ' + iconFor(n)"></i></div>
+            <div class="tms-row-main">
+              <div class="tms-row-top">
+                <span class="tms-row-title">{{n.title || n.type}}</span>
+                <span class="tms-row-time">{{n.createdAt | date:'MMM d, h:mm a'}}</span>
+              </div>
+              <div class="tms-row-preview">{{n.message}}</div>
+              <div class="tms-row-meta">
+                <span class="tms-badge-dot" *ngIf="!n.isRead"></span>
+                <span class="tms-chip-mini">{{n.type}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail pane -->
+      <div class="tms-split-detail">
+        <ng-container *ngIf="selected; else noSelection">
+          <div class="tms-detail-head">
+            <div>
+              <h5 class="tms-detail-title"><i [class]="'fa ' + iconFor(selected) + ' me-2 text-muted'"></i>{{selected.title || selected.type}}</h5>
+              <div class="tms-detail-sub">
+                {{selected.createdAt | date:'fullDate'}} · {{selected.createdAt | date:'shortTime'}}
+                <span class="tms-chip-mini ms-2">{{selected.channel}}</span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" *ngIf="!selected.isRead" (click)="markRead(selected.id)">
+              <i class="fa fa-check me-1"></i>Mark Read
+            </button>
+            <span class="badge bg-success" *ngIf="selected.isRead"><i class="fa fa-check me-1"></i>Read</span>
+          </div>
+          <div class="tms-detail-body">
+            <div class="tms-kv mb-3">
+              <div><div class="k">Type</div><div class="v">{{selected.type}}</div></div>
+              <div><div class="k">Channel</div><div class="v">{{selected.channel}}</div></div>
+              <div *ngIf="selected.readAt"><div class="k">Read At</div><div class="v">{{selected.readAt | date:'MMM d, h:mm a'}}</div></div>
+            </div>
+            <div class="tms-section-title">Message</div>
+            <p style="font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap">{{selected.message}}</p>
+          </div>
+        </ng-container>
+        <ng-template #noSelection>
+          <div class="tms-split-detail-empty">
+            <i class="fa fa-inbox"></i>
+            <div>Select a notification to read</div>
+          </div>
+        </ng-template>
+      </div>
     </div>
   </div>
 </div>
