@@ -11,35 +11,12 @@ import {GlobalModule} from "@app-global";
 export class MainLayout implements OnInit {
     public navList: Array<any> = [
         {
-            key: 'Main',
+            key: 'Portal',
             children:[
                 { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'Dashboard' },
-                { routeTo: ['bookings'], icon:"fa fa-calendar-check-o", key: 'My Bookings' }
-            ]
-        },
-        {
-            key: 'Catalog',
-            children:[
-                { routeTo: ['catalog'], icon:"fa fa-car", key: 'Vehicle Catalog' }
-            ]
-        },
-        {
-            key: 'Hubs',
-            children:[
-                { routeTo: ['hubs'], icon:"fa fa-map-marker", key: 'Service Hubs' }
-            ]
-        },
-        {
-            key: 'KYC',
-            children:[
-                { routeTo: ['profile'], icon:"fa fa-user", key: 'Profile' },
-                { routeTo: ['documents'], icon:"fa fa-file-text-o", key: 'Documents' }
-            ]
-        },
-        {
-            key: 'Notifications',
-            children:[
-                { routeTo: ['notifications'], icon:"fa fa-bell", key: 'Notifications' },
+                { routeTo: ['explore'], icon:"fa fa-compass", key: 'Explore' },
+                { routeTo: ['bookings'], icon:"fa fa-calendar-check-o", key: 'My Bookings' },
+                { routeTo: ['account'], icon:"fa fa-user", key: 'My Account' }
             ]
         }
     ];

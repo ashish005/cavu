@@ -9,36 +9,16 @@ export const RIDER_Routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo:'dashboard' },
       { path: 'dashboard', component: DashboardView, data: { title: 'Dashboard', header:'Dashboard' } },
       {
-        path: 'registration',
-        loadChildren: () => import('./views/registration').then(m => m.RegistrationModule)
+        path: 'trips',
+        loadChildren: () => import('./views/trips').then(m => m.RiderTripsModule)
       },
       {
-        path: 'profile',
-        loadChildren: () => import('./views/profile').then(m => m.ProfileModule)
+        path: 'updates',
+        loadChildren: () => import('./views/updates').then(m => m.RiderUpdatesModule)
       },
       {
-        path: 'bookings',
-        loadChildren: () => import('./views/bookings').then(m => m.BookingsModule)
-      },
-      {
-        path: 'rentals',
-        loadChildren: () => import('./views/rentals').then(m => m.RentalsModule)
-      },
-      {
-        path: 'payments',
-        loadChildren: () => import('./views/payments').then(m => m.PaymentsModule)
-      },
-      {
-        path: 'damages',
-        loadChildren: () => import('./views/damages').then(m => m.DamagesModule)
-      },
-      {
-        path: 'documents',
-        loadChildren: () => import('./views/documents').then(m => m.DocumentsModule)
-      },
-      {
-        path: 'notifications',
-        loadChildren: () => import('./views/notifications').then(m => m.NotificationsModule)
+        path: 'account',
+        loadChildren: () => import('./views/account').then(m => m.RiderAccountModule)
       },
     ]
   }

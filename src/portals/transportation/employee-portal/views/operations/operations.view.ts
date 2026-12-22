@@ -1,0 +1,29 @@
+import {Component} from '@angular/core';
+
+interface OpsTab { id: string; label: string; }
+
+/**
+ * Consolidated operations screen — prototype-style tabs over the shared
+ * agreement / KYC / dispatch views instead of separate routes per entity.
+ */
+@Component({
+  selector: 'app-operations-view',
+  templateUrl: './operations.view.html',
+  styles: [`
+    .ops-body { display: flex; flex-direction: column; min-height: 0; }
+    .ops-body > * { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  `],
+  standalone: false
+})
+export class OperationsView {
+  tabs: OpsTab[] = [
+    { id: 'agreements', label: 'Agreements' },
+    { id: 'payments', label: 'Payments' },
+    { id: 'kyc', label: 'KYC Review' },
+    { id: 'trips', label: 'Trips' },
+    { id: 'assignments', label: 'Assignments' }
+  ];
+  active = 'agreements';
+
+  select(id: string) { this.active = id; }
+}

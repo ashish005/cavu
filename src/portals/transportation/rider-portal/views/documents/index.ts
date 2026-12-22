@@ -6,7 +6,7 @@ import {DocumentsView} from "./documents.view";
 import {GlobalModule} from "@app-global";
 
 export const DOCUMENTS_Routes: any = [
-  { path: '', component: DocumentsView, data: { title: 'Documents', header:'My Documents' } }
+  { path: 'documents', component: DocumentsView, data: { title: 'Documents', header:'My Documents' } }
 ];
 
 @NgModule({
@@ -17,7 +17,7 @@ export const DOCUMENTS_Routes: any = [
     GlobalModule
   ],
   providers: [],
-  declarations: [DocumentsView]
+  declarations: [DocumentsView],    exports: [DocumentsView]
 })
 
 export class DocumentsModule{}

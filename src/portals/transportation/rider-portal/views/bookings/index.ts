@@ -6,7 +6,7 @@ import {BookingsView} from "./bookings.view";
 import {GlobalModule} from "@app-global";
 
 export const BOOKINGS_Routes: any = [
-  { path: '', component: BookingsView, data: { title: 'Bookings', header:'Bookings' } }
+  { path: 'bookings', component: BookingsView, data: { title: 'Bookings', header:'Bookings' } }
 ];
 
 @NgModule({
@@ -17,7 +17,7 @@ export const BOOKINGS_Routes: any = [
     GlobalModule
   ],
   providers: [],
-  declarations: [BookingsView]
+  declarations: [BookingsView],    exports: [BookingsView]
 })
 
 export class BookingsModule{}

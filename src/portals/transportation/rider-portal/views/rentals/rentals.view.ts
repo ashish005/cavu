@@ -5,6 +5,7 @@ import {Rental} from "./rentals.serializer";
 import {RiderService} from "../../services/rider.service";
 
 @Component({
+  selector: 'app-rider-rentals',
   templateUrl: './rentals.view.html',
   providers: [RiderService],
   standalone: false

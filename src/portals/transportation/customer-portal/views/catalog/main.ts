@@ -7,6 +7,7 @@ import {RentalPlan} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
 
 @Component({
+  selector: 'app-customer-catalog',
   templateUrl: './main.html', standalone: false,
   providers: [CustomerService]
 })

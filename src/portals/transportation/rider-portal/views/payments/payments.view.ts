@@ -5,6 +5,7 @@ import {Payment} from "./payments.serializer";
 import {RiderService} from "../../services/rider.service";
 
 @Component({
+  selector: 'app-rider-payments',
   templateUrl: './payments.view.html',
   providers: [RiderService],
   standalone: false

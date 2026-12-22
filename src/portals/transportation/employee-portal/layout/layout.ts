@@ -25,6 +25,18 @@ export class MainLayout implements OnInit {
             ]
         },
         {
+            key: 'Operations',
+            children:[
+                { routeTo: ['operations'], icon:"fa fa-cogs", key: 'Agreements, KYC & Dispatch' }
+            ]
+        },
+        {
+            key: 'Master Data',
+            children:[
+                { routeTo: ['master-data'], icon:"fa fa-database", key: 'Master Data Studio' }
+            ]
+        },
+        {
             key: 'Agreements',
             children:[
                 { routeTo: ['payout-plan', 'driver-plan'], icon:"fa fa-money", key: 'Driver Payout Plan' },
@@ -32,9 +44,10 @@ export class MainLayout implements OnInit {
             ]
         },
         {
-            key: 'KYC',
+            key: 'Compliance',
             children:[
-                { routeTo: ['vehicle/inspection'], icon:"fa fa-id-card-o", key: 'Verification' }
+                { routeTo: ['vehicle/inspection'], icon:"fa fa-id-card-o", key: 'Verification' },
+                { routeTo: ['vehicle/inspection'], icon:"fa fa-wrench", key: 'Inspections' }
             ]
         },
         {
@@ -42,12 +55,6 @@ export class MainLayout implements OnInit {
             children:[
                 { routeTo: ['booking/rcpt'], icon:"fa fa-file-text-o", key: 'Booking Receipts' },
                 { routeTo: ['booking/tracker'], icon:"fa fa-location-arrow", key: 'Trip Tracker' }
-            ]
-        },
-        {
-            key: 'Compliance',
-            children:[
-                { routeTo: ['vehicle/inspection'], icon:"fa fa-wrench", key: 'Inspections' }
             ]
         },
         {

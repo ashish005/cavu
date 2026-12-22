@@ -1,0 +1,22 @@
+<div class="d-flex flex-column" style="height: calc(100vh - 130px);">
+  <div class="navbar flex-nowrap px-1">
+    <a class="no-shadow">
+      <h6 class="mb-0">Master Data Studio</h6>
+      <small class="float-left pl-4">Locations, plans, models &amp; booking types</small>
+    </a>
+    <ul class="nav nav-tabs border-bottom-0 ml-3">
+      <li class="nav-item" *ngFor="let t of tabs">
+        <a class="nav-link" [class.active]="active === t.id" style="cursor:pointer" (click)="select(t.id)">
+          {{ t.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="flex-fill overflow-hidden studio-body">
+    <app-service-location-view *ngIf="active === 'locations'"></app-service-location-view>
+    <app-rental-plan-view *ngIf="active === 'plans'"></app-rental-plan-view>
+    <app-rental-vehicle-model-view *ngIf="active === 'models'"></app-rental-vehicle-model-view>
+    <app-ride-booking-type-view *ngIf="active === 'booking-types'"></app-ride-booking-type-view>
+  </div>
+</div>

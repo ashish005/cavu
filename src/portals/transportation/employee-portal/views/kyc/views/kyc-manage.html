@@ -1,0 +1,86 @@
+<div class="d-flex flex">
+  <div class="d-flex flex-column flex">
+    <div class="navbar flex-nowrap">
+      <a class="no-shadow">
+        <h6 class="mb-0">{{pageTitle}}</h6>
+        <small class="float-left pl-4">KYC Review Queue</small>
+      </a>
+      <div class="ml-auto input-group" style="max-width: 320px;">
+        <input type="text" class="form-control form-control-sm" [(ngModel)]="search"
+               placeholder="Search name, mobile, email" (keyup.enter)="searchRiders()">
+        <button class="btn btn-sm btn-outline-secondary" (click)="searchRiders()">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="p-4 text-center">Loading...</div>
+    <div *ngIf="error && !loading" class="p-4 text-center text-danger">{{ error }}</div>
+
+    <div *ngIf="!loading" class="scroll-y d-flex flex-column flex box mb-0 bg-transparent p-4">
+      <org-grid *ngIf="gridData?.length"
+                [data]="gridData"
+                [options]="gridOptions"
+                [isLoading]="isLoading"
+                (cb)="review($event)">
+      </org-grid>
+      <div *ngIf="!gridData?.length" class="no-result p-4 text-center">No riders found.</div>
+
+      <div class="mt-auto">
+        <org-grid-pagination [count]="gridOptions.total" [perPage]="gridOptions.take" [page]="1"
+                             (cb)="moveToPage($event)"></org-grid-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #reviewModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">KYC Review — {{ selected?.name }}</h4>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3" *ngIf="verification">
+      <div>
+        <span class="me-2">Verification:</span>
+        <span [innerHTML]="badge(docStatus(verification.status))"></span>
+        <span class="ms-3" *ngIf="verification.expiresAt">Expires: {{ verification.expiresAt }}</span>
+      </div>
+      <button class="btn btn-sm" [ngClass]="verification.backgroundCheckDone ? 'btn-outline-success' : 'btn-outline-secondary'"
+              (click)="toggleBackgroundCheck()" [disabled]="isSaving">
+        <i class="fa fa-shield me-1"></i>Background Check {{ verification.backgroundCheckDone ? 'Done' : 'Pending' }}
+      </button>
+    </div>
+
+    <table class="table table-sm" *ngIf="documents?.length">
+      <thead>
+        <tr><th>Type</th><th>Number</th><th>Status</th><th>Expires</th><th class="text-end">Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of documents">
+          <td>{{ d.documentType?.name || ('Type ' + d.documentTypeId) }}</td>
+          <td>{{ d.documentNumber }}</td>
+          <td><span [innerHTML]="badge(docStatus(d.status))"></span></td>
+          <td>{{ d.expiresAt || '—' }}</td>
+          <td class="text-end">
+            <ng-container *ngIf="d.status !== 'Verified' && d.status !== 2">
+              <button class="btn btn-sm btn-success me-1" (click)="verify(d)" [disabled]="isSaving">Verify</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="askReject(d)">Reject</button>
+            </ng-container>
+            <span *ngIf="rejectDocId === d.id" class="d-inline-flex align-items-center">
+              <input type="text" class="form-control form-control-sm me-1" style="width: 160px;"
+                     [(ngModel)]="rejectReason" placeholder="Reason">
+              <button class="btn btn-sm btn-danger" (click)="submitReject()" [disabled]="isSaving">OK</button>
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!documents?.length" class="text-muted p-3 text-center">No documents submitted yet.</div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Close</button>
+  </div>
+</ng-template>

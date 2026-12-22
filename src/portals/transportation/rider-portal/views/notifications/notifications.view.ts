@@ -5,6 +5,7 @@ import {Notification, NotificationSerializer, NotificationQueryOptions} from "./
 import {RiderService} from "../../services/rider.service";
 
 @Component({
+  selector: 'app-rider-notifications',
   templateUrl: './notifications.view.html',
   providers: [RiderService],
   standalone: false
@@ -33,11 +34,35 @@ export class NotificationsView extends ViewExtender<Notification> implements OnI
   }
 
   ngOnInit() {
-    super.populateGrid();
+    this.populateGrid();
     this.loadUnreadCount();
   }
 
   override ngOnDestroy() { super.ngOnDestroy(); }
+
+  override moveToPage(_pager?: any) { this.populateGrid(); }
+
+  override populateGrid() {
+    this.isLoading = true;
+    this.riderService.getMyNotifications().subscribe({
+      next: (data: any) => {
+        const list = Array.isArray(data) ? data : [];
+        this.gridData = list.map((n: any) => new Notification({
+          id: n.id,
+          channel: n.channel,
+          type: n.type,
+          title: n.title,
+          message: n.message,
+          isRead: n.isRead,
+          readAt: n.readAt,
+          createdAt: n.createdAt
+        }));
+        this.gridOptions.total = this.gridData.length;
+        this.isLoading = false;
+      },
+      error: () => { this.isLoading = false; }
+    });
+  }
 
   loadUnreadCount() {
     this.riderService.getMyNotifications().subscribe({

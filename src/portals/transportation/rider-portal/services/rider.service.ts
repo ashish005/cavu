@@ -64,6 +64,10 @@ export class RiderService extends TmsResourceService<Rider> {
         return this.httpClient.post(`${this.viewUrl}/me/notifications/read-all`, {}, this.requestHeaders);
     }
 
+    getMyActivity() {
+        return this.httpClient.get(`${this.viewUrl}/me/activity`, this.requestHeaders);
+    }
+
     getRiderDashboard() {
         return this.httpClient.get(`${this.viewUrl}/dashboard`, this.requestHeaders);
     }

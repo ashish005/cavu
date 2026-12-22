@@ -6,7 +6,7 @@ import {RegistrationView} from "./registration.view";
 import {GlobalModule} from "@app-global";
 
 export const REGISTRATION_Routes: any = [
-  { path: '', component: RegistrationView, data: { title: 'Registration', header:'Register' } }
+  { path: 'register', component: RegistrationView, data: { title: 'Registration', header:'Register' } }
 ];
 
 @NgModule({
@@ -17,7 +17,7 @@ export const REGISTRATION_Routes: any = [
     GlobalModule
   ],
   providers: [],
-  declarations: [RegistrationView]
+  declarations: [RegistrationView],    exports: [RegistrationView]
 })
 
 export class RegistrationModule{}

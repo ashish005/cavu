@@ -4,6 +4,7 @@ import {RiderService} from "../../services/rider.service";
 import {Rider} from "../../domains/rider.serializer";
 
 @Component({
+  selector: 'app-rider-profile',
   templateUrl: './profile.view.html',
   standalone: false
 })

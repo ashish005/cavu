@@ -1,0 +1,16 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">My Account</h2>
+    <ul class="nav nav-pills">
+      <li class="nav-item" *ngFor="let t of tabs">
+        <a class="nav-link" [class.active]="active === t.id" style="cursor:pointer" (click)="select(t.id)">
+          {{ t.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <app-customer-profile *ngIf="active === 'profile'"></app-customer-profile>
+  <app-customer-documents *ngIf="active === 'documents'"></app-customer-documents>
+  <app-customer-notifications *ngIf="active === 'notifications'"></app-customer-notifications>
+</div>

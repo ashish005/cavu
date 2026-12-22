@@ -32,6 +32,16 @@ export const EMPLOYEE_Routes: Routes = [
             loadChildren: () => import('portals/transportation/employee-portal/views/contractor').then(m => m.ContractorModule)
         },
         {
+            path: 'operations',
+            data: { translatePath: 'modules.project.sub_module' },
+            loadChildren: () => import('portals/transportation/employee-portal/views/operations').then(m => m.OperationsModule)
+        },
+        {
+            path: 'master-data',
+            data: { translatePath: 'modules.project.sub_module' },
+            loadChildren: () => import('portals/transportation/employee-portal/views/master').then(m => m.MasterDataModule)
+        },
+        {
             path: 'payout-plan', //canLoad:[ModuleGuard],
             loadChildren: () => import('portals/transportation/employee-portal/views/payout-plan').then(m => m.PayoutPlanModule),
             data: { title: 'Payout Plan', header:'Payout Plan'}

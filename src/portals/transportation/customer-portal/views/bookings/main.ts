@@ -7,6 +7,7 @@ import {CustomerService} from "../../services/customer.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+  selector: 'app-customer-bookings',
   templateUrl: './main.html', standalone: false,
   providers: [CustomerService]
 })

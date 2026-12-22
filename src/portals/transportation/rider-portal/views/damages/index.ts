@@ -6,7 +6,7 @@ import {DamagesView} from "./damages.view";
 import {GlobalModule} from "@app-global";
 
 export const DAMAGES_Routes: any = [
-  { path: '', component: DamagesView, data: { title: 'Damages', header:'My Damages' } }
+  { path: 'damages', component: DamagesView, data: { title: 'Damages', header:'My Damages' } }
 ];
 
 @NgModule({
@@ -17,7 +17,7 @@ export const DAMAGES_Routes: any = [
     GlobalModule
   ],
   providers: [],
-  declarations: [DamagesView]
+  declarations: [DamagesView],    exports: [DamagesView]
 })
 
 export class DamagesModule{}

@@ -1,0 +1,23 @@
+<div class="d-flex flex-column" style="height: calc(100vh - 130px);">
+  <div class="navbar flex-nowrap px-1">
+    <a class="no-shadow">
+      <h6 class="mb-0">Operations</h6>
+      <small class="float-left pl-4">Agreements, KYC, dispatch &amp; assignments</small>
+    </a>
+    <ul class="nav nav-tabs border-bottom-0 ml-3">
+      <li class="nav-item" *ngFor="let t of tabs">
+        <a class="nav-link" [class.active]="active === t.id" style="cursor:pointer" (click)="select(t.id)">
+          {{ t.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="flex-fill overflow-hidden ops-body">
+    <app-agreement-manage *ngIf="active === 'agreements'"></app-agreement-manage>
+    <app-payment-manage *ngIf="active === 'payments'"></app-payment-manage>
+    <app-kyc-manage *ngIf="active === 'kyc'"></app-kyc-manage>
+    <app-trip-manage *ngIf="active === 'trips'"></app-trip-manage>
+    <app-assignment-manage *ngIf="active === 'assignments'"></app-assignment-manage>
+  </div>
+</div>

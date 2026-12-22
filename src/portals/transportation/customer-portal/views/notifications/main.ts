@@ -6,6 +6,7 @@ import {Notification} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
 
 @Component({
+  selector: 'app-customer-notifications',
   templateUrl: './main.html', standalone: false,
   providers: [CustomerService]
 })

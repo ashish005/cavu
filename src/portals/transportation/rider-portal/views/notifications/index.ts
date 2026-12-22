@@ -5,7 +5,7 @@ import {NotificationsView} from "./notifications.view";
 import {GlobalModule} from "@app-global";
 
 export const NOTIFICATIONS_Routes: any = [
-  { path: '', component: NotificationsView, data: { title: 'Notifications', header:'Notifications' } }
+  { path: 'notifications', component: NotificationsView, data: { title: 'Notifications', header:'Notifications' } }
 ];
 
 @NgModule({
@@ -15,7 +15,7 @@ export const NOTIFICATIONS_Routes: any = [
     GlobalModule
   ],
   providers: [],
-  declarations: [NotificationsView]
+  declarations: [NotificationsView],    exports: [NotificationsView]
 })
 
 export class NotificationsModule{}

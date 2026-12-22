@@ -6,6 +6,7 @@ import {RiderService} from "../../services/rider.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
+  selector: 'app-rider-damages',
   templateUrl: './damages.view.html',
   providers: [RiderService],
   standalone: false

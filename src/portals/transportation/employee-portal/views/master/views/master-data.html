@@ -1,0 +1,80 @@
+<div class="d-flex flex">
+  <div class="d-flex flex-column flex">
+    <div class="navbar flex-nowrap">
+      <a class="no-shadow">
+        <h6 class="mb-0">{{pageTitle}}</h6>
+        <small class="float-left pl-4">{{config?.subtitle}}</small>
+      </a>
+      <div class="ml-auto">
+        <button class="btn btn-sm primary" (click)="openCreate()">
+          <i class="fa fa-plus pr-2"></i>New
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="p-4 text-center">Loading...</div>
+    <div *ngIf="error && !loading" class="p-4 text-center text-danger">{{ error }}</div>
+
+    <div *ngIf="!loading" class="scroll-y d-flex flex-column flex box mb-0 bg-transparent p-4">
+      <org-grid *ngIf="gridData?.length"
+                [data]="gridData"
+                [options]="gridOptions"
+                [isLoading]="isLoading"
+                (cb)="onRowClick($event)">
+      </org-grid>
+      <div *ngIf="!gridData?.length" class="no-result p-4 text-center">No records found.</div>
+
+      <div class="mt-auto">
+        <org-grid-pagination [count]="gridOptions.total" [perPage]="gridOptions.take" [page]="1"
+                             (cb)="moveToPage($event)"></org-grid-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #editModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">{{ editing ? 'Edit' : 'New' }} — {{ config?.subtitle }}</h4>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
+    <div class="row">
+      <ng-container *ngFor="let fd of config?.fields">
+        <div class="mb-3" [class.col-md-6]="!fd.fullWidth" [class.col-12]="fd.fullWidth">
+          <ng-container [ngSwitch]="fd.type">
+            <div *ngSwitchCase="'checkbox'" class="form-check mt-4">
+              <input class="form-check-input" type="checkbox" [id]="'f_' + fd.key" [(ngModel)]="form[fd.key]">
+              <label class="form-check-label" [for]="'f_' + fd.key">{{ fd.label }}</label>
+            </div>
+            <ng-container *ngSwitchCase="'select'">
+              <label class="form-label">{{ fd.label }}<span *ngIf="fd.required" class="text-danger"> *</span></label>
+              <select class="form-select" [(ngModel)]="form[fd.key]">
+                <option value="">Choose...</option>
+                <option *ngFor="let o of optionsFor(fd)" [value]="o.value">{{ o.label }}</option>
+              </select>
+            </ng-container>
+            <ng-container *ngSwitchCase="'textarea'">
+              <label class="form-label">{{ fd.label }}<span *ngIf="fd.required" class="text-danger"> *</span></label>
+              <textarea class="form-control" rows="2" [(ngModel)]="form[fd.key]"></textarea>
+            </ng-container>
+            <ng-container *ngSwitchDefault>
+              <label class="form-label">{{ fd.label }}<span *ngIf="fd.required" class="text-danger"> *</span></label>
+              <input [type]="fd.type === 'number' ? 'number' : fd.type === 'date' ? 'date' : 'text'"
+                     class="form-control" [(ngModel)]="form[fd.key]">
+            </ng-container>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-danger me-auto" *ngIf="editing" (click)="remove(editing); modal.dismiss()" [disabled]="isDeleting">
+      Delete
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="submit()" [disabled]="isSaving">
+      <span *ngIf="isSaving" class="spinner-border spinner-border-sm me-2"></span>Save
+    </button>
+  </div>
+</ng-template>

@@ -5,7 +5,7 @@ import {PaymentsView} from "./payments.view";
 import {GlobalModule} from "@app-global";
 
 export const PAYMENTS_Routes: any = [
-  { path: '', component: PaymentsView, data: { title: 'Payments', header:'My Payments' } }
+  { path: 'payments', component: PaymentsView, data: { title: 'Payments', header:'My Payments' } }
 ];
 
 @NgModule({
@@ -15,7 +15,7 @@ export const PAYMENTS_Routes: any = [
     GlobalModule
   ],
   providers: [],
-  declarations: [PaymentsView]
+  declarations: [PaymentsView],    exports: [PaymentsView]
 })
 
 export class PaymentsModule{}

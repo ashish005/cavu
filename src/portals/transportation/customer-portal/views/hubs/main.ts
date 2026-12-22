@@ -6,6 +6,7 @@ import {ServiceLocation} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
 
 @Component({
+  selector: 'app-customer-hubs',
   templateUrl: './main.html', standalone: false,
   providers: [CustomerService]
 })

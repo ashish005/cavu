@@ -11,6 +11,8 @@ import {DocumentsView} from "./views/documents/main";
 import {NotificationsView} from "./views/notifications/main";
 import {CatalogView} from "./views/catalog/main";
 import {HubsView} from "./views/hubs/main";
+import {ExploreView} from "./views/explore/explore.view";
+import {AccountView} from "./views/account/account.view";
 import {GlobalModule} from "@app-global";
 
 @NgModule({
@@ -28,7 +30,9 @@ import {GlobalModule} from "@app-global";
     DocumentsView,
     NotificationsView,
     CatalogView,
-    HubsView
+    HubsView,
+    ExploreView,
+    AccountView
   ]
 })
 

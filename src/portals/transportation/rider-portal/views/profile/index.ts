@@ -6,7 +6,7 @@ import {ProfileView} from "./profile.view";
 import {GlobalModule} from "@app-global";
 
 export const PROFILE_Routes: any = [
-  { path: '', component: ProfileView, data: { title: 'Profile', header:'Profile' } }
+  { path: 'profile', component: ProfileView, data: { title: 'Profile', header:'Profile' } }
 ];
 
 @NgModule({
@@ -17,7 +17,7 @@ export const PROFILE_Routes: any = [
     GlobalModule
   ],
   providers: [],
-  declarations: [ProfileView]
+  declarations: [ProfileView],    exports: [ProfileView]
 })
 
 export class ProfileModule{}
