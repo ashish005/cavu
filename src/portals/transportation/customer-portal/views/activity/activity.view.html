@@ -1,23 +1,23 @@
-<div class="tms-panel">
-  <div class="tms-filterbar">
-    <div class="tms-field">
+<div class="d-flex flex-column flex card">
+  <div class="d-flex flex-wrap align-items-end px-3 py-3 border-bottom">
+    <div class="d-flex flex-column mr-3" style="min-width:150px">
       <label>Search</label>
       <input class="form-control" type="text" [(ngModel)]="clientGrid.query" (keyup.enter)="applyFilters()" placeholder="Search...">
     </div>
-    <div class="tms-spacer"></div>
-    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()"> <i class="fa fa-refresh me-1"></i> Refresh </button>    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
-    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
+    <div class="flex"></div>
+    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()"> <i class="fa fa-refresh mr-1"></i> Refresh </button>    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo mr-1"></i>Reset</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search mr-1"></i>Apply</button>
   </div>
-  <div class="tms-scroll">
+  <div class="flex scroll-x scroll-y">
     <div class="alert alert-danger m-3" *ngIf="error">{{ error }}</div>
-    <div class="tms-card"><div class="card-body">
+    <div class="p-3"><div class="p-0">
 <org-grid [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading"></org-grid>
     </div></div>
 
   </div>
-  <div class="tms-pager">
+  <div class="flex-shrink-0 border-top px-3 py-2">
 <org-grid-pagination [hasTopBorder]="false" [count]="gridOptions?.total" [perPage]="clientGrid.take" [page]="clientGrid.page"
                            (cb)="moveToPage($event)"></org-grid-pagination>
   </div>

@@ -8,7 +8,7 @@
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label class="form-label">Service Location <span class="text-danger">*</span></label>
-                <select class="form-select" formControlName="serviceLocationId" required>
+                <select class="form-control" formControlName="serviceLocationId" required>
                   <option value="">Select Location</option>
                   <option *ngFor="let loc of serviceLocations" [value]="loc.id">{{ loc.name }}{{ loc.city ? ' — ' + loc.city : '' }}</option>
                 </select>
@@ -73,7 +73,7 @@
             <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
 
             <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading || registrationForm.invalid">
-              <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+              <span *ngIf="isLoading" class="spinner-border spinner-border-sm mr-2"></span>
               Register
             </button>
           </form>

@@ -16,11 +16,20 @@ import {GlobalModule} from "@app-global";
         CommonModule,
         FormsModule,
         RouterModule.forChild([
-            { path: '', component: MasterStudioView, data: { title: 'Master Data', header: 'Master Data' } },
-            { path: 'service-locations', component: ServiceLocationView, data: { title: 'Service Locations', header: 'Service Locations' } },
-            { path: 'rental-plans', component: RentalPlanView, data: { title: 'Rental Plans', header: 'Rental Plans' } },
-            { path: 'rental-vehicle-models', component: RentalVehicleModelView, data: { title: 'Rental Models', header: 'Rental Models' } },
-            { path: 'ride-booking-types', component: RideBookingTypeView, data: { title: 'Booking Types', header: 'Booking Types' } },
+            {
+                path: '', component: MasterStudioView, data: { title: 'Master Data', header: 'Master Data' },
+                children: [
+                    { path: '', pathMatch: 'full', redirectTo: 'locations' },
+                    { path: 'locations', component: ServiceLocationView, data: { title: 'Service Locations', header: 'Service Locations' } },
+                    { path: 'service-locations', redirectTo: 'locations' },
+                    { path: 'plans', component: RentalPlanView, data: { title: 'Rental Plans', header: 'Rental Plans' } },
+                    { path: 'rental-plans', redirectTo: 'plans' },
+                    { path: 'models', component: RentalVehicleModelView, data: { title: 'Rental Models', header: 'Rental Models' } },
+                    { path: 'rental-vehicle-models', redirectTo: 'models' },
+                    { path: 'booking-types', component: RideBookingTypeView, data: { title: 'Booking Types', header: 'Booking Types' } },
+                    { path: 'ride-booking-types', redirectTo: 'booking-types' }
+                ]
+            }
         ]),
         GlobalModule
     ],

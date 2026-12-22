@@ -1,11 +1,11 @@
-<div class="tms-panel">
-  <div class="tms-filterbar">
-    <div class="tms-spacer"></div>
-    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh me-1"></i>Refresh</button>
-    <button type="button" class="btn btn-primary" (click)="createNew()"><i class="fa fa-plus me-1"></i>New Payout Plan</button>
+<div class="d-flex flex-column flex card">
+  <div class="d-flex flex-wrap align-items-end px-3 py-3 border-bottom">
+    <div class="flex"></div>
+    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh mr-1"></i>Refresh</button>
+    <button type="button" class="btn btn-primary" (click)="createNew()"><i class="fa fa-plus mr-1"></i>New Payout Plan</button>
   </div>
-  <div class="tms-scroll">
-    <div class="tms-card"><div class="card-body">
+  <div class="flex scroll-x scroll-y">
+    <div class="p-3"><div class="p-0">
       <org-grid [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading"
@@ -13,9 +13,9 @@
                 (update)="updateGrid($event)"
                 (cbRemove)="actionRemoveCb($event)"></org-grid>
     </div></div>
-    <div class="tms-empty" *ngIf="!isLoading && !gridData?.length"><i class="fa fa-inbox"></i>No payout plans found</div>
+    <div class="d-flex flex-column align-items-center justify-content-center p-4 text-muted" *ngIf="!isLoading && !gridData?.length"><i class="fa fa-inbox"></i>No payout plans found</div>
   </div>
-  <div class="tms-pager">
+  <div class="flex-shrink-0 border-top px-3 py-2">
     <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page" [hasTopBorder]="false" (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
 </div>

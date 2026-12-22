@@ -11,8 +11,19 @@
             <path d="M80 304h352v16H80zM80 248h352v16H80zM80 192h352v16H80z"></path>
           </svg>
         </a>
-        <div class="navbar-text nav-title flex" id="pageTitle"></div>
-        <ul class="nav flex-row order-lg-2"></ul>
+        <ng-container *ngIf="pageTitleTemplate; else defaultTitle">
+          <ng-container *ngTemplateOutlet="pageTitleTemplate"></ng-container>
+        </ng-container>
+        <ng-template #defaultTitle>
+          <div class="no-shadow">
+            <h6 class="mb-0">{{ pageTitle }}</h6>
+            <small class="text-muted"><i [class]="pageIcon"></i> Transportation</small>
+          </div>
+        </ng-template>
+        <span class="flex"></span>
+        <ng-container *ngIf="actionTemplate">
+          <ng-container *ngTemplateOutlet="actionTemplate"></ng-container>
+        </ng-container>
       </div>
     </div>
     <div class="pl-3 pr-3 py-2"><app-breadcrumb></app-breadcrumb></div>

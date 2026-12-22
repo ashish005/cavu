@@ -1,4 +1,4 @@
-# Customers, vendors & employees
+# Parties
 
 Lazy-loaded at `app/admin/parties` (header → Finance & Regulation). Backend: `api/v1/parties/*` on the tenant API;
 behaviour, accounting and security in the backend's `docs/parties.md`.

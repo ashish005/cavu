@@ -1,23 +1,23 @@
-<div class="tms-panel">
-  <div class="tms-filterbar">
-    <div class="tms-field">
+<div class="d-flex flex-column flex card">
+  <div class="d-flex flex-wrap align-items-end px-3 py-3 border-bottom">
+    <div class="d-flex flex-column mr-3" style="min-width:150px">
       <label>Vehicle</label>
-      <select class="form-select" [(ngModel)]="coreState.vehicleId" (change)="applyFilters()">
+      <select class="form-control" [(ngModel)]="coreState.vehicleId" (change)="applyFilters()">
         <option [ngValue]="null">All vehicles</option>
         <option *ngFor="let v of vehicles" [ngValue]="v.id">{{ v.vehicleNo }}{{ v.modelName ? ' — ' + v.modelName : '' }}</option>
       </select>
     </div>
-    <div class="tms-field">
+    <div class="d-flex flex-column mr-3" style="min-width:150px">
       <label>Due Till</label>
       <input class="form-control" type="date" [(ngModel)]="coreState.tillDate" (change)="applyFilters()">
     </div>
-    <div class="tms-spacer"></div>
-    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
-    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
-    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh me-1"></i>Refresh</button>
+    <div class="flex"></div>
+    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo mr-1"></i>Reset</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search mr-1"></i>Apply</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh mr-1"></i>Refresh</button>
   </div>
-  <div class="tms-scroll">
-    <div class="tms-card"><div class="card-body">
+  <div class="flex scroll-x scroll-y">
+    <div class="p-3"><div class="p-0">
       <org-grid [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading"
@@ -25,9 +25,9 @@
                 (update)="updateGrid($event)"
                 (cbRemove)="actionRemoveCb($event)"></org-grid>
     </div></div>
-    <div class="tms-empty" *ngIf="!isLoading && !gridData?.length"><i class="fa fa-inbox"></i>No inspections found</div>
+    <div class="d-flex flex-column align-items-center justify-content-center p-4 text-muted" *ngIf="!isLoading && !gridData?.length"><i class="fa fa-inbox"></i>No inspections found</div>
   </div>
-  <div class="tms-pager">
+  <div class="flex-shrink-0 border-top px-3 py-2">
     <org-grid-pagination [count]="gridOptions?.total" [perPage]="coreState?.take" [page]="coreState?.page" [hasTopBorder]="false" (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
 </div>

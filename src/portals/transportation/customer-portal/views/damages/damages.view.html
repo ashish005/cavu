@@ -1,17 +1,17 @@
-<div class="tms-panel">
-  <div class="tms-filterbar">
-    <div class="tms-field">
+<div class="d-flex flex-column flex card">
+  <div class="d-flex flex-wrap align-items-end px-3 py-3 border-bottom">
+    <div class="d-flex flex-column mr-3" style="min-width:150px">
       <label>Search</label>
       <input class="form-control" type="text" [(ngModel)]="clientGrid.query" (keyup.enter)="applyFilters()" placeholder="Search...">
     </div>
-    <div class="tms-spacer"></div>
-    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()"> <i class="fa fa-refresh me-1"></i> Refresh </button>
-    <button class="btn btn-sm btn-warning" (click)="openReportDamageModal()"> <i class="fa fa-plus me-1"></i> Report Damage </button>    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
-    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
+    <div class="flex"></div>
+    <button class="btn btn-sm btn-outline-secondary" (click)="refreshGrid()"> <i class="fa fa-refresh mr-1"></i> Refresh </button>
+    <button class="btn btn-sm btn-warning" (click)="openReportDamageModal()"> <i class="fa fa-plus mr-1"></i> Report Damage </button>    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo mr-1"></i>Reset</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search mr-1"></i>Apply</button>
   </div>
-  <div class="tms-scroll">
+  <div class="flex scroll-x scroll-y">
     <div class="alert alert-danger m-3" *ngIf="error">{{ error }}</div>
-    <div class="tms-card"><div class="card-body">
+    <div class="p-3"><div class="p-0">
 <org-grid [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading"
@@ -19,7 +19,7 @@
     </div></div>
 
   </div>
-  <div class="tms-pager">
+  <div class="flex-shrink-0 border-top px-3 py-2">
 <org-grid-pagination [hasTopBorder]="false" [count]="gridOptions?.total" [perPage]="clientGrid.take" [page]="clientGrid.page"
                            (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
@@ -28,14 +28,14 @@
 <ng-template #reportDamageModal let-modal>
   <div class="modal-header">
     <h4 class="modal-title">Report Vehicle Damage</h4>
-    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+    <button type="button" class="close" (click)="modal.dismiss()">&times;</button>
   </div>
   <div class="modal-body">
     <div class="alert alert-danger" *ngIf="reportError">{{ reportError }}</div>
 
     <div class="mb-3">
       <label class="form-label">Agreement <span class="text-danger">*</span></label>
-      <select class="form-select" [(ngModel)]="reportDamageForm.agreementId" required>
+      <select class="form-control" [(ngModel)]="reportDamageForm.agreementId" required>
         <option value="">Select active agreement...</option>
         <option *ngFor="let a of activeAgreements" [value]="a.id">
           {{ a.agreementRef }} - {{ a.vehicleRegNumber || a.allottedRegNumber }} ({{ a.modelName }})
@@ -46,7 +46,7 @@
 
     <div class="mb-3">
       <label class="form-label">Damage Category <span class="text-danger">*</span></label>
-      <select class="form-select" [(ngModel)]="reportDamageForm.category" required>
+      <select class="form-control" [(ngModel)]="reportDamageForm.category" required>
         <option value="">Select category...</option>
         <option *ngFor="let cat of damageCategories" [value]="cat">{{ cat }}</option>
       </select>
@@ -77,7 +77,7 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
     <button type="button" class="btn btn-warning" (click)="reportDamage()" [disabled]="isReporting">
-      <span *ngIf="isReporting" class="spinner-border spinner-border-sm me-2"></span>
+      <span *ngIf="isReporting" class="spinner-border spinner-border-sm mr-2"></span>
       Report Damage
     </button>
   </div>

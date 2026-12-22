@@ -61,7 +61,7 @@ export const ADMIN_SETUP_ROUES: Routes = [
         children: [
             { path: 'setup', loadChildren: () => import('app-modules/org-setup/org-admin').then(m => m.OrgSetupManagerModule), data: {code: "ACCESS_TASK_MGT", title: 'Process', key: 'process', header: 'process'} },
             { path: 'process', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-process-management/index').then(m => m.ProcessManageModule), data: {code: "ACCESS_TASK_MGT", module: "PROCESS_MGT", title: 'Process', key: 'process', header: 'process'} },
-            { path: 'parties', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-party-management/index').then(m => m.PartyManageModule), data: {module: "FIN", title: 'Customers, vendors & employees', key: 'parties', header: 'Parties'} },
+            { path: 'parties', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-party-management/index').then(m => m.PartyManageModule), data: {module: "FIN", title: 'Parties', key: 'parties', header: 'Parties'} },
             { path: 'compliance', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-compliance-management/index').then(m => m.ComplianceManageModule), data: {module: "CMP", title: 'Compliance', key: 'compliance', header: 'Compliance'} },
             { path: 'org-log', loadChildren: () => import('app-modules/admin-modules/org-log-management/index').then(m => m.OrgLogModule), data: {title: 'Log', header: 'Log'} },
             // Platform staff (root users): OCR providers per country for document capture.
@@ -99,9 +99,7 @@ export const EMPLOYEE_COMMON_ROUES = [
     {
         isFLatChildren: false, key: 'Quotations',
         children:[
-            { routeTo: ['invoice/sales/quotes'], icon:"fa fa-file-o", key: "Client Quotes" },
-            { routeTo: ['invoice/sales/vendor-quotes'], icon:"fa fa-truck", key: "Vendor Quotes" },
-            { routeTo: ['invoice/sales/approvals'], icon:"fa fa-gavel", key: "Quote Approvals" }
+            { routeTo: ['invoice/sales/quotes'], icon:"fa fa-file-o", key: "Quotations" }
         ]
     },
     {
@@ -119,9 +117,7 @@ export const EMPLOYEE_COMMON_ROUES = [
     {
         isFLatChildren: false, key: 'Contact',
         children:[
-            { routeTo: ['org-emp'], icon:"fa fa-group", key: 'Employee' },// code: "EMP",
-            { routeTo: ['supplier'], icon:"fa fa-bell", key: 'Supplier' },// code: "PERM_VENDOR",
-            { routeTo: ['client'], icon:"fa fa-bell", key: 'Client' },// code: "PERM_CLIENT"
+            { routeTo: ['parties'], icon:"fa fa-group", key: 'Parties' }
         ]
     },
     /*{

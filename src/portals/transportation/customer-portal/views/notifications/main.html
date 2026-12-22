@@ -1,72 +1,84 @@
-<div class="tms-panel">
-  <div class="tms-filterbar">
-    <div class="tms-field" style="flex:1 1 240px;max-width:320px">
+<div class="d-flex flex-column flex card">
+  <div class="d-flex flex-wrap align-items-end px-3 py-3 border-bottom">
+    <div class="d-flex flex-column mr-3" style="flex:1 1 240px;max-width:320px;min-width:150px">
       <label>Search</label>
       <input class="form-control" type="text" [(ngModel)]="query" (keyup.enter)="applyFilter()" placeholder="Search notifications...">
     </div>
-    <div class="tms-chips" *ngIf="distinctTypes.length">
-      <span class="tms-chip" [class.active]="!typeFilter" (click)="typeFilter='';applyFilter()">All</span>
-      <span class="tms-chip" *ngFor="let t of distinctTypes" [class.active]="typeFilter===t" (click)="typeFilter=t;applyFilter()">{{t}}</span>
+    <div class="d-flex align-items-end flex-wrap" *ngIf="distinctTypes.length">
+      <button type="button" class="btn btn-sm mr-1 mb-1" [ngClass]="!typeFilter ? 'btn-primary' : 'btn-outline-secondary'" (click)="typeFilter='';applyFilter()">All</button>
+      <button type="button" class="btn btn-sm mr-1 mb-1" *ngFor="let t of distinctTypes" [ngClass]="typeFilter===t ? 'btn-primary' : 'btn-outline-secondary'" (click)="typeFilter=t;applyFilter()">{{t}}</button>
     </div>
-    <div class="tms-spacer"></div>
-    <button class="btn btn-sm btn-outline-secondary" (click)="populateGrid()"><i class="fa fa-refresh me-1"></i>Refresh</button>
+    <div class="flex"></div>
+    <button class="btn btn-sm btn-outline-secondary" (click)="populateGrid()"><i class="fa fa-refresh mr-1"></i>Refresh</button>
   </div>
 
-  <div class="tms-scroll">
+  <div class="flex scroll-x scroll-y">
     <div class="alert alert-danger m-3" *ngIf="error">{{ error }}</div>
-    <div class="tms-split">
-      <div class="tms-split-list">
-        <div class="tms-split-list-head">
-          <span>Notifications</span>
+    <div class="d-flex h-100">
+      <!-- List pane -->
+      <div class="card d-flex flex-column flex-shrink-0 mr-3" style="width:340px">
+        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom flex-shrink-0">
+          <span class="text-muted text-uppercase" style="font-size:11px;font-weight:600;letter-spacing:.04em">Notifications</span>
           <span class="badge bg-secondary">{{filtered.length}}</span>
         </div>
-        <div class="tms-split-list-body">
-          <div class="tms-empty" *ngIf="!loading && !filtered.length" style="padding:30px 10px">
-            <i class="fa fa-bell-o"></i><div>No notifications</div>
+        <div class="list-group flex scroll-y" style="border:0">
+          <div class="p-4 text-center text-muted" *ngIf="!loading && !filtered.length">
+            <i class="fa fa-bell-o d-block mb-2"></i>No notifications
           </div>
-          <div class="tms-row" *ngFor="let n of filtered" [class.active]="selected===n" [class.unread]="!n.isRead" (click)="select(n)">
-            <div class="tms-avatar"><i [class]="'fa ' + iconFor(n)"></i></div>
-            <div class="tms-row-main">
-              <div class="tms-row-top">
-                <span class="tms-row-title">{{n.title || n.type}}</span>
-                <span class="tms-row-time">{{n.createdAt | date:'MMM d, h:mm a'}}</span>
-              </div>
-              <div class="tms-row-preview">{{n.message}}</div>
-              <div class="tms-row-meta">
-                <span class="tms-badge-dot" *ngIf="!n.isRead"></span>
-                <span class="tms-chip-mini">{{n.type}}</span>
+          <div class="list-group-item" *ngFor="let n of filtered" [class.active]="selected===n" [class.bg-light]="selected!==n && !n.isRead" (click)="select(n)" style="cursor:pointer">
+            <div class="d-flex align-items-start">
+              <div class="d-flex align-items-center justify-content-center rounded-circle bg-primary text-white flex-shrink-0 mr-3" style="width:38px;height:38px"><i [class]="'fa ' + iconFor(n)"></i></div>
+              <div class="flex" style="min-width:0">
+                <div class="d-flex justify-content-between align-items-start">
+                  <span [class.font-weight-bold]="!n.isRead">{{n.title || n.type}}</span>
+                  <small class="text-muted text-nowrap ml-2">{{n.createdAt | date:'MMM d, h:mm a'}}</small>
+                </div>
+                <div class="text-muted" style="font-size:12.5px">{{n.message}}</div>
+                <div class="mt-1 d-flex align-items-center">
+                  <i class="fa fa-circle text-primary mr-1" style="font-size:8px" *ngIf="!n.isRead"></i>
+                  <span class="badge bg-light text-dark border">{{n.type}}</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="tms-split-detail">
+      <!-- Detail pane -->
+      <div class="card flex scroll-x scroll-y">
         <ng-container *ngIf="selected; else noSelection">
-          <div class="tms-detail-head">
+          <div class="d-flex justify-content-between align-items-start px-3 py-3 border-bottom flex-shrink-0">
             <div>
-              <h5 class="tms-detail-title"><i [class]="'fa ' + iconFor(selected) + ' me-2 text-muted'"></i>{{selected.title || selected.type}}</h5>
-              <div class="tms-detail-sub">
+              <h5 class="mb-1"><i [class]="'fa ' + iconFor(selected) + ' mr-2 text-muted'"></i>{{selected.title || selected.type}}</h5>
+              <div class="text-muted" style="font-size:12.5px">
                 {{selected.createdAt | date:'fullDate'}} · {{selected.createdAt | date:'shortTime'}}
               </div>
             </div>
-            <button class="btn btn-sm btn-outline-primary" *ngIf="!selected.isRead" (click)="markRead(selected.id)">
-              <i class="fa fa-check me-1"></i>Mark Read
-            </button>
-            <span class="badge bg-success" *ngIf="selected.isRead"><i class="fa fa-check me-1"></i>Read</span>
-          </div>
-          <div class="tms-detail-body">
-            <div class="tms-kv mb-3">
-              <div><div class="k">Type</div><div class="v">{{selected.type}}</div></div>
-              <div *ngIf="selected.readAt"><div class="k">Read At</div><div class="v">{{selected.readAt | date:'MMM d, h:mm a'}}</div></div>
+            <div>
+              <button class="btn btn-sm btn-outline-primary" *ngIf="!selected.isRead" (click)="markRead(selected.id)">
+                <i class="fa fa-check mr-1"></i>Mark Read
+              </button>
+              <span class="badge bg-success" *ngIf="selected.isRead"><i class="fa fa-check mr-1"></i>Read</span>
             </div>
-            <div class="tms-section-title">Message</div>
-            <p style="font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap">{{selected.message}}</p>
+          </div>
+          <div class="p-3">
+            <div class="row mb-3">
+              <div class="col-6">
+                <div class="text-muted text-uppercase" style="font-size:11px">Type</div>
+                <div>{{selected.type}}</div>
+              </div>
+              <div class="col-6" *ngIf="selected.readAt">
+                <div class="text-muted text-uppercase" style="font-size:11px">Read At</div>
+                <div>{{selected.readAt | date:'MMM d, h:mm a'}}</div>
+              </div>
+            </div>
+            <div class="text-muted text-uppercase mb-2" style="font-size:11px;font-weight:600;letter-spacing:.05em">Message</div>
+            <p class="mb-0" style="font-size:14px;line-height:1.7;white-space:pre-wrap">{{selected.message}}</p>
           </div>
         </ng-container>
         <ng-template #noSelection>
-          <div class="tms-split-detail-empty">
-            <i class="fa fa-inbox"></i>
+          <div class="h-100 d-flex flex-column align-items-center justify-content-center text-muted p-4">
+            <i class="fa fa-inbox fa-2x mb-2"></i>
             <div>Select a notification to read</div>
           </div>
         </ng-template>

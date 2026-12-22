@@ -1,29 +1,29 @@
-<div class="tms-panel">
-  <div class="tms-filterbar">
-    <div class="tms-field">
+<div class="d-flex flex-column flex card">
+  <div class="d-flex flex-wrap align-items-end px-3 py-3 border-bottom">
+    <div class="d-flex flex-column mr-3" style="min-width:150px">
       <label>Search</label>
       <input class="form-control" type="text" [(ngModel)]="clientGrid.query" (keyup.enter)="applyFilters()" placeholder="Search...">
     </div>
-    <div class="tms-spacer"></div>
-    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo me-1"></i>Reset</button>
-    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search me-1"></i>Apply</button>
-    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh me-1"></i>Refresh</button>
-    <button type="button" class="btn btn-primary" (click)="openCreate()"><i class="fa fa-plus me-1"></i>New</button>
+    <div class="flex"></div>
+    <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()"><i class="fa fa-undo mr-1"></i>Reset</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()"><i class="fa fa-search mr-1"></i>Apply</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="refreshGrid()"><i class="fa fa-refresh mr-1"></i>Refresh</button>
+    <button type="button" class="btn btn-primary" (click)="openCreate()"><i class="fa fa-plus mr-1"></i>New</button>
   </div>
-  <div class="tms-scroll">
-    <div *ngIf="loading" class="tms-empty"><i class="fa fa-spinner fa-spin"></i>Loading...</div>
+  <div class="flex scroll-x scroll-y">
+    <div *ngIf="loading" class="d-flex flex-column align-items-center justify-content-center p-4 text-muted"><i class="fa fa-spinner fa-spin"></i>Loading...</div>
     <div *ngIf="error && !loading" class="alert alert-danger m-3">{{ error }}</div>
-    <div *ngIf="!loading && !error" class="tms-card"><div class="card-body">
+    <div *ngIf="!loading && !error" class="p-3"><div class="p-0">
       <org-grid *ngIf="gridData?.length"
                 [data]="gridData"
                 [options]="gridOptions"
                 [isLoading]="isLoading"
                 (cb)="onRowClick($event)">
       </org-grid>
-      <div *ngIf="!gridData?.length" class="tms-empty"><i class="fa fa-inbox"></i>No records found</div>
+      <div *ngIf="!gridData?.length" class="d-flex flex-column align-items-center justify-content-center p-4 text-muted"><i class="fa fa-inbox"></i>No records found</div>
     </div></div>
   </div>
-  <div class="tms-pager">
+  <div class="flex-shrink-0 border-top px-3 py-2">
     <org-grid-pagination [count]="gridOptions.total" [perPage]="clientGrid.take" [page]="clientGrid.page" [hasTopBorder]="false"
                          (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
@@ -32,7 +32,7 @@
 <ng-template #editModal let-modal>
   <div class="modal-header">
     <h4 class="modal-title">{{ editing ? 'Edit' : 'New' }} — {{ config?.subtitle }}</h4>
-    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+    <button type="button" class="close" (click)="modal.dismiss()">&times;</button>
   </div>
   <div class="modal-body">
     <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
@@ -46,7 +46,7 @@
             </div>
             <ng-container *ngSwitchCase="'select'">
               <label class="form-label">{{ fd.label }}<span *ngIf="fd.required" class="text-danger"> *</span></label>
-              <select class="form-select" [(ngModel)]="form[fd.key]">
+              <select class="form-control" [(ngModel)]="form[fd.key]">
                 <option value="">Choose...</option>
                 <option *ngFor="let o of optionsFor(fd)" [value]="o.value">{{ o.label }}</option>
               </select>
@@ -66,12 +66,12 @@
     </div>
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline-danger me-auto" *ngIf="editing" (click)="remove(editing); modal.dismiss()" [disabled]="isDeleting">
+    <button type="button" class="btn btn-outline-danger mr-auto" *ngIf="editing" (click)="remove(editing); modal.dismiss()" [disabled]="isDeleting">
       Delete
     </button>
     <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
     <button type="button" class="btn btn-primary" (click)="submit()" [disabled]="isSaving">
-      <span *ngIf="isSaving" class="spinner-border spinner-border-sm me-2"></span>Save
+      <span *ngIf="isSaving" class="spinner-border spinner-border-sm mr-2"></span>Save
     </button>
   </div>
 </ng-template>

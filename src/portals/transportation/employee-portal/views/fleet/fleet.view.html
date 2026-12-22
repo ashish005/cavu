@@ -1,10 +1,10 @@
-<div class="tms-screen">
+<div class="d-flex flex-column flex h-100">
   <ng-template #actionTemplate>
     <div class="nav nav-pills">
 <a *ngFor="let t of tabs" class="nav-link" [routerLink]="[t.id]" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ t.label }}</a>
     </div>
   </ng-template>
-  <div class="tms-body">
+  <div class="d-flex flex-column flex p-3">
     <router-outlet></router-outlet>
   </div>
 </div>

@@ -1,5 +1,3 @@
-import {moduleGuard} from "app/global/services/orgwise/entitlement/module.guard";
-
 export const PortalCommonModuleRoutes = [
     { path: 'profile', loadChildren: () => import('app-modules/core-modules/profile').then(m => m.ProfileModule), data: { title: 'Profile', header:'Profile'} },
     { path: 'support', loadChildren: () => import('app-modules/core-modules/service-request').then(m => m.ServiceRequestModule), data: {title: 'Support', header: 'Support'} },
@@ -17,11 +15,14 @@ export const CoreCommonModuleRoutes = [
     // Older "Audit & Compliance" menu links: compliance now lives in admin (org-compliance-management).
     { path: 'compliance-report', pathMatch: 'full' as const, redirectTo: '/app/admin/compliance/report' },
 
-    // Employees, clients / customers and suppliers: the party screens on api/v1/parties (org-party-management).
-    // Gated by module (EMP / FIN / VEN); titles use the organisation's own name for the role (Patient, Student…).
-    { path: 'org-emp', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-party-management/index').then(m => m.PartyPortalModule), data: { role: 'employee', module: 'EMP', embedded: true, code: "EMP", title: 'Employees', header: 'Employees'} },
-    { path: 'client', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-party-management/index').then(m => m.PartyPortalModule), data: { role: 'customer', module: 'FIN', embedded: true, title: 'Clients', header: 'Clients'} },
-    { path: 'supplier', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-party-management/index').then(m => m.PartyPortalModule), data: { role: 'vendor', module: 'VEN', embedded: true, title: 'Suppliers', header: 'Suppliers'} },
+    // Employees, clients / customers and suppliers: one Parties screen with role tabs on api/v1/parties
+    // (org-party-management). Each tab keeps its module gate (EMP / FIN / VEN).
+    { path: 'parties', loadChildren: () => import('app-modules/admin-modules/org-party-management/index').then(m => m.PartyPortalModule), data: { embedded: true, title: 'Parties', header: 'Parties'} },
+    // Older separate menu links redirect into the merged screen.
+    { path: 'org-emp', pathMatch: 'full' as const, redirectTo: 'parties/employees' },
+    { path: 'client', pathMatch: 'full' as const, redirectTo: 'parties/customers' },
+    { path: 'supplier', pathMatch: 'full' as const, redirectTo: 'parties/vendors' },
+    { path: 'contacts', pathMatch: 'full' as const, redirectTo: 'parties' },
 
     { path: 'my-task', loadChildren: () => import('app-modules/core-modules/my-task').then(m => m.MyTaskModule), data: {code: "ACCESS_TASK_MGT", title: 'Task', header:'Task'}  },//, canActivate:[ModuleGuard]
     { path: 'conversation', loadChildren: () => import('app-modules/core-modules/conversation').then(m => m.CommunicationModule), data: { code: "ACCESS_NOTIFY_MGT"} },//, canActivate:[ModuleGuard]

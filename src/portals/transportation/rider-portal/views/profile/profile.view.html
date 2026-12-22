@@ -1,14 +1,14 @@
 <div>
-  <div class="d-flex justify-content-end gap-2 mb-3">
-    <button class="btn btn-sm btn-outline-primary" (click)="toggleEdit()" *ngIf="!isEditing">
-      <i class="fa fa-edit me-1"></i> Edit
+  <div class="d-flex justify-content-end mb-3">
+    <button class="btn btn-sm btn-outline-primary mr-2" (click)="toggleEdit()" *ngIf="!isEditing">
+      <i class="fa fa-edit mr-1"></i> Edit
     </button>
     <div class="btn-group" *ngIf="isEditing">
       <button class="btn btn-sm btn-primary" (click)="saveProfile()" [disabled]="isLoading">
-        <i class="fa fa-save me-1"></i> Save
+        <i class="fa fa-save mr-1"></i> Save
       </button>
       <button class="btn btn-sm btn-outline-secondary" (click)="toggleEdit()">
-        <i class="fa fa-times me-1"></i> Cancel
+        <i class="fa fa-times mr-1"></i> Cancel
       </button>
     </div>
   </div>
