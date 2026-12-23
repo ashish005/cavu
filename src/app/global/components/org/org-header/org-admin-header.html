@@ -1,0 +1,132 @@
+<div class="navbar navbar-expand-lg">
+  <a class="d-lg-none mx-2" data-toggle="modal" data-target="#aside" data-pjax-state="">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
+      <path d="M80 304h352v16H80zM80 248h352v16H80zM80 192h352v16H80z"></path>
+    </svg>
+  </a>
+  <org-logo></org-logo>
+  <div class="collapse navbar-collapse order-lg-1" id="navbarToggler">
+    <ul class="navbar-nav mt-2 mt-lg-0 mx-0 mx-lg-2">
+      <li class="nav-item"><a href="dashboard.7.html" class="nav-link" data-pjax-state="load">Dashboard</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
+                                       data-pjax-state="anchor-empty" aria-expanded="false">Apps</a>
+        <div class="dropdown-menu mt-2 w pt-2 mt-2 animate fadeIn"><a href="app.user.html"
+                                                                      class="dropdown-item"
+                                                                      data-pjax-state="">Users </a><a
+                href="app.message.html" class="dropdown-item" data-pjax-state="">Messages </a><a
+                href="app.inbox.html" class="dropdown-item" data-pjax-state="">Inbox </a><a
+                href="ui.calendar.html" class="dropdown-item" data-pjax-state="">Calendar</a></div>
+      </li>
+      <li>
+        <ng-template #navbarRightTemplate>
+              <ng-container *ngTemplateOutlet="orgModuleTemplate"></ng-container>
+        </ng-template>
+      </li>
+    </ul>
+  </div>
+  <ul class="nav flex-row order-lg-2">
+    <li class="nav-item">
+      <a class="btn btn-xs text-xs px-2" (click)="goBackToEmployeePortal()">Go Back to App</a>
+    </li>
+    <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
+      <span id="email">{{email}}</span>
+    </li>
+    <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
+      <a class="btn btn-xs text-xs theme text-theme" (click)="logout()"><i class="fa fa-power-off px-1"></i>Sign
+        Out</a>
+    </li>
+  </ul>
+</div>
+<ng-template #orgModuleTemplate>
+  <div class="row no-gutters px-2 pb-2">
+    <div class="col-12 px-1 text-muted text-sm b-b b-theme">Quick access options</div>
+    <div class="col dropdown-item">
+      <a (click)="routeToSetupPath('org-setup')" class="d-block text-center">
+        <i class="fa text-sm fa-institution text-muted"></i>
+        <small class="d-block _500 title">Org Setup</small>
+      </a>
+    </div>
+    <div class="col dropdown-item">
+      <a (click)="routeToModulePath('process')" class="d-block text-center">
+        <i class="fa text-sm fa fa-user-circle text-muted"></i>
+        <small class="d-block _500 title">Process Setup</small>
+      </a>
+    </div>
+    <div class="col dropdown-item">
+      <a (click)="routeToModulePath('subscription')" class="d-block text-center">
+        <i class="fa text-sm fa fa-leaf text-muted"></i>
+        <small class="d-block _500 title">Subscription Setup</small>
+      </a>
+    </div>
+  </div>
+  <div class="row no-gutters px-2 pb-2">
+    <div class="col-12 px-1 text-muted text-sm b-b b-theme">Finance & Regulation</div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('parties')" class="d-block text-center">
+        <i class="fa text-sm fa-address-book text-muted"></i>
+        <small class="d-block _500 title">Parties</small>
+      </a>
+    </div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('invoice/accounting/chart')" class="d-block text-center">
+        <i class="fa text-sm fa-institution text-muted"></i>
+        <small class="d-block _500 title">Account & Finance</small>
+      </a>
+    </div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('invoice/banking')" class="d-block text-center">
+        <i class="fa text-sm fa fa-university text-muted"></i>
+        <small class="d-block _500 title">Bank & Transaction Setup</small>
+      </a>
+    </div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('invoice/settings/tax-codes')" class="d-block text-center">
+        <i class="fa text-sm fa fa-percent text-muted"></i>
+        <small class="d-block _500 title">Tax management</small>
+      </a>
+    </div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('payroll')" class="d-block text-center">
+        <i class="fa text-sm fa fa-check-square-o text-muted"></i>
+        <small class="d-block _500 title">Payroll</small>
+      </a>
+    </div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('compliance')" class="d-block text-center">
+        <i class="fa text-sm fa fa-users text-muted"></i>
+        <small class="d-block _500 title">Compliance Setup</small>
+      </a>
+    </div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('org-team')" class="d-block text-center">
+        <i class="fa text-sm fa fa-building text-muted"></i>
+        <small class="d-block _500 title">Team</small>
+      </a>
+    </div>
+    <div class="col-4 dropdown-item">
+      <a (click)="routeToModulePath('notification')" class="d-block text-center">
+        <i class="fa text-sm fa fa-bell text-muted"></i>
+        <small class="d-block _500 title">Notification</small>
+      </a>
+    </div>
+  </div>
+  <div class="row no-gutters px-2 pb-2">
+    <div class="col-12 px-1 text-muted text-sm b-b b-theme">Reports</div>
+    <div class="col dropdown-item">
+      <a (click)="routeToModulePath('invoice/reports')" class="d-block text-center">
+        <i class="fa text-sm fa-institution text-muted"></i>
+        <small class="d-block _500 title">Voucher Reports</small>
+      </a>
+    </div>
+    <div class="col dropdown-item">
+      <a (click)="routeToModulePath('invoice/purchases/capture')" class="d-block text-center">
+        <i class="fa text-sm fa-camera text-muted"></i>
+        <small class="d-block _500 title">Scan bills & receipts</small>
+      </a>
+    </div>
+    <div class="col dropdown-item">
+    </div>
+  </div>
+</ng-template>

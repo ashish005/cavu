@@ -2,7 +2,7 @@
   <div class="sidenav modal-dialog dk white light" ui-class="dark">
 
     <!-- Quick create: voucher types grouped by accounting scope -->
-    <div class="voucher-quick-create" *ngIf="hasVouchers">
+    <div class="voucher-quick-create" *ngIf="showInvoice && hasVouchers">
       <button type="button" class="voucher-toggle" [class.open]="voucherPanelOpen" (click)="toggleVoucherPanel()">
         <i class="fa fa-plus-circle"></i>
         <span class="hidden-folded d-inline">New Voucher</span>

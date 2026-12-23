@@ -14,6 +14,7 @@ import {OrgLookup, OrgLookupService} from "./../../../services";
   imports: [ CommonModule, RouterModule ]
 })
 export class OrgAsideComponent {
+    @Input() showInvoice: boolean | string = false;
     @Input() showInbox: boolean | string = false;
     public navList: Array<any>;
     @Input() set data(val: Array<any>){

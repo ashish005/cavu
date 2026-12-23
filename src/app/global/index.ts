@@ -1,4 +1,4 @@
-import { SetupLayout } from "./layouts";
+import { AdminSetupLayout } from "./layouts";
 import { moduleGuard } from "./services/orgwise/entitlement/module.guard";
 import {Route, Routes} from "@angular/router";
 export * from "./layouts";
@@ -53,10 +53,10 @@ const LEGACY_FINANCE_REDIRECTS: Routes = [
 export const ADMIN_SETUP_ROUES: Routes = [
     {
         path: 'admin',
-        component: SetupLayout,
+        component: AdminSetupLayout,
         //canActivate:[PortalAuthGuard], canLoad: [ModuleGuard],
         children: [
-            { path: 'setup', loadChildren: () => import('app-modules/org-setup/org-admin').then(m => m.OrgSetupManagerModule), data: {code: "ACCESS_TASK_MGT", title: 'Process', key: 'process', header: 'process'} },
+            { path: 'setup', loadChildren: () => import('app-modules/admin-modules/org-setup').then(m => m.OrgSetupManagerModule), data: {code: "ACCESS_TASK_MGT", title: 'Process', key: 'process', header: 'process'} },
             { path: 'process', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-process-management/index').then(m => m.ProcessManageModule), data: {code: "ACCESS_TASK_MGT", module: "PROCESS_MGT", title: 'Process', key: 'process', header: 'process'} },
             { path: 'parties', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-party-management/index').then(m => m.PartyManageModule), data: {module: "FIN", title: 'Parties', key: 'parties', header: 'Parties'} },
             { path: 'compliance', canMatch: [moduleGuard], loadChildren: () => import('app-modules/admin-modules/org-compliance-management/index').then(m => m.ComplianceManageModule), data: {module: "CMP", title: 'Compliance', key: 'compliance', header: 'Compliance'} },

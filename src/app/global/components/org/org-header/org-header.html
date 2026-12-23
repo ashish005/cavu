@@ -5,35 +5,15 @@
         </svg>
     </a>
     <org-logo></org-logo>
-    <ng-container *ngIf="isAdminView; else employeeTemplate">
-        <ng-template [ngTemplateOutlet]="adminTemplate"></ng-template>
-    </ng-container>
-</div>
-<ng-template #adminTemplate>
-    <div class="collapse navbar-collapse order-lg-1">
-    </div>
-    <ul class="nav flex-row order-lg-2">
-        <li class="nav-item">
-            <a class="btn btn-xs text-xs px-2" (click)="goBackToEmployeePortal()">Go Back to App</a>
-        </li>
-        <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
-            <span id="email">{{email}}</span>
-        </li>
-        <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
-            <a class="btn btn-xs text-xs theme text-theme" (click)="logout()"><i class="fa fa-power-off px-1"></i>Sign Out</a>
-        </li>
-    </ul>
-</ng-template>
-<ng-template #employeeTemplate>
     <div class="collapse navbar-collapse order-lg-1" id="navbarToggler">
     </div>
     <ul class="nav flex-row order-lg-2">
         <li class="nav-item" *ngIf="appSetup?.license?.showExpiryWarning">
             <a class="btn btn-xs text-xs text-danger" [routerLink]="['/app', 'admin', 'subscription', 'payment']">
                 @if (appSetup?.license?.inGracePeriod) {
-                    License expired, renew now
+                License expired, renew now
                 } @else {
-                    Renew license: {{appSetup?.license?.validityInDays}} days left
+                Renew license: {{appSetup?.license?.validityInDays}} days left
                 }
             </a>
         </li>
@@ -135,7 +115,7 @@
             </a>
         </li>
     </ul>
-</ng-template>
+</div>
 <ng-template #educationModuleTemplate>
     <ng-template *ngTemplateOutlet="navbarRightTemplate"></ng-template>
     <li class="nav-item dropdown d-flex align-items-center px-2">

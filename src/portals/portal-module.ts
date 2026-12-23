@@ -10,8 +10,7 @@ import {
   GlobalModule,
   PreSetupLayout,
   CoreLayout,
-  ORG_SECTOR,
-  SetupLayout
+  ORG_SECTOR
 } from "@app-global";
 import {AuthService} from "@app-third-party";
 

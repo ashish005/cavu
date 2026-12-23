@@ -8,7 +8,7 @@ import {AuthService} from "@app-third-party";
   templateUrl: './templates/setup-layout.html',
     standalone: false
 })
-export class SetupLayout{
+export class AdminSetupLayout{
     public navList: Array<any> = [];
     constructor(public router: Router, public activatedRoute: ActivatedRoute, public cdref: ChangeDetectorRef){}
     ngAfterContentChecked(){ this.cdref.detectChanges(); }
