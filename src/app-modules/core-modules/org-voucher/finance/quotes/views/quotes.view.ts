@@ -110,9 +110,9 @@ export class FinanceQuotesView extends ViewExtender<QuoteRow> implements OnInit 
     /** A vendor quote (id), or the comparison of this quote's vendor quotes (null). */
     openVendorQuote(id: string | null) {
         const queryParams = id ? {vq: id} : {compare: this.quote?.id};
-        this.router.navigate(['sales/vendor-quotes'], {relativeTo: this.activatedRoute.parent, queryParams});
+        this.router.navigate(['..', 'vendor'], {relativeTo: this.activatedRoute, queryParams});
     }
 
     /** Opens the invoice made from a quote in the invoices list. */
-    openInvoice(id: string) { this.router.navigate(ROUTE_OF_KIND.Invoice.split('/'), {relativeTo: this.activatedRoute.parent, queryParams: {doc: id}}); }
+    openInvoice(id: string) { this.router.navigate(['..', '..', ...ROUTE_OF_KIND.Invoice.split('/')], {relativeTo: this.activatedRoute, queryParams: {doc: id}}); }
 }

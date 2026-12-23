@@ -109,7 +109,7 @@ export class FinanceVendorQuotesView extends ViewExtender<VendorQuoteRow> implem
     }
 
     /** A client quote (made or changed from a vendor quote) in the client quotes list. */
-    openQuote(id: string) { this.router.navigate(['sales/quotes'], {relativeTo: this.activatedRoute.parent, queryParams: {quote: id}}); }
+    openQuote(id: string) { this.router.navigate(['..', 'client'], {relativeTo: this.activatedRoute, queryParams: {quote: id}}); }
 
     // ---------- Compare ----------
 

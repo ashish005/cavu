@@ -1,4 +1,4 @@
-import {Component, NgModule, TemplateRef} from "@angular/core";
+import {ChangeDetectorRef, Component, NgModule, OnInit, TemplateRef, ViewChild} from "@angular/core";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {ActivatedRoute, Router, RouterModule, Routes} from "@angular/router";
@@ -68,10 +68,7 @@ export class FinanceShell {
     readonly nav: NavSection[] = [
         {title: 'Overview', items: [{label: 'Dashboard', icon: 'fa fa-line-chart', route: 'dashboard'}]},
         {title: 'Quotations', items: [
-            {label: 'Client quotes', icon: 'fa fa-file-o', route: 'sales/quotes'},
-            {label: 'Vendor quotes', icon: 'fa fa-truck', route: 'sales/vendor-quotes'},
-            {label: 'Awaiting my approval', icon: 'fa fa-gavel', route: 'sales/approvals'},
-            {label: 'Quote settings', icon: 'fa fa-cog', route: 'settings/quotes'}]},
+            {label: 'Quotations', icon: 'fa fa-file-o', route: 'sales/quotes'}]},
         {title: 'Sales', items: [
             {label: 'Invoices', icon: 'fa fa-file-text-o', route: ROUTE_OF_KIND.Invoice},
             {label: 'Credit notes', icon: 'fa fa-undo', route: ROUTE_OF_KIND.CreditNote},
@@ -109,15 +106,74 @@ export class FinanceShell {
             {label: 'Posting queue', icon: 'fa fa-tasks', route: 'settings/posting'}]}
     ];
 
-    constructor(private router: Router, private route: ActivatedRoute) {}
+    private activatedComponent: any = null;
 
-    onActivate(view: any) {
-        this.titleTemplate = view?.pageTitleTemplate ?? null;
-        this.actionTemplate = view?.actionTemplate ?? null;
+    constructor(private router: Router, private route: ActivatedRoute, private cdref: ChangeDetectorRef) {}
+
+    onActivate(componentRef: any) {
+        this.activatedComponent = componentRef || null;
+        this.syncTemplates();
+    }
+
+    private syncTemplates() {
+        const c = this.activatedComponent;
+        const title = c?.pageTitleTemplate || null;
+        const action = c?.actionTemplate || null;
+        if (title !== this.titleTemplate || action !== this.actionTemplate) {
+            this.titleTemplate = title;
+            this.actionTemplate = action;
+            this.cdref.detectChanges();
+        }
+    }
+
+    ngAfterContentChecked() {
+        this.syncTemplates();
     }
 
     go(path: string) { this.router.navigate(path.split('/'), {relativeTo: this.route}); }
     isActive(path: string) { return this.router.url.split('?')[0].includes(`/${path}`); }
+}
+
+/**
+ * Quotations workspace: client quotes, vendor quotes, approvals and settings as tabs. Forwards the active view's
+ * title/action templates to the finance shell's header and prepends the tab pills to the action slot.
+ */
+@Component({
+    selector: 'quotes-shell',
+    standalone: false,
+    template: `
+        <ng-template #shellActions>
+            <ng-container *ngTemplateOutlet="viewActionTemplate"></ng-container>
+            <div class="nav nav-pills ml-2">
+                <a class="nav-link" *ngFor="let t of tabs" [routerLink]="[t.path]" routerLinkActive="active">{{ t.label }}</a>
+            </div>
+        </ng-template>
+        <div class="d-flex flex-column flex" style="min-width: 0">
+            <div class="d-flex flex" style="min-height: 0">
+                <router-outlet (activate)="onActivate($event)"></router-outlet>
+            </div>
+        </div>`
+})
+export class QuotesShell implements OnInit {
+    @ViewChild('shellActions', {static: true}) shellActions: TemplateRef<any>;
+
+    pageTitleTemplate: TemplateRef<any> | null = null;
+    actionTemplate: TemplateRef<any> | null = null;
+    viewActionTemplate: TemplateRef<any> | null = null;
+
+    readonly tabs = [
+        {path: 'client', label: 'Client quotes'},
+        {path: 'vendor', label: 'Vendor quotes'},
+        {path: 'approvals', label: 'Approvals'},
+        {path: 'settings', label: 'Settings'}
+    ];
+
+    ngOnInit() { this.actionTemplate = this.shellActions; }
+
+    onActivate(view: any) {
+        this.pageTitleTemplate = view?.pageTitleTemplate ?? null;
+        this.viewActionTemplate = view?.actionTemplate ?? null;
+    }
 }
 
 /** Earlier deep links (`create/:voucherMasterType`) open the new form of that kind. */
@@ -150,9 +206,20 @@ export const FINANCE_ROUTES: Routes = [
             {path: 'products/movements', component: FinanceStockMovementsView, data: {title: 'Stock movements', header: 'Stock movements'}},
             {path: 'products/reports', component: FinanceInventoryReportsView, data: {title: 'Inventory reports', header: 'Inventory reports'}},
             {path: 'products/setup', component: FinanceInventorySetupView, data: {title: 'Products setup', header: 'Products setup'}},
-            {path: 'sales/quotes', component: FinanceQuotesView, data: {title: 'Client quotes', header: 'Client quotes'}},
-            {path: 'sales/approvals', component: FinanceQuotesView, data: {title: 'Quotes awaiting my approval', header: 'Awaiting my approval', awaitingMe: true}},
-            {path: 'sales/vendor-quotes', component: FinanceVendorQuotesView, data: {title: 'Vendor quotes', header: 'Vendor quotes'}},
+            {
+                path: 'sales/quotes', component: QuotesShell, data: {title: 'Quotations', header: 'Quotations'},
+                children: [
+                    {path: '', pathMatch: 'full', redirectTo: 'client'},
+                    {path: 'client', component: FinanceQuotesView, data: {title: 'Client quotes', header: 'Client quotes'}},
+                    {path: 'vendor', component: FinanceVendorQuotesView, data: {title: 'Vendor quotes', header: 'Vendor quotes'}},
+                    {path: 'approvals', component: FinanceQuotesView, data: {title: 'Quotes awaiting my approval', header: 'Awaiting my approval', awaitingMe: true}},
+                    {path: 'settings', component: FinanceQuoteSettingsView, data: {title: 'Quote settings', header: 'Quote settings'}}
+                ]
+            },
+            // Older deep links into the separate quote screens.
+            {path: 'sales/vendor-quotes', pathMatch: 'full', redirectTo: 'sales/quotes/vendor'},
+            {path: 'sales/approvals', pathMatch: 'full', redirectTo: 'sales/quotes/approvals'},
+            {path: 'settings/quotes', pathMatch: 'full', redirectTo: 'sales/quotes/settings'},
             {path: 'purchases/capture', component: FinanceCaptureInboxView, data: {title: 'Scan bills & receipts', header: 'Scan bills & receipts'}},
             {path: 'purchases/capture/report', component: FinanceCaptureReportView, data: {title: 'OCR comparison', header: 'OCR comparison'}},
             {path: 'purchases/capture/log', component: FinanceCaptureLogView, data: {title: 'OCR log', header: 'OCR log'}},
@@ -164,7 +231,6 @@ export const FINANCE_ROUTES: Routes = [
             {path: 'settings/tax-codes', component: FinanceTaxCodesView, data: {title: 'Tax codes', header: 'Tax codes'}},
             {path: 'settings/tax-rules', component: FinanceTaxRulesView, data: {title: 'Tax rules', header: 'Tax rules'}},
             {path: 'settings/invoicing', component: FinanceInvoicingView, data: {title: 'Invoicing', header: 'Invoicing'}},
-            {path: 'settings/quotes', component: FinanceQuoteSettingsView, data: {title: 'Quote settings', header: 'Quote settings'}},
             {path: 'settings/payment-modes', component: FinancePaymentModesView, data: {title: 'Payment modes', header: 'Payment modes'}},
             {path: 'settings/bank-rules', component: FinanceBankRulesView, data: {title: 'Bank rules', header: 'Bank rules'}},
             {path: 'settings/capture', component: FinanceCaptureSettingsView, data: {title: 'Document capture', header: 'Document capture'}},
@@ -181,7 +247,7 @@ export const FINANCE_ROUTES: Routes = [
     imports: [CommonModule, FormsModule, RouterModule.forChild(FINANCE_ROUTES), GlobalModule, AsidePanelComponent, MoneyPipe, FinanceStatusPipe, FinancePickerComponent],
     providers: [FINANCE_SERVICES, INVENTORY_SERVICES, BANKING_SERVICES, CAPTURE_SERVICES, QUOTE_SERVICES],
     declarations: [
-        FinanceShell, FinanceLegacyCreateRedirect, FinanceDashboardView, FinanceDocumentsView, FinanceDocumentEditorComponent, FinanceDocumentDetailComponent,
+        FinanceShell, QuotesShell, FinanceLegacyCreateRedirect, FinanceDashboardView, FinanceDocumentsView, FinanceDocumentEditorComponent, FinanceDocumentDetailComponent,
         FinanceChartView, FinanceReportsView, FinanceTaxCodesView, FinanceTaxRulesView, FinanceInvoicingView, FinanceDocumentTypesView, FinanceAccountingView, FinancePostingView,
         FinanceRecurringView, FinanceItemsView, FinanceStockView, FinanceStockMovementsView, FinanceStockDocumentsView, FinanceInventoryReportsView,
         FinanceInventorySetupView, FinanceMoneyAccountsView, FinanceBankStatementView, FinancePaymentModesView, FinanceBankRulesView, FinanceCaptureInboxView,
