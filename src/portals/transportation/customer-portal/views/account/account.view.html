@@ -1,6 +1,6 @@
 <div class="d-flex flex-column flex h-100">
   <ng-template #actionTemplate>
-    <div class="nav nav-pills">
+    <div class="nav-active-border b-theme bottom sec-tabs">
 <a *ngFor="let t of tabs" class="nav-link" [routerLink]="[t.id]" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ t.label }}</a>
     </div>
   </ng-template>

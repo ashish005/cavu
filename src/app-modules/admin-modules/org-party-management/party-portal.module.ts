@@ -17,7 +17,7 @@ import {moduleGuard} from "app/global/services/orgwise/entitlement/module.guard"
     standalone: false,
     template: `
         <ng-template #shellActions>
-            <div class="nav nav-pills">
+            <div class="nav-active-border b-theme bottom sec-tabs">
                 <a class="nav-link" *ngFor="let t of tabs" [routerLink]="[t.path]" routerLinkActive="active">{{ label(t.role).plural }}</a>
             </div>
             <ng-container *ngTemplateOutlet="viewActionTemplate"></ng-container>

@@ -15,7 +15,7 @@ import {ActivatedRoute, RouterModule} from "@angular/router";
     template: `
         <ng-template #shellActions>
             <ng-container *ngTemplateOutlet="viewActionTemplate"></ng-container>
-            <div class="nav nav-pills ml-2">
+            <div class="nav-active-border b-theme bottom sec-tabs ml-2">
                 <a class="nav-link" *ngFor="let t of tabs" [routerLink]="[t.path]" routerLinkActive="active">{{ t.label }}</a>
             </div>
         </ng-template>

@@ -23192,3 +23192,66 @@ pre-seed-check .preseed-continue:disabled {
 .admin-ui ::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+/* ==========================================================================
+   Section tabs — theme underline nav (nav-active-border) in header action slots.
+   The animated bottom border comes from .nav-active-border; .sec-tabs only
+   lays the links out and tints hover/active text so the underline inherits
+   the theme accent colour (border-bottom-color: inherit → currentColor).
+   ========================================================================== */
+.sec-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sec-tabs .nav-link {
+  position: relative;
+  padding: .45rem .85rem;
+  color: var(--au-text, #374151);
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sec-tabs .nav-link:hover {
+  color: var(--au-accent, var(--au-primary, #2196f3));
+}
+.sec-tabs .nav-link.active,
+.sec-tabs .nav-link.active:hover {
+  color: var(--au-accent, var(--au-primary, #2196f3));
+}
+
+/* ==========================================================================
+   Outline buttons — refined ghost/outline style across the app.
+   Neutral outline buttons get a hairline border and theme-accent hover.
+   Solid colour variants (.primary, .danger, .theme, .btn-*, …) are excluded
+   via :not() so their filled styles are fully preserved.
+   ========================================================================== */
+.btn.btn-outline:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning) {
+  border: var(--au-hairline, 1px) solid var(--au-border-strong, rgba(120, 130, 140, .3));
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--au-text, #374151);
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.btn.btn-outline.btn-xs:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning) { border-radius: 7px; }
+.btn.btn-outline:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning):hover,
+.btn.btn-outline:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning):focus,
+.btn.btn-outline:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning):focus-visible {
+  border-color: var(--au-accent, var(--au-primary, #2196f3));
+  color: var(--au-accent, var(--au-primary, #2196f3));
+  background-color: var(--au-accent-soft, rgba(33, 150, 243, .08));
+}
+.btn.btn-outline:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning):active,
+.btn.btn-outline:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning).active,
+.show > .btn.btn-outline:not(.primary):not(.b-primary):not(.accent):not(.b-accent):not(.success):not(.b-success):not(.info):not(.b-info):not(.warning):not(.b-warning):not(.warn):not(.b-warn):not(.danger):not(.b-danger):not(.theme):not(.white):not(.btn-primary):not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-info):not(.btn-warning).dropdown-toggle {
+  border-color: var(--au-accent, var(--au-primary, #2196f3));
+  color: var(--au-accent, var(--au-primary, #2196f3));
+  background-color: var(--au-accent-soft, rgba(33, 150, 243, .14));
+}
+.btn.btn-outline:disabled,
+.btn.btn-outline.disabled {
+  opacity: .55;
+  border-color: var(--au-border, rgba(120, 130, 140, .2));
+  color: var(--au-muted, #6b7280);
+  background-color: transparent;
+}
