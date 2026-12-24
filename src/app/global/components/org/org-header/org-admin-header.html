@@ -1,104 +1,148 @@
 <div class="navbar navbar-expand-lg">
-  <a class="d-lg-none mx-2" data-toggle="modal" data-target="#aside" data-pjax-state="">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
-      <path d="M80 304h352v16H80zM80 248h352v16H80zM80 192h352v16H80z"></path>
-    </svg>
-  </a>
-  <org-logo></org-logo>
-  <div class="collapse navbar-collapse order-lg-1" id="navbarToggler">
-    <ul class="navbar-nav mt-2 mt-lg-0 mx-0 mx-lg-2">
-      <li class="nav-item dropdown">
-        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" data-pjax-state="anchor-empty" aria-expanded="false">Quick Setup</a>
-        <div class="dropdown-menu mt-2 w pt-2 mt-2 animate fadeIn">
-          <div class="dropdown-header text-muted text-sm">Organisation</div>
-          <a (click)="routeToModulePath('setup')" class="dropdown-item">
-            <i class="fa text-sm fa-institution text-muted"></i>
-            <small class="d-block _500 title">Org Setup</small>
-          </a>
-          <a (click)="routeToModulePath('setup/access')" class="dropdown-item">
-            <i class="fa text-sm fa-shield text-muted"></i>
-            <small class="d-block _500 title">Org Access</small>
-          </a>
-          <a (click)="routeToModulePath('setup/integrations')" class="dropdown-item">
-            <i class="fa text-sm fa-plug text-muted"></i>
-            <small class="d-block _500 title">Org Integration</small>
-          </a>
-          <div class="dropdown-divider"></div>
-          <div class="dropdown-header text-muted text-sm">Workflow</div>
-          <a (click)="routeToModulePath('process')" class="dropdown-item">
-            <i class="fa text-sm fa-user-circle text-muted"></i>
-            <small class="d-block _500 title">Workflow Setup</small>
-          </a>
-          <div class="dropdown-divider"></div>
-          <div class="dropdown-header text-muted text-sm">Administration</div>
-          <a (click)="routeToModulePath('subscription')" class="dropdown-item">
-            <i class="fa text-sm fa-leaf text-muted"></i>
-            <small class="d-block _500 title">Subscription Setup</small>
-          </a>
-          <a (click)="routeToModulePath('compliance')" class="dropdown-item">
-            <i class="fa text-sm fa-users text-muted"></i>
-            <small class="d-block _500 title">Compliance Setup</small>
-          </a>
-          <a (click)="routeToModulePath('org-team')" class="dropdown-item">
-            <i class="fa text-sm fa-building text-muted"></i>
-            <small class="d-block _500 title">Team</small>
-          </a>
-          <a (click)="routeToModulePath('notification')" class="dropdown-item">
-            <i class="fa text-sm fa-bell text-muted"></i>
-            <small class="d-block _500 title">Notification</small>
-          </a>
-          <a (click)="routeToModulePath('payroll')" class="dropdown-item">
-            <i class="fa text-sm fa-check-square-o text-muted"></i>
-            <small class="d-block _500 title">Payroll</small>
-          </a>
-        </div>
-      </li>
-      <li class="nav-item dropdown">
-        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" data-pjax-state="anchor-empty" aria-expanded="false">Finance & Regulation</a>
-        <div class="dropdown-menu mt-2 w pt-2 mt-2 animate fadeIn">
-          <div class="dropdown-header text-muted text-sm">Parties &amp; Accounting</div>
-          <a (click)="routeToModulePath('parties')" class="dropdown-item">
-            <i class="fa text-sm fa-address-book text-muted"></i>
-            <small class="d-block _500 title">Parties</small>
-          </a>
-          <a (click)="routeToModulePath('invoice/accounting/chart')" class="dropdown-item">
-            <i class="fa text-sm fa-institution text-muted"></i>
-            <small class="d-block _500 title">Account & Finance</small>
-          </a>
-          <div class="dropdown-divider"></div>
-          <div class="dropdown-header text-muted text-sm">Banking &amp; Tax</div>
-          <a (click)="routeToModulePath('invoice/banking')" class="dropdown-item">
-            <i class="fa text-sm fa-university text-muted"></i>
-            <small class="d-block _500 title">Bank & Transaction Setup</small>
-          </a>
-          <a (click)="routeToModulePath('invoice/settings/tax-codes')" class="dropdown-item">
-            <i class="fa text-sm fa-percent text-muted"></i>
-            <small class="d-block _500 title">Tax management</small>
-          </a>
-          <div class="dropdown-divider"></div>
-          <div class="dropdown-header text-muted text-sm">Reports &amp; Tools</div>
-          <a (click)="routeToModulePath('invoice/reports')" class="dropdown-item">
-            <i class="fa text-sm fa-bar-chart text-muted"></i>
-            <small class="d-block _500 title">Voucher Reports</small>
-          </a>
-          <a (click)="routeToModulePath('invoice/purchases/capture')" class="dropdown-item">
-            <i class="fa text-sm fa-camera text-muted"></i>
-            <small class="d-block _500 title">Scan bills & receipts</small>
-          </a>
-        </div>
-      </li>
+    <a class="d-lg-none mx-2" data-toggle="modal" data-target="#aside" data-pjax-state="">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
+            <path d="M80 304h352v16H80zM80 248h352v16H80zM80 192h352v16H80z"></path>
+        </svg>
+    </a>
+    <org-logo></org-logo>
+    <div class="collapse navbar-collapse order-lg-1" id="navbarToggler">
+        <ul class="navbar-nav mt-2 mt-lg-0 mx-0 mx-lg-2">
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" data-pjax-state="anchor-empty"
+                   aria-expanded="false">Quick Setup</a>
+                <div class="dropdown-menu dropdown-menu-auto w w-xxl animate fadeIn">
+                    <div class="dropdown-header text-muted text-sm">Organisation</div>
+                    <div class="row no-gutters">
+                        <div class="col">
+                            <a (click)="routeToModulePath('setup')" class="d-block text-center">
+                                <i class="fa text-sm fa-institution text-muted"></i>
+                                <small class="d-block _500 title">Setup</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('setup/access')" class="d-block text-center">
+                                <i class="fa text-sm fa-shield text-muted"></i>
+                                <small class="d-block _500 title">Access</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('setup/integrations')" class="d-block text-center">
+                                <i class="fa text-sm fa-plug text-muted"></i>
+                                <small class="d-block _500 title">Integration</small>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-header text-muted text-sm">Workflow</div>
+                    <div class="row no-gutters">
+                        <div class="col">
+                            <a (click)="routeToModulePath('process')" class="d-block text-center">
+                                <i class="fa text-sm fa-user-circle text-muted"></i>
+                                <small class="d-block _500 title">Workflow Setup</small>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-header text-muted text-sm">Administration</div>
+                    <div class="row no-gutters">
+                        <div class="col">
+                            <a (click)="routeToModulePath('subscription')" class="d-block text-center">
+                                <i class="fa text-sm fa-leaf text-muted"></i>
+                                <small class="d-block _500 title">Subscription</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('compliance')" class="d-block text-center">
+                                <i class="fa text-sm fa-users text-muted"></i>
+                                <small class="d-block _500 title">Compliance</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('org-team')" class="d-block text-center">
+                                <i class="fa text-sm fa-building text-muted"></i>
+                                <small class="d-block _500 title">Team</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('notification')" class="d-block text-center">
+                                <i class="fa text-sm fa-bell text-muted"></i>
+                                <small class="d-block _500 title">Notification</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('payroll')" class="d-block text-center">
+                                <i class="fa text-sm fa-check-square-o text-muted"></i>
+                                <small class="d-block _500 title">Payroll</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" data-pjax-state="anchor-empty"
+                   aria-expanded="false">Finance & Regulation</a>
+                <div class="dropdown-menu dropdown-menu-auto w w-xxl animate fadeIn">
+                    <div class="dropdown-header text-muted text-sm">Parties &amp; Accounting</div>
+                    <div class="row no-gutters b-b">
+                        <div class="col">
+                            <a (click)="routeToModulePath('parties')" class="d-block text-center">
+                                <i class="fa text-sm fa-address-book text-muted"></i>
+                                <small class="d-block _500 title">Parties</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('invoice/accounting/chart')" class="d-block text-center">
+                                <i class="fa text-sm fa-institution text-muted"></i>
+                                <small class="d-block _500 title">Account & Finance</small>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-header text-muted text-sm">Banking &amp; Tax</div>
+                    <div class="row no-gutters b-b">
+                        <div class="col">
+                            <a (click)="routeToModulePath('invoice/banking')" class="d-block text-center">
+                                <i class="fa text-sm fa-university text-muted"></i>
+                                <small class="d-block _500 title">Bank & Transaction Setup</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('invoice/settings/tax-codes')" class="d-block text-center">
+                                <i class="fa text-sm fa-percent text-muted"></i>
+                                <small class="d-block _500 title">Tax management</small>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-header text-muted text-sm">Reports &amp; Tools</div>
+                    <div class="row no-gutters b-b">
+                        <div class="col">
+                            <a (click)="routeToModulePath('invoice/reports')" class="d-block text-center">
+                                <i class="fa text-sm fa-bar-chart text-muted"></i>
+                                <small class="d-block _500 title">Voucher Reports</small>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a (click)="routeToModulePath('invoice/purchases/capture')" class="d-block text-center">
+                                <i class="fa text-sm fa-camera text-muted"></i>
+                                <small class="d-block _500 title">Scan bills & receipts</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <ul class="nav flex-row order-lg-2">
+        <li class="nav-item">
+            <a class="btn btn-xs text-xs px-2" (click)="goBackToEmployeePortal()">Go Back to App</a>
+        </li>
+        <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
+            <span id="email">{{email}}</span>
+        </li>
+        <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
+            <a class="btn btn-xs text-xs theme text-theme" (click)="logout()"><i class="fa fa-power-off px-1"></i>Sign
+                Out</a>
+        </li>
     </ul>
-  </div>
-  <ul class="nav flex-row order-lg-2">
-    <li class="nav-item">
-      <a class="btn btn-xs text-xs px-2" (click)="goBackToEmployeePortal()">Go Back to App</a>
-    </li>
-    <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
-      <span id="email">{{email}}</span>
-    </li>
-    <li class="nav-item align-items-center px-2 b-r b-l" *ngIf="isAuthenticated$ | async">
-      <a class="btn btn-xs text-xs theme text-theme" (click)="logout()"><i class="fa fa-power-off px-1"></i>Sign
-        Out</a>
-    </li>
-  </ul>
 </div>
