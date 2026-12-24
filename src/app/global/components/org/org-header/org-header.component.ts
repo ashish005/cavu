@@ -72,7 +72,6 @@ export class OrgHeaderComponent extends OrgHeaderCommonComponent implements OnIn
     routeToPath = (path) => this.router.navigate([path], {relativeTo: this.activatedRoute.parent});
 
   routeToUrl=(path)=> this.router.navigate([path], {relativeTo: this.activatedRoute});
-  routeToSetupPath = (path) => this.router.navigate(['admin', 'setup', path], {relativeTo: this.activatedRoute.parent});
   routeToModulePath = (path: string) => this.router.navigate(['app', 'admin', ...path.split('/')], {relativeTo: this.activatedRoute.root});
 
   showBellPopup = () => this.support.open('bell');
@@ -114,6 +113,5 @@ export class OrgAdminHeaderComponent extends OrgHeaderCommonComponent implements
   ngOnInit() {}
   goBackToEmployeePortal = () => this.router.navigate(['/'], {relativeTo: this.activatedRoute.root});
 
-  routeToSetupPath = (path) => this.router.navigate(['admin', 'setup', path], {relativeTo: this.activatedRoute.parent});
   routeToModulePath = (path: string) => this.router.navigate(['app', 'admin', ...path.split('/')], {relativeTo: this.activatedRoute.root});
 }

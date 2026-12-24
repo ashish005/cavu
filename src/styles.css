@@ -23072,3 +23072,123 @@ pre-seed-check .preseed-continue:disabled {
   pre-seed-check .preseed-header { flex-direction: column; }
   pre-seed-check .preseed-footer { flex-direction: column; align-items: stretch; }
 }
+
+/* ==========================================================================
+   Admin chrome polish — scoped to /app/admin via .admin-ui (setup-layout).
+   Token-driven so it follows the active theme (light/dark + accent palettes).
+   ========================================================================== */
+
+/* --- Sidebar: breathing room, quieter headers, refined items --- */
+.admin-ui .sidenav .scroll {
+  padding-top: .35rem;
+}
+.admin-ui .sidenav .nav.bg {
+  margin-bottom: .35rem;
+}
+.admin-ui .sidenav .nav.bg + .nav.bg {
+  margin-top: .9rem;
+  padding-top: .9rem;
+  border-top: var(--au-hairline, 1px) solid var(--au-sidebar-hover, rgba(255, 255, 255, .06));
+}
+.admin-ui .sidenav .nav-header {
+  padding: .4rem .75rem .55rem;
+}
+.admin-ui .sidenav .nav-header > span {
+  font-size: .64rem;
+  letter-spacing: .09em;
+}
+.admin-ui .sidenav .nav-item > a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .83rem;
+}
+.admin-ui .sidenav .nav-item > a .nav-icon {
+  float: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: 0;
+  border-radius: 7px;
+  font-size: .8rem;
+  background: var(--au-sidebar-hover, rgba(255, 255, 255, .05));
+  opacity: .85;
+  transition: background-color .15s ease, opacity .15s ease;
+}
+.admin-ui .sidenav .nav-item > a .nav-text {
+  padding: 0;
+  line-height: 1.2;
+}
+.admin-ui .sidenav .nav-item > a:hover .nav-icon,
+.admin-ui .sidenav .nav-item.active > a .nav-icon {
+  opacity: 1;
+  background: rgba(255, 255, 255, .12);
+}
+.admin-ui .sidenav .nav-item.active > a .nav-icon i {
+  color: #fff;
+}
+
+/* --- Module header (title + actions) --- */
+.admin-ui #content > .navbar {
+  min-height: 3rem;
+  padding: .45rem 1.5rem;
+}
+.admin-ui #content > .navbar h6 {
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--au-text-strong, var(--st-text, #1e293b));
+}
+.admin-ui #content > .navbar small {
+  font-size: .72rem;
+}
+.admin-ui #content > .navbar .nav-pills .nav-link {
+  font-size: .78rem;
+  padding: .3rem .8rem;
+}
+
+/* --- Breadcrumb strip: quieter, tighter --- */
+.admin-ui .app-content > div:has(> app-breadcrumb) {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  padding-top: .15rem !important;
+  padding-bottom: .35rem !important;
+}
+.admin-ui .breadcrumb {
+  margin-bottom: 0;
+  font-size: .75rem;
+  background: transparent;
+  padding: 0;
+}
+.admin-ui .breadcrumb li,
+.admin-ui .breadcrumb li a {
+  color: var(--au-muted, var(--st-muted, #64748b));
+}
+.admin-ui .breadcrumb li a:hover {
+  color: var(--au-primary, var(--st-primary, #4f46e5));
+}
+.admin-ui .breadcrumb > li + li::before {
+  color: var(--au-muted, var(--st-muted, #64748b));
+  opacity: .5;
+}
+
+/* --- Content: comfortable, consistent padding --- */
+.admin-ui .content-main {
+  padding-bottom: 1.5rem;
+}
+
+/* --- Slim, theme-aware scrollbars inside admin screens --- */
+.admin-ui ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.admin-ui ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, .28);
+  border-radius: 8px;
+}
+.admin-ui ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, .45);
+}
+.admin-ui ::-webkit-scrollbar-track,
+.admin-ui ::-webkit-scrollbar-corner {
+  background: transparent;
+}

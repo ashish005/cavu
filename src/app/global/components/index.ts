@@ -11,6 +11,8 @@ export {DualListfilterButtonsDomain} from "./dual-listbox/basic-list.domain";
 
 export {LoaderComponent} from "./loader/loader.component";
 
+export {SectionTabsShell} from "./section-tabs/section-tabs.component";
+
 export {OrgDashboardComponent, OrgPortletComponent, OrgDashboardService} from "./org-dashboard/org-dashboard.component";
 
 export {SupportCenterComponent} from "./support-center/support-center.component";
