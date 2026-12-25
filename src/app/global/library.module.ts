@@ -27,6 +27,7 @@ import {GLOBAL_DIRECTIVES} from "./directives";
 import {GLOBAL_COMPONENTS} from "./components/shared_components";
 import {SharedService} from "./shared.service";
 import {TranslateModule} from "@ngx-translate/core";
+import {OfflineBannerComponent} from "./modules/offline/offline-banner.component";
 import {DEPENDENT_COMPONENTS, DEPENDENT_MODULES} from "./modules";
 import {CoreProcessFactory} from "./pluginFactory";
 import {CdkTableModule} from "@angular/cdk/table";
@@ -67,6 +68,7 @@ function getBaseUrl() { return document.getElementsByTagName('base')[0].href; }
         CommonModule, RouterModule,
         FormsModule, ReactiveFormsModule,
         TranslateModule, COMMON_MODULE, FileUploadManagerModule,
+        OfflineBannerComponent,
         // NgSelectModule,
         NgbModule, NgbPopoverModule, NgbTooltipModule, //NgbCarouselModule, NgbModalModule, NgChartsModule,
         //ScrollingModule,
@@ -93,7 +95,7 @@ function getBaseUrl() { return document.getElementsByTagName('base')[0].href; }
         // AngularEditorModule,
         ToastaModule,
       GLOBAL_COMPONENTS, GLOBAL_DIRECTIVES, GLOBAL_PIPES, DEPENDENT_COMPONENTS,
-      DEPENDENT_MODULES, FileUploadManagerModule
+      DEPENDENT_MODULES, FileUploadManagerModule, OfflineBannerComponent
     ]
 })
 export class GlobalModule {}

@@ -1,7 +1,8 @@
 import {Component} from "@angular/core";
 import {RouterModule} from "@angular/router";
-import {CoreLayout, AdminSetupLayout} from "./setup.layout";
+import {AdminSetupLayout} from "./setup.layout";
 import {PreSetupLayout} from "./pre-setup.layout";
+import {CoreLayout} from "./core-setup.layout";
 
 @Component({
     template: `<router-outlet></router-outlet>`,
@@ -21,7 +22,8 @@ export class AdminLogLayout {
     ];
 }
 
-export { CoreLayout, AdminSetupLayout} from "./setup.layout";
+export { AdminSetupLayout} from "./setup.layout";
+export {CoreLayout} from "./core-setup.layout";
 export {PreSetupLayout} from "./pre-setup.layout";
 
 export const ADMIN_LAYOUTS = [

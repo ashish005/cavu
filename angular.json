@@ -30,7 +30,11 @@
               "src/favicon.ico",
               "src/assets",
               "src/silent-refresh.html",
-              { "glob": "web.config", "input": "src", "output": "/" }
+              {
+                "glob": "web.config",
+                "input": "src",
+                "output": "/"
+              }
             ],
             "styles": [
               "src/styles.css",
@@ -43,7 +47,8 @@
               "src/assets/js/app.min.js",
               "src/assets/js/alertify.js"
             ],
-            "browser": "src/main.ts"
+            "browser": "src/main.ts",
+            "serviceWorker": "ngsw-config.json"
           },
           "configurations": {
             "production": {
