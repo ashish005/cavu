@@ -7,7 +7,9 @@ import {CUSTOMER_Routes} from "./customer-portal.routing";
 import {DashboardView} from "./views/dashboard/main";
 import {ProfileView} from "./views/profile/main";
 import {BookingsView} from "./views/bookings/main";
+import {BookRideCeComponent} from "./views/bookings/components/book-ride-ce.component";
 import {DocumentsView} from "./views/documents/main";
+import {UploadDocumentCeComponent} from "./views/documents/components/upload-document-ce.component";
 import {NotificationsView} from "./views/notifications/main";
 import {CatalogView} from "./views/catalog/main";
 import {HubsView} from "./views/hubs/main";
@@ -17,6 +19,7 @@ import {CustomerTripsView} from "./views/trips/trips.view";
 import {AgreementsView} from "./views/agreements/agreements.view";
 import {PaymentsView} from "./views/payments/payments.view";
 import {DamagesView} from "./views/damages/damages.view";
+import {ReportDamageCeComponent} from "./views/damages/components/report-damage-ce.component";
 import {ActivityView} from "./views/activity/activity.view";
 import {GlobalModule} from "@app-global";
 
@@ -33,6 +36,9 @@ import {GlobalModule} from "@app-global";
     ProfileView,
     BookingsView,
     DocumentsView,
+    ReportDamageCeComponent,
+    BookRideCeComponent,
+    UploadDocumentCeComponent,
     NotificationsView,
     CatalogView,
     HubsView,

@@ -321,7 +321,7 @@ hr, .b-t, .b-b, .b-a, .b-l, .b-r { border-color: var(--au-border) !important; }
 
 /* ---------- Plain chrome: flat dark header & sidebar ----------
    No gradients on the chrome; elegant hairlines only. */
-header.app-header, header.app-header.theme, header.org-header {
+header.app-header, header.app-header.theme {
   border-bottom: var(--au-hairline) solid rgba(255, 255, 255, .09) !important;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, var(--au-shadow-sm) !important;
 }

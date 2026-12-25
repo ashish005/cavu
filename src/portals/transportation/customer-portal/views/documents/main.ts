@@ -1,10 +1,10 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender, ClientGrid} from "@app-global";
+import {ViewExtender, ClientGrid, SharedService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
 import {CoreResponse} from "@app-global";
 import {Document} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {UploadDocumentCeComponent} from "./components/upload-document-ce.component";
 
 @Component({
   selector: 'app-customer-documents',
@@ -13,19 +13,14 @@ import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
   providers: [CustomerService]
 })
 export class DocumentsView extends ViewExtender<Document> implements OnInit {
-  @ViewChild('uploadDocumentModal') uploadDocumentModal: TemplateRef<any>;
   loading = false;
   error: string | null = null;
-  documentTypes: any[] = [];
-  uploadForm: any = {};
-  isUploading = false;
-  uploadError: string = '';
 
   clientGrid = new ClientGrid();
 
   constructor(public override activatedRoute: ActivatedRoute,
               public override service: CustomerService,
-              private modalService: NgbModal) {
+              public sharedService: SharedService) {
     super(activatedRoute, service);
     this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
     this.gridOptions.columnDefs = [
@@ -46,7 +41,6 @@ export class DocumentsView extends ViewExtender<Document> implements OnInit {
 
   ngOnInit() {
     this.populateGrid();
-    this.loadDocumentTypes();
   }
 
     applyClientView() {
@@ -85,54 +79,10 @@ export class DocumentsView extends ViewExtender<Document> implements OnInit {
     });
   }
 
-  loadDocumentTypes() {
-    this.service.getDocumentTypes().subscribe({
-      next: (resp: CoreResponse<any[]>) => {
-        this.documentTypes = resp.entities || [];
-      },
-      error: () => { this.documentTypes = []; }
-    });
-  }
-
   uploadDocument() {
-    this.uploadForm = {
-      documentTypeId: '',
-      documentNumber: '',
-      frontPhoto: '',
-      backPhoto: '',
-      expiresAt: '',
-      fieldValues: ''
-    };
-    this.uploadError = '';
-    this.modalService.open(this.uploadDocumentModal, { size: 'lg', centered: true });
-  }
-
-  submitUpload() {
-    if (!this.uploadForm.documentTypeId || !this.uploadForm.documentNumber) {
-      this.uploadError = 'Document type and number are required';
-      return;
-    }
-
-    this.isUploading = true;
-    this.uploadError = '';
-
-    this.service.uploadDocument({
-      documentTypeId: Number(this.uploadForm.documentTypeId),
-      documentNumber: this.uploadForm.documentNumber,
-      frontPhoto: this.uploadForm.frontPhoto || null,
-      backPhoto: this.uploadForm.backPhoto || null,
-      expiresAt: this.uploadForm.expiresAt ? this.uploadForm.expiresAt : null,
-      fieldValues: this.uploadForm.fieldValues || null
-    }).subscribe({
-      next: () => {
-        this.modalService.dismissAll();
-        this.populateGrid();
-        this.isUploading = false;
-      },
-      error: (err) => {
-        this.uploadError = err?.error?.message || err?.error?.title || 'Upload failed';
-        this.isUploading = false;
-      }
-    });
+    const popup = { header: { text: 'Upload Document', desc: '' }, aside: ASIDE_CLASS.RIGHT, size: ASIDE_SIZE.W_50 };
+    this.sharedService.showCustomPopup(UploadDocumentCeComponent, popup, {}).then(
+      () => { this.sharedService.destroy(); this.populateGrid(); },
+      () => { this.sharedService.destroy(); });
   }
 }

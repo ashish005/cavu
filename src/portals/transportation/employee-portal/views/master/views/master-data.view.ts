@@ -1,12 +1,12 @@
-import {Component, Directive, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, Directive, OnInit, inject} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender, TmsResourceService} from "@app-global";
+import {ViewExtender, TmsResourceService, SharedService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
 import {
     MasterDataService, ServiceLocationService, RentalPlanService,
     RentalVehicleModelService, RideBookingTypeService
 } from "../services/master-data.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ClientGrid} from "@app-global";
+import {MasterDataCeComponent} from "../components/master-data-ce.component";
 
 export interface MasterColumn {
     headerName: string;
@@ -42,23 +42,16 @@ const ENUM_LABEL = (v: any) =>
 export abstract class MasterDataViewBase extends ViewExtender<any> implements OnInit {
     abstract config: MasterConfig;
 
-    @ViewChild('editModal') editModal!: TemplateRef<any>;
+    protected sharedService = inject(SharedService);
 
     loading = false;
     error: string | null = null;
-    actionError = '';
-    isSaving = false;
-    isDeleting = false;
-
-    editing: any = null;
-    form: any = {};
     vehicleModels: any[] = [];
     clientGrid!: ClientGrid;
 
     constructor(
         public override activatedRoute: ActivatedRoute,
-        public override service: MasterDataService,
-        protected modalService: NgbModal
+        public override service: MasterDataService
     ) {
         super(activatedRoute, service);
         this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
@@ -93,14 +86,6 @@ export abstract class MasterDataViewBase extends ViewExtender<any> implements On
         return this.vehicleModels.find(m => m.id === id)?.name || id;
     }
 
-    optionsFor(fd: MasterField) {
-        if (fd.options) return fd.options;
-        if (fd.lookup === 'vehicleModels') {
-            return this.vehicleModels.map(m => ({ value: String(m.id), label: m.name || `Model ${m.id}` }));
-        }
-        return [];
-    }
-
     applyClientView() {
         const v = this.clientGrid.view();
         this.gridData = v.rows;
@@ -131,84 +116,25 @@ export abstract class MasterDataViewBase extends ViewExtender<any> implements On
     override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
     openCreate() {
-        this.editing = null;
-        this.form = this.blankForm();
-        this.actionError = '';
-        this.modalService.open(this.editModal, { size: 'lg', centered: true });
+        this.showEdit(null);
     }
 
     onRowClick(row: any) {
-        this.editing = row;
-        this.form = this.toForm(row);
-        this.actionError = '';
-        this.modalService.open(this.editModal, { size: 'lg', centered: true });
+        this.showEdit(row);
     }
 
-    private blankForm(): any {
-        const f: any = {};
-        this.config.fields.forEach(fd => f[fd.key] = fd.type === 'checkbox' ? !!fd.defaultChecked : '');
-        return f;
-    }
-
-    private toForm(row: any): any {
-        const f = this.blankForm();
-        this.config.fields.forEach(fd => {
-            const v = row?.[fd.key];
-            if (v === null || v === undefined) return;
-            if (fd.type === 'checkbox') f[fd.key] = !!v;
-            else if (fd.type === 'date' && v) f[fd.key] = String(v).slice(0, 10);
-            else if (fd.numeric) f[fd.key] = String(v);
-            else f[fd.key] = v;
-        });
-        return f;
-    }
-
-    private buildPayload(): any | null {
-        const payload: any = {};
-        for (const fd of this.config.fields) {
-            let v = this.form[fd.key];
-            if (v === '' || v === null || v === undefined) {
-                if (fd.required) { this.actionError = `${fd.label} is required`; return null; }
-                continue;
-            }
-            if (fd.type === 'number' || (fd.type === 'select' && fd.numeric)) v = Number(v);
-            if (fd.type === 'checkbox') v = !!v;
-            payload[fd.key] = v;
-        }
-        return payload;
-    }
-
-    submit() {
-        const payload = this.buildPayload();
-        if (!payload) return;
-        this.isSaving = true;
-        this.actionError = '';
-        const obs = this.editing
-            ? this.service.updateRecord(this.editing.id, payload)
-            : this.service.createRecord(payload);
-        obs.subscribe({
-            next: () => {
-                this.modalService.dismissAll();
-                this.isSaving = false;
-                this.populateGrid();
-            },
-            error: (err) => {
-                this.actionError = err?.error?.message || err?.error?.title || 'Save failed';
-                this.isSaving = false;
-            }
-        });
-    }
-
-    remove(row: any) {
-        if (!confirm(`Delete "${row?.name || row?.code || row?.id}"?`)) return;
-        this.isDeleting = true;
-        this.service.deleteRecord(row.id).subscribe({
-            next: () => { this.isDeleting = false; this.populateGrid(); },
-            error: (err) => {
-                this.actionError = err?.error?.message || 'Delete failed';
-                this.isDeleting = false;
-            }
-        });
+    showEdit(editing: any) {
+        const popup = {
+            header: { text: `${editing ? 'Edit' : 'New'} — ${this.config?.subtitle || ''}`, desc: '' },
+            aside: ASIDE_CLASS.RIGHT, size: ASIDE_SIZE.W_75
+        };
+        const inputData: any = {
+            config: this.config, data: editing,
+            service: this.service, vehicleModels: this.vehicleModels
+        };
+        this.sharedService.showCustomPopup(MasterDataCeComponent, popup, inputData).then(
+            () => { this.sharedService.destroy(); this.populateGrid(); },
+            () => { this.sharedService.destroy(); });
     }
 }
 
@@ -250,9 +176,8 @@ export class ServiceLocationView extends MasterDataViewBase {
 
     constructor(
         public override activatedRoute: ActivatedRoute,
-        public override service: ServiceLocationService,
-        modalService: NgbModal
-    ) { super(activatedRoute, service, modalService); }
+        public override service: ServiceLocationService
+    ) { super(activatedRoute, service); }
 }
 
 @Component({
@@ -295,9 +220,8 @@ export class RentalPlanView extends MasterDataViewBase {
 
     constructor(
         public override activatedRoute: ActivatedRoute,
-        public override service: RentalPlanService,
-        modalService: NgbModal
-    ) { super(activatedRoute, service, modalService); }
+        public override service: RentalPlanService
+    ) { super(activatedRoute, service); }
 }
 
 @Component({
@@ -339,9 +263,8 @@ export class RentalVehicleModelView extends MasterDataViewBase {
 
     constructor(
         public override activatedRoute: ActivatedRoute,
-        public override service: RentalVehicleModelService,
-        modalService: NgbModal
-    ) { super(activatedRoute, service, modalService); }
+        public override service: RentalVehicleModelService
+    ) { super(activatedRoute, service); }
 }
 
 @Component({
@@ -366,7 +289,6 @@ export class RideBookingTypeView extends MasterDataViewBase {
 
     constructor(
         public override activatedRoute: ActivatedRoute,
-        public override service: RideBookingTypeService,
-        modalService: NgbModal
-    ) { super(activatedRoute, service, modalService); }
+        public override service: RideBookingTypeService
+    ) { super(activatedRoute, service); }
 }

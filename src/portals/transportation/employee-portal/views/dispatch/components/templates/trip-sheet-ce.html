@@ -1,0 +1,129 @@
+<div class="p-3" *ngIf="view === 'detail'">
+  <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
+
+  <div class="row mb-3 small">
+    <div class="col-md-3"><strong>Driver:</strong> {{ sheet?.driver?.fullName || sheet?.driverId }}</div>
+    <div class="col-md-3"><strong>Vehicle:</strong> {{ sheet?.vehicle?.vehicleNo || sheet?.vehicleId }}</div>
+    <div class="col-md-3"><strong>From:</strong> {{ sheet?.fromDate | date:'medium' }}</div>
+    <div class="col-md-3"><strong>Till:</strong> {{ sheet?.tillDate ? (sheet?.tillDate | date:'medium') : '—' }}</div>
+    <div class="col-md-3"><strong>Distance:</strong> {{ sheet?.travelDistance }} km</div>
+    <div class="col-md-3"><strong>Charges:</strong> {{ sheet?.travelCharges }}</div>
+    <div class="col-md-3"><strong>Lines:</strong> {{ sheet?.lines?.length || 0 }}</div>
+    <div class="col-md-3"><strong>Pending Approval:</strong> {{ pendingLines(sheet).length }}</div>
+  </div>
+
+  <table class="table table-sm" *ngIf="sheet?.lines?.length">
+    <thead>
+      <tr><th>Head</th><th>Measurement</th><th>Amount</th><th>Status</th><th class="text-end">Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let l of sheet.lines">
+        <td>{{ l.tripSheetLineHead?.name || ('Head ' + l.tripSheetLineHeadId) }}</td>
+        <td>{{ l.measurementValue }}</td>
+        <td>{{ l.amount }}</td>
+        <td>{{ l.approvalStatus || 'Pending' }}</td>
+        <td class="text-end">
+          <ng-container *ngIf="l.approvalStatus !== 'Approved'">
+            <button class="btn btn-sm btn-success mr-1" (click)="lineAction(l, true)" [disabled]="isSaving">Approve</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="lineAction(l, false)" [disabled]="isSaving">Reject</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!sheet?.lines?.length" class="text-muted p-3 text-center">No lines yet — complete the trip to add receipts.</div>
+</div>
+
+<div class="p-3" *ngIf="view === 'start'">
+  <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
+  <div class="alert alert-info">Provide a booking ID (driver/vehicle resolved from the active assignment) or pick driver + vehicle directly.</div>
+
+  <div class="mb-3">
+    <label class="form-label">Booking ID (optional)</label>
+    <input type="number" class="form-control" [(ngModel)]="startForm.bookingId">
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Driver</label>
+      <select class="form-control" [(ngModel)]="startForm.driverId">
+        <option value="">—</option>
+        <option *ngFor="let d of drivers" [value]="d.id">{{ d.fullName || d.name }}</option>
+      </select>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Vehicle</label>
+      <select class="form-control" [(ngModel)]="startForm.vehicleId">
+        <option value="">—</option>
+        <option *ngFor="let v of vehicles" [value]="v.id">{{ v.vehicleNo }}</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Operator ID (optional)</label>
+      <input type="number" class="form-control" [(ngModel)]="startForm.operatorId">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">From Meter (km) <span class="text-danger">*</span></label>
+      <input type="number" class="form-control" [(ngModel)]="startForm.fromMeterReading" required>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Start Date <span class="text-danger">*</span></label>
+    <input type="datetime-local" class="form-control" [(ngModel)]="startForm.fromDate" required>
+  </div>
+</div>
+
+<div class="p-3" *ngIf="view === 'complete'">
+  <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Till Meter (km) <span class="text-danger">*</span></label>
+      <input type="number" class="form-control" [(ngModel)]="completeForm.tillMeterReading" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Till Date <span class="text-danger">*</span></label>
+      <input type="datetime-local" class="form-control" [(ngModel)]="completeForm.tillDate" required>
+    </div>
+  </div>
+
+  <h6>Receipt Lines</h6>
+  <div class="row mb-2" *ngFor="let l of completeForm.lines; let i = index">
+    <div class="col-md-5">
+      <select class="form-control form-control-sm" [(ngModel)]="l.tripSheetLineHeadId">
+        <option value="">Line head...</option>
+        <option *ngFor="let h of lineHeads" [value]="h.id">{{ h.name }}</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <input type="number" class="form-control form-control-sm" [(ngModel)]="l.amount" placeholder="Amount">
+    </div>
+    <div class="col-md-3">
+      <input type="number" class="form-control form-control-sm" [(ngModel)]="l.measurementValue" placeholder="Qty">
+    </div>
+    <div class="col-md-1">
+      <button class="btn btn-sm btn-outline-danger" (click)="removeLine(i)"><i class="fa fa-times"></i></button>
+    </div>
+  </div>
+  <button class="btn btn-sm btn-outline-primary" (click)="addLine()"><i class="fa fa-plus mr-1"></i>Add line</button>
+</div>
+
+<ng-template #footerTemplate>
+  <div class="d-flex justify-content-end" *ngIf="view === 'detail'">
+    <button type="button" class="btn btn-secondary mr-2" (click)="close()">Close</button>
+    <button type="button" class="btn btn-primary" *ngIf="!sheet?.tillDate" (click)="openComplete()">Complete Trip</button>
+  </div>
+  <div class="d-flex justify-content-end" *ngIf="view === 'start'">
+    <button type="button" class="btn btn-secondary mr-2" (click)="close()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="submitStart()" [disabled]="isSaving">
+      <span *ngIf="isSaving" class="spinner-border spinner-border-sm mr-2"></span>Start
+    </button>
+  </div>
+  <div class="d-flex justify-content-end" *ngIf="view === 'complete'">
+    <button type="button" class="btn btn-secondary mr-2" (click)="view = 'detail'">Back</button>
+    <button type="button" class="btn btn-primary" (click)="submitComplete()" [disabled]="isSaving">
+      <span *ngIf="isSaving" class="spinner-border spinner-border-sm mr-2"></span>Complete
+    </button>
+  </div>
+</ng-template>

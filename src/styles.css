@@ -22133,30 +22133,25 @@ appearance-editor .ap-toggle.on { background: var(--ap-accent, #2196f3); } appea
    The header bar is always a dark themed gradient, so its controls use a
    consistent "ghost" treatment under every colour style.
    ========================================================================== */
-header.app-header,
-header.org-header {
+header.app-header {
   min-height: 30px;
 }
-header.app-header > .navbar,
-header.org-header .navbar {
+header.app-header > .navbar {
   min-height: 30px;
   padding: .3rem 1.25rem;
   gap: .15rem;
 }
-header.app-header .nav,
-header.org-header .nav {
+header.app-header .nav {
   align-items: center;
   gap: .1rem;
 }
-header.app-header .nav-item,
-header.org-header .nav-item {
+header.app-header .nav-item {
   display: flex;
   align-items: center;
 }
 
 /* Ghost buttons: translucent white on the dark header, for every theme. */
-header.app-header .btn,
-header.org-header .btn {
+header.app-header .btn {
   background: transparent;
   background-color: transparent;
   color: inherit;
@@ -22164,15 +22159,12 @@ header.org-header .btn {
   box-shadow: none;
 }
 header.app-header .btn:hover,
-header.app-header .btn:focus,
-header.org-header .btn:hover,
-header.org-header .btn:focus {
+header.app-header .btn:focus {
   background: rgba(255, 255, 255, .14) !important;
   background-color: rgba(255, 255, 255, .14) !important;
   color: #fff !important;
 }
-header.app-header :is(a, .btn).theme,
-header.org-header :is(a, .btn).theme {
+header.app-header :is(a, .btn).theme {
   background: rgba(255, 255, 255, .14) !important;
   background-color: rgba(255, 255, 255, .14) !important;
   color: #fff !important;
@@ -22180,58 +22172,46 @@ header.org-header :is(a, .btn).theme {
   box-shadow: none !important;
 }
 header.app-header :is(a, .btn).theme:hover,
-header.app-header :is(a, .btn).theme:focus,
-header.org-header :is(a, .btn).theme:hover,
-header.org-header :is(a, .btn).theme:focus {
+header.app-header :is(a, .btn).theme:focus {
   background: rgba(255, 255, 255, .24) !important;
   background-color: rgba(255, 255, 255, .24) !important;
 }
-header.app-header .btn.btn-outline,
-header.org-header .btn.btn-outline {
+header.app-header .btn.btn-outline {
   border-color: rgba(255, 255, 255, .3) !important;
   color: inherit;
 }
 
 /* Quiet dividers between header groups. */
 header.app-header .b-r,
-header.app-header .b-l,
-header.org-header .b-r,
-header.org-header .b-l {
+header.app-header .b-l {
   border-color: rgba(255, 255, 255, .16) !important;
 }
 
 /* Header text links inherit the header's light colour. */
-header.app-header a,
-header.org-header a {
+header.app-header a {
   color: inherit;
 }
-header.app-header a:hover,
-header.org-header a:hover {
+header.app-header a:hover {
   color: #fff;
 }
-header.app-header .text-muted,
-header.org-header .text-muted {
+header.app-header .text-muted {
   color: rgba(255, 255, 255, .62) !important;
 }
 /* …but dropdown menus opened from the header sit on the page surface, so
    muted text inside them keeps the normal muted colour. */
 header.app-header .dropdown-menu .text-muted,
-header.org-header .dropdown-menu .text-muted,
-header.app-header .dropdown-menu .dropdown-header,
-header.org-header .dropdown-menu .dropdown-header {
+header.app-header .dropdown-menu .dropdown-header {
   color: var(--au-muted, #6b7280) !important;
 }
 /* Buttons inside header dropdowns are normal page buttons, not ghost chips. */
-header.app-header .dropdown-menu .btn,
-header.org-header .dropdown-menu .btn {
+header.app-header .dropdown-menu .btn {
   background: var(--au-surface, #fff);
   color: var(--au-text, #374151);
   border-color: var(--au-border, #e5e7eb);
 }
 
 /* User initials in the header dropdown toggle — plain bold letters, no chip. */
-header.app-header .header-initials,
-header.org-header .header-initials {
+header.app-header .header-initials {
   font-size: .82rem;
   font-weight: 700;
   letter-spacing: .05em;
@@ -22240,22 +22220,18 @@ header.org-header .header-initials {
 }
 
 /* Dropdown menus opened from the header sit on the page theme. */
-header.app-header .dropdown-menu,
-header.org-header .dropdown-menu {
+header.app-header .dropdown-menu {
   border-radius: 10px;
 }
-header.app-header .dropdown-toggle::after,
-header.org-header .dropdown-toggle::after {
+header.app-header .dropdown-toggle::after {
   margin-left: .35rem;
 }
 
 /* Status text on the dark header stays legible in every theme. */
-header.app-header .text-danger,
-header.org-header .text-danger {
+header.app-header .text-danger {
   color: #ffb4ab !important;
 }
-header.app-header .text-danger:hover,
-header.org-header .text-danger:hover {
+header.app-header .text-danger:hover {
   color: #ff8a80 !important;
 }
 
@@ -22299,8 +22275,7 @@ org-aside .aside-initials {
 }
 /* Page containers keep a comfortable edge on all screen sizes. */
 @media (max-width: 575.98px) {
-  header.app-header > .navbar,
-  header.org-header .navbar {
+  header.app-header > .navbar {
     padding: .3rem .75rem;
   }
   .box .box-body,
@@ -22333,8 +22308,7 @@ org-aside .aside-initials {
    Menus inherit `color` from the dark header bar, so they must re-declare the
    page text colour explicitly; chrome is a bordered, elevated surface.
    ========================================================================== */
-header.app-header .dropdown-menu,
-header.org-header .dropdown-menu {
+header.app-header .dropdown-menu {
   padding: .5rem;
   background: var(--au-surface, #fff);
   color: var(--au-text, #374151);
@@ -22342,8 +22316,7 @@ header.org-header .dropdown-menu {
   border-radius: 12px;
   box-shadow: var(--au-shadow-lg, 0 12px 32px -8px rgba(16,24,40,.18), 0 4px 10px -4px rgba(16,24,40,.08));
 }
-header.app-header .dropdown-menu .dropdown-header,
-header.org-header .dropdown-menu .dropdown-header {
+header.app-header .dropdown-menu .dropdown-header {
   padding: .15rem .6rem .3rem;
   font-size: .64rem;
   font-weight: 700;
@@ -22351,32 +22324,26 @@ header.org-header .dropdown-menu .dropdown-header {
   text-transform: uppercase;
   color: var(--au-muted, #6b7280) !important;
 }
-header.app-header .dropdown-menu .dropdown-divider,
-header.org-header .dropdown-menu .dropdown-divider {
+header.app-header .dropdown-menu .dropdown-divider {
   border-top: 1px solid var(--au-border, #e5e7eb);
   margin: .4rem .25rem;
   opacity: 1;
 }
-header.app-header .dropdown-menu .dropdown-item,
-header.org-header .dropdown-menu .dropdown-item {
+header.app-header .dropdown-menu .dropdown-item {
   padding: .45rem .6rem;
   border-radius: 8px;
   color: var(--au-text, #374151);
   font-size: .85rem;
 }
 header.app-header .dropdown-menu .dropdown-item:hover,
-header.app-header .dropdown-menu .dropdown-item:focus,
-header.org-header .dropdown-menu .dropdown-item:hover,
-header.org-header .dropdown-menu .dropdown-item:focus {
+header.app-header .dropdown-menu .dropdown-item:focus {
   background: var(--au-primary-soft, #eef2ff);
   color: var(--au-primary, #1d4ed8);
 }
-header.app-header .dropdown-menu .dropdown-item i,
-header.org-header .dropdown-menu .dropdown-item i { color: inherit; opacity: .8; }
+header.app-header .dropdown-menu .dropdown-item i { color: inherit; opacity: .8; }
 
 /* --- Modules mega-menu: section labels + icon tiles ---------------------- */
-header.app-header .dropdown-menu .row > .col-12.text-sm,
-header.org-header .dropdown-menu .row > .col-12.text-sm {
+header.app-header .dropdown-menu .row > .col-12.text-sm {
   padding: .55rem .6rem .4rem !important;
   font-size: .64rem !important;
   font-weight: 700;
@@ -22385,22 +22352,17 @@ header.org-header .dropdown-menu .row > .col-12.text-sm {
   color: var(--au-muted, #6b7280) !important;
   border-bottom: 1px solid var(--au-border, #e5e7eb) !important;
 }
-header.app-header .dropdown-menu .row .dropdown-item,
-header.org-header .dropdown-menu .row .dropdown-item {
+header.app-header .dropdown-menu .row .dropdown-item {
   padding: .55rem .35rem;
   border-radius: 10px;
 }
-header.app-header .dropdown-menu .row .dropdown-item:hover,
-header.org-header .dropdown-menu .row .dropdown-item:hover {
+header.app-header .dropdown-menu .row .dropdown-item:hover {
   background: var(--au-primary-soft, #eef2ff);
 }
-header.app-header .dropdown-menu .row .dropdown-item a,
-header.org-header .dropdown-menu .row .dropdown-item a { color: var(--au-text, #374151); }
-header.app-header .dropdown-menu .row .dropdown-item:hover a,
-header.org-header .dropdown-menu .row .dropdown-item:hover a { color: var(--au-primary, #1d4ed8); }
+header.app-header .dropdown-menu .row .dropdown-item a { color: var(--au-text, #374151); }
+header.app-header .dropdown-menu .row .dropdown-item:hover a { color: var(--au-primary, #1d4ed8); }
 /* Icon chip + two-line title inside each module tile. */
-header.app-header .dropdown-menu .row .dropdown-item i,
-header.org-header .dropdown-menu .row .dropdown-item i {
+header.app-header .dropdown-menu .row .dropdown-item i {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -22413,13 +22375,11 @@ header.org-header .dropdown-menu .row .dropdown-item i {
   font-size: .95rem;
   opacity: 1;
 }
-header.app-header .dropdown-menu .row .dropdown-item:hover i,
-header.org-header .dropdown-menu .row .dropdown-item:hover i {
+header.app-header .dropdown-menu .row .dropdown-item:hover i {
   background: var(--au-primary, #1d4ed8);
   color: #fff !important;
 }
-header.app-header .dropdown-menu .row .dropdown-item small.title,
-header.org-header .dropdown-menu .row .dropdown-item small.title {
+header.app-header .dropdown-menu .row .dropdown-item small.title {
   display: block;
   color: var(--au-text, #374151);
   font-size: .74rem;
@@ -22427,27 +22387,20 @@ header.org-header .dropdown-menu .row .dropdown-item small.title {
   line-height: 1.3;
   min-height: 2.2em;
 }
-header.app-header .dropdown-menu .row .dropdown-item:hover small.title,
-header.org-header .dropdown-menu .row .dropdown-item:hover small.title { color: var(--au-primary, #1d4ed8); }
+header.app-header .dropdown-menu .row .dropdown-item:hover small.title { color: var(--au-primary, #1d4ed8); }
 
 /* --- User menu: identity block + tidy items ------------------------------ */
-header.app-header .header-user-toggle,
-header.org-header .header-user-toggle { border-radius: 10px; padding: .15rem .4rem; }
-header.app-header .dropdown-menu .dropdown-header .text-dark,
-header.org-header .dropdown-menu .dropdown-header .text-dark {
+header.app-header .header-user-toggle { border-radius: 10px; padding: .15rem .4rem; }
+header.app-header .dropdown-menu .dropdown-header .text-dark {
   color: var(--au-text-strong, #111827) !important;
 }
-header.app-header .dropdown-menu .dropdown-item .fa-fw,
-header.org-header .dropdown-menu .dropdown-item .fa-fw { width: 1.1rem; text-align: center; }
+header.app-header .dropdown-menu .dropdown-item .fa-fw { width: 1.1rem; text-align: center; }
 /* Sign Out reads as a destructive action. */
-header.app-header .dropdown-menu .dropdown-item .fa-power-off,
-header.org-header .dropdown-menu .dropdown-item .fa-power-off { color: #dc2626; }
-header.app-header .dropdown-menu .dropdown-item:hover .fa-power-off,
-header.org-header .dropdown-menu .dropdown-item:hover .fa-power-off { color: #dc2626; }
+header.app-header .dropdown-menu .dropdown-item .fa-power-off { color: #dc2626; }
+header.app-header .dropdown-menu .dropdown-item:hover .fa-power-off { color: #dc2626; }
 
 /* Modules mega-menu: titled head + contained scrollable panel. */
-header.app-header .dropdown-menu .modules-menu-title,
-header.org-header .dropdown-menu .modules-menu-title {
+header.app-header .dropdown-menu .modules-menu-title {
   display: flex;
   align-items: center;
   gap: .5rem;
@@ -22462,10 +22415,8 @@ header.org-header .dropdown-menu .modules-menu-title {
   background: var(--au-surface-2, #f8fafc);
   border-radius: 11px 11px 0 0;
 }
-header.app-header .dropdown-menu .modules-menu-title i,
-header.org-header .dropdown-menu .modules-menu-title i { font-size: .8rem; }
-header.app-header .dropdown-menu.w-xxl,
-header.org-header .dropdown-menu.w-xxl {
+header.app-header .dropdown-menu .modules-menu-title i { font-size: .8rem; }
+header.app-header .dropdown-menu.w-xxl {
   max-height: 72vh;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -22476,8 +22427,7 @@ header.org-header .dropdown-menu.w-xxl {
    data-toggle="dropdown" control in the header bar (Modules, Language,
    Session & Batch, user menu).
    ========================================================================== */
-header.app-header .dropdown-toggle,
-header.org-header .dropdown-toggle {
+header.app-header .dropdown-toggle {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
@@ -22491,8 +22441,7 @@ header.org-header .dropdown-toggle {
   white-space: nowrap;
 }
 /* Caret: smaller, quieter, optically centred. */
-header.app-header .dropdown-toggle::after,
-header.org-header .dropdown-toggle::after {
+header.app-header .dropdown-toggle::after {
   margin-left: .15rem;
   margin-bottom: .1rem;
   border-top: .3em solid currentColor;
@@ -22502,35 +22451,28 @@ header.org-header .dropdown-toggle::after {
   opacity: .75;
   transition: transform .15s ease, opacity .15s ease;
 }
-header.app-header .dropdown-toggle[aria-expanded="true"]::after,
-header.org-header .dropdown-toggle[aria-expanded="true"]::after {
+header.app-header .dropdown-toggle[aria-expanded="true"]::after {
   transform: rotate(180deg);
   opacity: 1;
 }
 /* Every toggle is a ghost chip on the dark bar — same recipe as .btn. */
-header.app-header .dropdown-toggle,
-header.org-header .dropdown-toggle {
+header.app-header .dropdown-toggle {
   background: rgba(255, 255, 255, .12);
   background-color: rgba(255, 255, 255, .12);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, .2);
   box-shadow: none;
 }
-header.app-header .dropdown-toggle:hover,
-header.org-header .dropdown-toggle:hover,
-header.app-header .dropdown-toggle:focus,
-header.org-header .dropdown-toggle:focus {
+header.app-header .dropdown-toggle:hover {
   background: rgba(255, 255, 255, .22);
   background-color: rgba(255, 255, 255, .22);
   color: #fff;
   border-color: rgba(255, 255, 255, .3);
 }
-header.app-header .dropdown-toggle .hidden-folded,
-header.org-header .dropdown-toggle .hidden-folded { display: inline; }
+header.app-header .dropdown-toggle .hidden-folded { display: inline; }
 
 /* The user-menu toggle is just initials + caret — no chip chrome. */
-header.app-header .header-user-toggle,
-header.org-header .header-user-toggle {
+header.app-header .header-user-toggle {
   background: transparent !important;
   background-color: transparent !important;
   border-color: transparent !important;
@@ -22539,9 +22481,7 @@ header.org-header .header-user-toggle {
   border-radius: 8px;
 }
 header.app-header .header-user-toggle:hover,
-header.org-header .header-user-toggle:hover,
-header.app-header .header-user-toggle:focus,
-header.org-header .header-user-toggle:focus {
+header.app-header .header-user-toggle:focus {
   background: rgba(255, 255, 255, .14) !important;
   background-color: rgba(255, 255, 255, .14) !important;
   border-radius: 8px;
@@ -23254,4 +23194,112 @@ pre-seed-check .preseed-continue:disabled {
   border-color: var(--au-border, rgba(120, 130, 140, .2));
   color: var(--au-muted, #6b7280);
   background-color: transparent;
+}
+
+/* ==========================================================================
+   Buttons — refined elevation for the two workhorse variants.
+   btn-primary: tinted elevation + hover lift. btn-outline-secondary keeps
+   its per-theme surface/border/hover colours and gains a subtle lift +
+   shadow. Specificity is bumped past the theme's `.btn:hover{box-shadow:none}`
+   reset so the elevation actually renders.
+   ========================================================================== */
+.btn.btn-primary {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .12), 0 6px 16px -8px var(--st-primary-soft, rgba(59, 130, 246, .55));
+}
+.btn.btn-primary:not(:disabled):not(.disabled):hover,
+.btn.btn-primary:not(:disabled):not(.disabled):focus {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(16, 24, 40, .14), 0 12px 22px -8px var(--st-primary-soft, rgba(59, 130, 246, .6));
+}
+.btn.btn-primary:not(:disabled):not(.disabled):active {
+  filter: brightness(.95);
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .16);
+}
+.btn.btn-primary:disabled,
+.btn.btn-primary.disabled {
+  box-shadow: none;
+  opacity: .6;
+}
+
+.btn.btn-outline-secondary {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.btn.btn-outline-secondary:not(:disabled):not(.disabled):hover,
+.btn.btn-outline-secondary:not(:disabled):not(.disabled):focus {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px -2px rgba(16, 24, 40, .14), 0 10px 18px -10px var(--au-primary, var(--st-primary, #3b82f6));
+}
+.btn.btn-outline-secondary:not(:disabled):not(.disabled):active {
+  transform: translateY(0);
+  box-shadow: var(--au-shadow-sm, 0 1px 2px rgba(16, 24, 40, .08));
+}
+
+/* ==========================================================================
+   Buttons — unified elegant outline family (no solid primaries).
+   .btn-primary / .btn-outline-primary render as theme-accent outline buttons;
+   .btn-outline-secondary stays the neutral surface variant. Adjacent buttons
+   get consistent spacing.
+   ========================================================================== */
+.btn.btn-primary,
+.btn.btn-outline-primary,
+.btn.theme,
+.btn.primary,
+.btn.b-primary {
+  background-color: transparent !important;
+  border: var(--au-hairline, 1px) solid var(--au-accent, var(--au-primary, #3b82f6)) !important;
+  color: var(--au-accent, var(--au-primary, #3b82f6)) !important;
+  box-shadow: none !important;
+}
+.btn.btn-primary:not(:disabled):not(.disabled):hover,
+.btn.btn-primary:not(:disabled):not(.disabled):focus,
+.btn.btn-primary:not(:disabled):not(.disabled).active,
+.btn.btn-outline-primary:not(:disabled):not(.disabled):hover,
+.btn.btn-outline-primary:not(:disabled):not(.disabled):focus,
+.btn.btn-outline-primary:not(:disabled):not(.disabled).active,
+.btn.theme:not(:disabled):not(.disabled):hover,
+.btn.theme:not(:disabled):not(.disabled):focus,
+.btn.theme:not(:disabled):not(.disabled).active,
+.btn.primary:not(:disabled):not(.disabled):hover,
+.btn.primary:not(:disabled):not(.disabled):focus,
+.btn.primary:not(:disabled):not(.disabled).active,
+.btn.b-primary:not(:disabled):not(.disabled):hover,
+.btn.b-primary:not(:disabled):not(.disabled):focus,
+.btn.b-primary:not(:disabled):not(.disabled).active {
+  background-color: var(--au-accent-soft, rgba(59, 130, 246, .1)) !important;
+  border-color: var(--au-accent, var(--au-primary, #3b82f6)) !important;
+  color: var(--au-accent, var(--au-primary, #3b82f6)) !important;
+  filter: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.btn.btn-primary:disabled,
+.btn.btn-primary.disabled,
+.btn.btn-outline-primary:disabled,
+.btn.btn-outline-primary.disabled,
+.btn.theme:disabled,
+.btn.theme.disabled,
+.btn.primary:disabled,
+.btn.primary.disabled,
+.btn.b-primary:disabled,
+.btn.b-primary.disabled {
+  border-color: var(--au-border, rgba(120, 130, 140, .25)) !important;
+  color: var(--au-muted, #6b7280) !important;
+  background-color: transparent !important;
+  opacity: .6;
+}
+
+/* Consistent rhythm between sibling buttons. */
+.btn + .btn { margin-left: .5rem; }
+.btn-group .btn + .btn,
+.btn-group-vertical .btn + .btn,
+.input-group .btn + .btn,
+.flex-column .btn + .btn,
+.dropdown-menu .btn + .btn {
+  margin-left: 0;
+}
+.btn-group-vertical .btn + .btn,
+.flex-column .btn + .btn {
+  margin-top: .5rem;
 }

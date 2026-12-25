@@ -6,6 +6,7 @@ import {
     ServiceLocationView, RentalPlanView, RentalVehicleModelView, RideBookingTypeView
 } from "./views/master-data.view";
 import {MasterStudioView} from "./views/master-studio.view";
+import {MasterDataCeComponent} from "./components/master-data-ce.component";
 import {
     ServiceLocationService, RentalPlanService, RentalVehicleModelService, RideBookingTypeService
 } from "./services/master-data.service";
@@ -36,7 +37,8 @@ import {GlobalModule} from "@app-global";
     providers: [ServiceLocationService, RentalPlanService, RentalVehicleModelService, RideBookingTypeService],
     declarations: [
         MasterStudioView,
-        ServiceLocationView, RentalPlanView, RentalVehicleModelView, RideBookingTypeView
+        ServiceLocationView, RentalPlanView, RentalVehicleModelView, RideBookingTypeView,
+        MasterDataCeComponent
     ],
     exports: [ServiceLocationView, RentalPlanView, RentalVehicleModelView, RideBookingTypeView]
 })

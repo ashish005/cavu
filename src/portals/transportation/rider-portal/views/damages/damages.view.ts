@@ -1,9 +1,9 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender, ClientGrid} from "@app-global";
+import {ViewExtender, ClientGrid, SharedService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
 import {Damage} from "./damages.serializer";
 import {RiderService} from "../../services/rider.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {ReportDamageCeComponent} from "./components/report-damage-ce.component";
 
 @Component({
   selector: 'app-rider-damages',
@@ -13,20 +13,6 @@ import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
   standalone: false
 })
 export class DamagesView extends ViewExtender<Damage> implements OnInit {
-  @ViewChild('reportDamageModal') reportDamageModal: TemplateRef<any>;
-  reportDamageForm: any = {
-    rentalId: '',
-    category: '',
-    description: '',
-    photos: [],
-    damageAmount: 0,
-    recoveryAmount: 0
-  };
-  activeRentals: any[] = [];
-  damageCategories = ['Body Panel', 'Headlight/Indicator', 'Side Mirror/Brake Lever', 'Charger/Battery', 'Tyre/Wheel', 'Seat/Chassis', 'Other'];
-  isReporting = false;
-  reportError: string = '';
-
   clientGrid = new ClientGrid();
   error: string | null = null;
 
@@ -34,7 +20,7 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
     public override activatedRoute: ActivatedRoute,
     public override service: RiderService,
     private riderService: RiderService,
-    private modalService: NgbModal
+    public sharedService: SharedService
   ) {
     super(activatedRoute, service);
     this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
@@ -58,7 +44,7 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
       {headerName: 'Status', field: 'settlementStatus', width: 100,
         cellRenderer: (params: any) => {
           const status = params.value;
-          const badgeClass = (status === 'SETTLED' || status === 'PAID') ? 'badge bg-success' : 
+          const badgeClass = (status === 'SETTLED' || status === 'PAID') ? 'badge bg-success' :
                             status === 'WAIVED' ? 'badge bg-secondary' : 'badge bg-warning';
           return `<span class="${badgeClass}">${status}</span>`;
         }
@@ -70,7 +56,6 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
 
   ngOnInit() {
     this.populateGrid();
-    this.loadActiveRentals();
   }
 
     applyClientView() {
@@ -121,66 +106,10 @@ export class DamagesView extends ViewExtender<Damage> implements OnInit {
 
   override ngOnDestroy() { super.ngOnDestroy(); }
 
-  loadActiveRentals() {
-    this.riderService.getMyAgreements().subscribe({
-      next: (data: any) => {
-        this.activeRentals = data || [];
-      }
-    });
-  }
-
   openReportDamageModal() {
-    this.reportDamageForm = {
-      rentalId: '',
-      category: '',
-      description: '',
-      photos: [],
-      damageAmount: 0,
-      recoveryAmount: 0
-    };
-    this.reportError = '';
-    this.modalService.open(this.reportDamageModal, { size: 'lg', centered: true });
-  }
-
-  reportDamage() {
-    if (!this.reportDamageForm.rentalId || !this.reportDamageForm.category || !this.reportDamageForm.description) {
-      this.reportError = 'Please fill all required fields';
-      return;
-    }
-
-    this.isReporting = true;
-    this.reportError = '';
-
-    // Report damage via rental-agreements/{id}/damages endpoint
-    this.riderService.reportDamage(this.reportDamageForm.rentalId, {
-        category: this.reportDamageForm.category,
-        description: this.reportDamageForm.description,
-        photos: this.reportDamageForm.photos,
-        damageAmount: this.reportDamageForm.damageAmount,
-        recoveryAmount: this.reportDamageForm.recoveryAmount
-    }).subscribe({
-      next: () => {
-        this.modalService.dismissAll();
-        this.refreshGrid();
-        this.isReporting = false;
-      },
-      error: (err) => {
-        this.reportError = err?.error?.message || 'Failed to report damage';
-        this.isReporting = false;
-      }
-    });
-  }
-
-  onFileSelect(event: any) {
-    const files = event.target.files;
-    if (files && files.length > 0) {
-      for (let i = 0; i < Math.min(files.length, 4); i++) {
-        const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.reportDamageForm.photos.push(e.target.result);
-        };
-        reader.readAsDataURL(files[i]);
-      }
-    }
+    const popup = { header: { text: 'Report Vehicle Damage', desc: '' }, aside: ASIDE_CLASS.RIGHT, size: ASIDE_SIZE.W_50 };
+    this.sharedService.showCustomPopup(ReportDamageCeComponent, popup, {}).then(
+      () => { this.sharedService.destroy(); this.populateGrid(); },
+      () => { this.sharedService.destroy(); });
   }
 }

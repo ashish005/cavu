@@ -1,0 +1,58 @@
+<div class="p-3">
+  <div class="alert alert-danger" *ngIf="bookError">{{ bookError }}</div>
+
+  <div class="mb-3">
+    <label class="form-label">Booking Type <span class="text-danger">*</span></label>
+    <select class="form-control" [(ngModel)]="bookRideForm.bookingTypeId" required>
+      <option value="">Choose a type...</option>
+      <option *ngFor="let type of bookingTypes" [value]="type.id">
+        {{ type.name }}
+      </option>
+    </select>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Pickup Location <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" [(ngModel)]="bookRideForm.locationFrom" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Drop Location <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" [(ngModel)]="bookRideForm.locationTo" required>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Travel From <span class="text-danger">*</span></label>
+      <input type="datetime-local" class="form-control" [(ngModel)]="bookRideForm.travelDateFrom" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Travel To <span class="text-danger">*</span></label>
+      <input type="datetime-local" class="form-control" [(ngModel)]="bookRideForm.travelDateTo" required>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Distance (km) <span class="text-danger">*</span></label>
+      <input type="number" class="form-control" [(ngModel)]="bookRideForm.travelDistance" min="0" required>
+    </div>
+    <div class="col-md-6 mb-3 d-flex align-items-end">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" [(ngModel)]="bookRideForm.includeRoundTrip" id="includeRoundTrip">
+        <label class="form-check-label" for="includeRoundTrip">Include round trip</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #footerTemplate>
+  <div class="d-flex justify-content-end">
+    <button type="button" class="btn btn-secondary mr-2" (click)="close()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="bookRide()" [disabled]="isBooking">
+      <span *ngIf="isBooking" class="spinner-border spinner-border-sm mr-2"></span>
+      Confirm Booking
+    </button>
+  </div>
+</ng-template>

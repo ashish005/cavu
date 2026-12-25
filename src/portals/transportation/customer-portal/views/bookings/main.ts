@@ -1,10 +1,10 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender, ClientGrid} from "@app-global";
+import {ViewExtender, ClientGrid, SharedService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
 import {CoreResponse} from "@app-global";
 import {Booking} from "../../domains/customer.serializer";
 import {CustomerService} from "../../services/customer.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {BookRideCeComponent} from "./components/book-ride-ce.component";
 
 @Component({
   selector: 'app-customer-bookings',
@@ -13,19 +13,14 @@ import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
   providers: [CustomerService]
 })
 export class BookingsView extends ViewExtender<Booking> implements OnInit {
-  @ViewChild('bookRideModal') bookRideModal: TemplateRef<any>;
   loading = false;
   error: string | null = null;
-  bookingTypes: any[] = [];
-  bookRideForm: any = {};
-  isBooking = false;
-  bookError: string = '';
 
   clientGrid = new ClientGrid();
 
   constructor(public override activatedRoute: ActivatedRoute,
               public override service: CustomerService,
-              private modalService: NgbModal) {
+              public sharedService: SharedService) {
     super(activatedRoute, service);
     this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
     this.gridOptions.columnDefs = [
@@ -52,7 +47,6 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
 
   ngOnInit() {
     this.populateGrid();
-    this.loadBookingTypes();
   }
 
     applyClientView() {
@@ -90,59 +84,11 @@ export class BookingsView extends ViewExtender<Booking> implements OnInit {
     });
   }
 
-  loadBookingTypes() {
-    this.service.getBookingTypes().subscribe({
-      next: (resp: any) => {
-        this.bookingTypes = resp?.entities || resp?.data || (Array.isArray(resp) ? resp : []);
-      },
-      error: () => { this.bookingTypes = []; }
-    });
-  }
-
   createBooking() {
-    this.bookRideForm = {
-      bookingTypeId: this.bookingTypes[0]?.id || '',
-      travelDateFrom: '',
-      travelDateTo: '',
-      locationFrom: '',
-      locationTo: '',
-      travelDistance: null,
-      includeRoundTrip: false
-    };
-    this.bookError = '';
-    this.modalService.open(this.bookRideModal, { size: 'lg', centered: true });
-  }
-
-  submitBooking() {
-    const f = this.bookRideForm;
-    if (!f.bookingTypeId || !f.travelDateFrom || !f.travelDateTo ||
-        !f.locationFrom || !f.locationTo || !f.travelDistance) {
-      this.bookError = 'Please fill all required fields';
-      return;
-    }
-
-    this.isBooking = true;
-    this.bookError = '';
-
-    this.service.createBooking({
-      bookingTypeId: Number(f.bookingTypeId),
-      travelDateFrom: new Date(f.travelDateFrom).toISOString(),
-      travelDateTo: new Date(f.travelDateTo).toISOString(),
-      locationFrom: f.locationFrom,
-      locationTo: f.locationTo,
-      travelDistance: Number(f.travelDistance),
-      includeRoundTrip: !!f.includeRoundTrip
-    }).subscribe({
-      next: () => {
-        this.modalService.dismissAll();
-        this.populateGrid();
-        this.isBooking = false;
-      },
-      error: (err) => {
-        this.bookError = err?.error?.message || err?.error?.title || 'Booking failed';
-        this.isBooking = false;
-      }
-    });
+    const popup = { header: { text: 'Book a Ride', desc: '' }, aside: ASIDE_CLASS.RIGHT, size: ASIDE_SIZE.W_50 };
+    this.sharedService.showCustomPopup(BookRideCeComponent, popup, {}).then(
+      () => { this.sharedService.destroy(); this.populateGrid(); },
+      () => { this.sharedService.destroy(); });
   }
 
   actionCb(row: any) {}

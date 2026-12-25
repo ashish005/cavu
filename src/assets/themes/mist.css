@@ -327,12 +327,12 @@ hr, .b-t, .b-b, .b-a, .b-l, .b-r { border-color: var(--au-border) !important; }
    The shared header-chrome rules in styles.css assume a dark gradient bar;
    on these themes the header/sidebar are light surfaces, so controls, muted
    text, dividers and the initials chip are re-toned here. */
-header.app-header, header.app-header.theme, header.org-header {
+header.app-header, header.app-header.theme {
   border-bottom: var(--au-hairline) solid var(--au-border-strong) !important;
   box-shadow: var(--au-shadow-sm) !important;
 }
-header.app-header .btn, header.org-header .btn,
-header.app-header :is(a, .btn).theme, header.org-header :is(a, .btn).theme {
+header.app-header .btn,
+header.app-header :is(a, .btn).theme {
   background: var(--au-surface-2) !important;
   background-color: var(--au-surface-2) !important;
   background-image: none !important;
@@ -340,29 +340,28 @@ header.app-header :is(a, .btn).theme, header.org-header :is(a, .btn).theme {
   border: var(--au-hairline) solid var(--au-border-strong) !important;
   box-shadow: none !important;
 }
-header.app-header .btn:hover, header.org-header .btn:hover,
-header.app-header .btn:focus, header.org-header .btn:focus,
-header.app-header :is(a, .btn).theme:hover, header.org-header :is(a, .btn).theme:hover,
-header.app-header :is(a, .btn).theme:focus, header.org-header :is(a, .btn).theme:focus {
+header.app-header .btn:hover,
+header.app-header .btn:focus,
+header.app-header :is(a, .btn).theme:hover,
+header.app-header :is(a, .btn).theme:focus {
   background: var(--au-primary-soft) !important;
   background-color: var(--au-primary-soft) !important;
   color: var(--au-primary) !important;
   border-color: var(--au-primary) !important;
 }
-header.app-header .btn.btn-outline, header.org-header .btn.btn-outline {
+header.app-header .btn.btn-outline {
   border-color: var(--au-border-strong) !important;
   color: var(--au-text) !important;
 }
-header.app-header .text-muted, header.org-header .text-muted {
+header.app-header .text-muted {
   color: var(--au-muted) !important;
 }
-header.app-header .b-r, header.app-header .b-l,
-header.org-header .b-r, header.org-header .b-l {
+header.app-header .b-r, header.app-header .b-l {
   border-color: var(--au-border) !important;
 }
-header.app-header a:hover, header.org-header a:hover { color: var(--au-primary) !important; }
-header.app-header .text-danger, header.org-header .text-danger { color: #dc2626 !important; }
-body.dark header.app-header .text-danger, body.dark header.org-header .text-danger { color: #f87171 !important; }
+header.app-header a:hover { color: var(--au-primary) !important; }
+header.app-header .text-danger { color: #dc2626 !important; }
+body.dark header.app-header .text-danger { color: #f87171 !important; }
 
 /* Sidebar: dark text on the light surface. */
 #aside .sidenav .nav li > a:hover, #aside .sidenav .nav li > a:focus { color: var(--au-text-strong) !important; }
@@ -379,25 +378,25 @@ org-aside .aside-initials { background: var(--au-primary-soft); color: var(--au-
 
 
 /* Dropdown toggles follow the light chrome too. */
-header.app-header .dropdown-toggle, header.org-header .dropdown-toggle {
+header.app-header .dropdown-toggle {
   background: var(--au-surface-2) !important;
   background-color: var(--au-surface-2) !important;
   color: var(--au-text) !important;
   border: var(--au-hairline) solid var(--au-border-strong) !important;
 }
-header.app-header .dropdown-toggle:hover, header.org-header .dropdown-toggle:hover,
-header.app-header .dropdown-toggle:focus, header.org-header .dropdown-toggle:focus {
+header.app-header .dropdown-toggle:hover,
+header.app-header .dropdown-toggle:focus {
   background: var(--au-primary-soft) !important;
   color: var(--au-primary) !important;
   border-color: var(--au-primary) !important;
 }
 
 /* User-menu toggle stays plain text on the light chrome too. */
-header.app-header .header-user-toggle, header.org-header .header-user-toggle {
+header.app-header .header-user-toggle {
   background: transparent !important;
   color: var(--au-text-strong) !important;
 }
-header.app-header .header-user-toggle:hover, header.org-header .header-user-toggle:hover {
+header.app-header .header-user-toggle:hover {
   background: var(--au-primary-soft) !important;
   color: var(--au-primary) !important;
   border-radius: 8px;

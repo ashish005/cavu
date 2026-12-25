@@ -3,6 +3,23 @@ import {TmsResourceService} from "@app-global";
 
 const passThrough = { fromJson: (j: any) => j, toJson: (m: any) => m };
 
+/** Lookups for dispatch pickers (drivers, fleet vehicles, shifts, line heads). */
+@Injectable()
+export class DispatchLookupService extends TmsResourceService<any> {
+    constructor(public override injector: Injector) {
+        super(injector, 'trip-sheets', passThrough);
+    }
+
+    private fetch(path: string) {
+        return this.httpClient.get<any>(`${this.tmsSectorAPIUrl}/${path}`, this.requestHeaders);
+    }
+
+    drivers() { return this.fetch('driver'); }
+    vehicles() { return this.fetch('vehicle'); }
+    shifts() { return this.fetch('transport-shifts'); }
+    lineHeads() { return this.fetch('trip-sheet-line-heads'); }
+}
+
 /** Trip sheet lifecycle + line approval (api/trip-sheets). */
 @Injectable()
 export class TripSheetService extends TmsResourceService<any> {

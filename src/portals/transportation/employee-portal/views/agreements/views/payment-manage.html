@@ -37,21 +37,3 @@
                          (cb)="moveToPage($event)"></org-grid-pagination>
   </div>
 </div>
-
-<ng-template #recordModal let-modal>
-  <div class="modal-header">
-    <h4 class="modal-title">Record Cash Payment</h4>
-    <button type="button" class="close" (click)="modal.dismiss()">&times;</button>
-  </div>
-  <div class="modal-body">
-    <div class="alert alert-danger" *ngIf="actionError">{{ actionError }}</div>
-    <p>Record payment <strong>#{{ selected?.id }}</strong> ({{ selected?.transactionId }}) of
-      <strong>{{ selected?.amount }}</strong> as received in cash?</p>
-  </div>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
-    <button type="button" class="btn btn-primary" (click)="submitRecordCash()" [disabled]="isSaving">
-      <span *ngIf="isSaving" class="spinner-border spinner-border-sm mr-2"></span>Record Cash
-    </button>
-  </div>
-</ng-template>

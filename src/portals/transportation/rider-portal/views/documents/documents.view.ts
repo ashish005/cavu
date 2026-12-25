@@ -1,9 +1,9 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender, ClientGrid} from "@app-global";
+import {ViewExtender, ClientGrid, SharedService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
 import {Document} from "./documents.serializer";
 import {RiderService} from "../../services/rider.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {UploadDocumentCeComponent} from "./components/upload-document-ce.component";
 
 @Component({
   selector: 'app-rider-documents',
@@ -13,19 +13,6 @@ import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
   standalone: false
 })
 export class DocumentsView extends ViewExtender<Document> implements OnInit {
-  @ViewChild('uploadDocumentModal') uploadDocumentModal: TemplateRef<any>;
-  uploadForm: any = {
-    documentTypeId: '',
-    documentNumber: '',
-    frontPhoto: '',
-    backPhoto: '',
-    expiresAt: '',
-    fieldValues: ''
-  };
-  documentTypes: any[] = [];
-  isUploading = false;
-  uploadError: string = '';
-
   clientGrid = new ClientGrid();
   error: string | null = null;
 
@@ -33,7 +20,7 @@ export class DocumentsView extends ViewExtender<Document> implements OnInit {
     public override activatedRoute: ActivatedRoute,
     public override service: RiderService,
     private riderService: RiderService,
-    private modalService: NgbModal
+    public sharedService: SharedService
   ) {
     super(activatedRoute, service);
     this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
@@ -44,7 +31,7 @@ export class DocumentsView extends ViewExtender<Document> implements OnInit {
       {headerName: 'Status', field: 'status', width: 100,
         cellRenderer: (params: any) => {
           const status = params.value;
-          const badgeClass = status === 'VERIFIED' ? 'badge bg-success' : 
+          const badgeClass = status === 'VERIFIED' ? 'badge bg-success' :
                             status === 'PENDING' ? 'badge bg-warning' : 'badge bg-danger';
           return `<span class="${badgeClass}">${status}</span>`;
         }
@@ -62,7 +49,6 @@ export class DocumentsView extends ViewExtender<Document> implements OnInit {
 
   ngOnInit() {
     this.populateGrid();
-    this.loadDocumentTypes();
   }
 
     applyClientView() {
@@ -108,68 +94,10 @@ export class DocumentsView extends ViewExtender<Document> implements OnInit {
 
   override ngOnDestroy() { super.ngOnDestroy(); }
 
-  loadDocumentTypes() {
-    this.riderService.getDocumentTypes().subscribe({
-      next: (resp: any) => {
-        const list = resp?.entities || resp?.data || (Array.isArray(resp) ? resp : []);
-        this.documentTypes = list.map((t: any) => ({ id: t.id, name: t.name }));
-      },
-      error: () => { this.documentTypes = []; }
-    });
-  }
-
   openUploadModal() {
-    this.uploadForm = {
-      documentTypeId: '',
-      documentNumber: '',
-      frontPhoto: '',
-      backPhoto: '',
-      expiresAt: '',
-      fieldValues: ''
-    };
-    this.uploadError = '';
-    this.modalService.open(this.uploadDocumentModal, { size: 'lg', centered: true });
-  }
-
-  onFileSelect(event: any, field: 'frontPhoto' | 'backPhoto') {
-    const file = event.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.uploadForm[field] = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-  }
-
-  uploadDocument() {
-    if (!this.uploadForm.documentTypeId || !this.uploadForm.documentNumber) {
-      this.uploadError = 'Document type and number are required';
-      return;
-    }
-
-    this.isUploading = true;
-    this.uploadError = '';
-
-    const payload = {
-      documentTypeId: this.uploadForm.documentTypeId,
-      documentNumber: this.uploadForm.documentNumber,
-      frontPhoto: this.uploadForm.frontPhoto,
-      backPhoto: this.uploadForm.backPhoto,
-      expiresAt: this.uploadForm.expiresAt ? new Date(this.uploadForm.expiresAt).toISOString().split('T')[0] : null,
-      fieldValues: this.uploadForm.fieldValues
-    };
-
-    this.riderService.uploadDocument(payload).subscribe({
-      next: () => {
-        this.modalService.dismissAll();
-        this.refreshGrid();
-        this.isUploading = false;
-      },
-      error: (err) => {
-        this.uploadError = err?.error?.message || 'Upload failed';
-        this.isUploading = false;
-      }
-    });
+    const popup = { header: { text: 'Upload KYC Document', desc: '' }, aside: ASIDE_CLASS.RIGHT, size: ASIDE_SIZE.W_50 };
+    this.sharedService.showCustomPopup(UploadDocumentCeComponent, popup, {}).then(
+      () => { this.sharedService.destroy(); this.populateGrid(); },
+      () => { this.sharedService.destroy(); });
   }
 }

@@ -1,13 +1,9 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender} from "@app-global";
+import {ViewExtender, SharedService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
 import {AgreementService, AgreementLookupService} from "../services/agreement.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ClientGrid} from "@app-global";
-
-const TERMINAL = ['Completed', 'Cancelled', 'Terminated', 'Expired'];
-const CUSTOMER_TYPES = ['Rider', 'Lessee', 'CabPartner', 'FleetClient'];
-const PAYMENT_METHODS = ['Cash', 'Online', 'EnricherAiPay'];
+import {AgreementCeComponent} from "../components/agreement-ce.component";
 
 @Component({
   selector: 'app-agreement-manage',
@@ -17,36 +13,14 @@ const PAYMENT_METHODS = ['Cash', 'Online', 'EnricherAiPay'];
   standalone: false
 })
 export class AgreementManageView extends ViewExtender<any> implements OnInit {
-  @ViewChild('createModal') createModal!: TemplateRef<any>;
-  @ViewChild('actionModal') actionModal!: TemplateRef<any>;
-
   loading = false;
   error: string | null = null;
-  actionError = '';
-  isSaving = false;
   clientGrid = new ClientGrid(['agreementRef','renterId','allottedRegNumber','agreementStatus','paymentStatus','modelName'], 'agreementStatus');
-
-  riders: any[] = [];
-  customers: any[] = [];
-  models: any[] = [];
-  plans: any[] = [];
-  vehicles: any[] = [];
-  locations: any[] = [];
-  drivers: any[] = [];
-
-  createForm: any = {};
-  actionForm: any = {};
-  selected: any = null;
-  actionMode: 'activate' | 'complete' | 'terminate' | null = null;
-
-  customerTypes = CUSTOMER_TYPES;
-  paymentMethods = PAYMENT_METHODS;
 
   constructor(
     public override activatedRoute: ActivatedRoute,
     public override service: AgreementService,
-    private lookups: AgreementLookupService,
-    private modalService: NgbModal
+    public sharedService: SharedService
   ) {
     super(activatedRoute, service);
     this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
@@ -69,7 +43,6 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
 
   ngOnInit() {
     this.populateGrid();
-    this.loadLookups();
   }
 
   badge(v: any) {
@@ -109,107 +82,19 @@ export class AgreementManageView extends ViewExtender<any> implements OnInit {
   override resetFilters() { this.clientGrid.reset(); this.applyClientView(); }
   override moveToPage(pager?: any) { this.clientGrid.applyPager(pager); this.applyClientView(); }
 
-  loadLookups() {
-    const u = (r: any) => Array.isArray(r) ? r : (r?.entities || r?.data || []);
-    this.lookups.riders().subscribe(r => this.riders = u(r));
-    this.lookups.customers().subscribe(r => this.customers = u(r));
-    this.lookups.rentalVehicleModels().subscribe(r => this.models = u(r));
-    this.lookups.rentalPlans().subscribe(r => this.plans = u(r));
-    this.lookups.rentalVehicles().subscribe(r => this.vehicles = u(r));
-    this.lookups.serviceLocations().subscribe(r => this.locations = u(r));
-    this.lookups.drivers().subscribe(r => this.drivers = u(r));
-  }
-
   openCreate() {
-    this.createForm = {
-      renterKind: 'rider', renterId: '', rentalVehicleModelId: '', rentalPlanId: '',
-      customerType: 'Rider', allottedVehicleId: '', assignedDriverId: '',
-      pickupLocationId: '', dropoffLocationId: ''
-    };
-    this.error = null;
-    this.modalService.open(this.createModal, { size: 'lg', centered: true });
-  }
-
-  submitCreate() {
-    const f = this.createForm;
-    if (!f.renterId || !f.rentalVehicleModelId || !f.rentalPlanId) {
-      this.error = 'Renter, vehicle model and plan are required';
-      return;
-    }
-    this.isSaving = true;
-    this.error = null;
-    (this.service as AgreementService).createAgreement({
-      renterId: f.renterKind === 'rider' ? f.renterId : null,
-      customerId: f.renterKind === 'customer' ? f.renterId : null,
-      rentalVehicleModelId: Number(f.rentalVehicleModelId),
-      rentalPlanId: Number(f.rentalPlanId),
-      customerType: f.customerType,
-      allottedVehicleId: f.allottedVehicleId ? Number(f.allottedVehicleId) : null,
-      assignedDriverId: f.assignedDriverId || null,
-      pickupLocationId: f.pickupLocationId ? Number(f.pickupLocationId) : null,
-      dropoffLocationId: f.dropoffLocationId ? Number(f.dropoffLocationId) : null
-    }).subscribe({
-      next: () => {
-        this.modalService.dismissAll();
-        this.isSaving = false;
-        this.populateGrid();
-      },
-      error: (err) => {
-        this.error = err?.error?.message || err?.error?.title || 'Create failed';
-        this.isSaving = false;
-      }
-    });
+    this.showPopup('create', null, 'New Rental Agreement', ASIDE_SIZE.W_75);
   }
 
   onRowClick(row: any) {
-    this.selected = row;
-    this.actionError = '';
-    this.actionForm = {};
-    this.modalService.open(this.actionModal, { size: 'lg', centered: true });
+    this.showPopup('action', row, `Agreement #${row?.id || ''}`, ASIDE_SIZE.W_50);
   }
 
-  canActivate() { return this.selected && ['Pending', 'Confirmed'].includes(this.selected.agreementStatus); }
-  canComplete() { return this.selected && this.selected.agreementStatus === 'Active'; }
-  canTerminate() { return this.selected && !TERMINAL.includes(this.selected.agreementStatus); }
-
-  openAction(mode: 'activate' | 'complete' | 'terminate' | null) {
-    this.actionMode = mode;
-    this.actionForm = { depositMode: 'Cash' };
-    this.actionError = '';
-  }
-
-  submitAction() {
-    if (!this.selected || !this.actionMode) return;
-    this.isSaving = true;
-    this.actionError = '';
-    const svc = this.service as AgreementService;
-    const f = this.actionForm;
-    const obs = this.actionMode === 'activate'
-      ? svc.activate(this.selected.id, {
-          allottedVehicleId: Number(f.allottedVehicleId),
-          pickupOdometerKm: f.pickupOdometerKm ? Number(f.pickupOdometerKm) : null,
-          pickupFuelLevelPct: f.pickupFuelLevelPct ? Number(f.pickupFuelLevelPct) : null,
-          startAt: f.startAt ? new Date(f.startAt).toISOString() : null,
-          depositMode: f.depositMode
-        })
-      : this.actionMode === 'complete'
-      ? svc.complete(this.selected.id, {
-          dropoffOdometerKm: f.dropoffOdometerKm ? Number(f.dropoffOdometerKm) : null,
-          dropoffFuelLevelPct: f.dropoffFuelLevelPct ? Number(f.dropoffFuelLevelPct) : null
-        })
-      : svc.terminate(this.selected.id, f.reason);
-
-    obs.subscribe({
-      next: () => {
-        this.modalService.dismissAll();
-        this.isSaving = false;
-        this.actionMode = null;
-        this.populateGrid();
-      },
-      error: (err) => {
-        this.actionError = err?.error?.message || err?.error?.title || 'Action failed';
-        this.isSaving = false;
-      }
-    });
+  showPopup(mode: string, data: any, title: string, size: string = ASIDE_SIZE.W_50) {
+    const popup = { header: { text: title, desc: data?.agreementStatus || '' }, aside: ASIDE_CLASS.RIGHT, size };
+    const inputData: any = { mode, data };
+    this.sharedService.showCustomPopup(AgreementCeComponent, popup, inputData).then(
+      () => { this.sharedService.destroy(); this.populateGrid(); },
+      () => { this.sharedService.destroy(); });
   }
 }

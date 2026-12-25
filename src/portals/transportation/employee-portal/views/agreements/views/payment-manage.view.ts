@@ -1,9 +1,9 @@
-import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {ViewExtender} from "@app-global";
+import {ViewExtender, SharedService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
 import {RentalPaymentService} from "../services/agreement.service";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ClientGrid} from "@app-global";
+import {PaymentRecordCeComponent} from "../components/payment-record-ce.component";
 
 @Component({
   selector: 'app-payment-manage',
@@ -13,19 +13,14 @@ import {ClientGrid} from "@app-global";
   standalone: false
 })
 export class PaymentManageView extends ViewExtender<any> implements OnInit {
-  @ViewChild('recordModal') recordModal!: TemplateRef<any>;
-
   loading = false;
   error: string | null = null;
-  actionError = '';
-  isSaving = false;
   clientGrid = new ClientGrid(['transactionId','mode','status','vehicleNumber','type'], 'status');
-  selected: any = null;
 
   constructor(
     public override activatedRoute: ActivatedRoute,
     public override service: RentalPaymentService,
-    private modalService: NgbModal
+    public sharedService: SharedService
   ) {
     super(activatedRoute, service);
     this.gridOptions.header = { title: '', desc: '', add: false, refresh: true, edit: false, delete: false };
@@ -84,25 +79,9 @@ export class PaymentManageView extends ViewExtender<any> implements OnInit {
 
   onRowClick(row: any) {
     if (row?.status !== 'Pending') return;
-    this.selected = row;
-    this.actionError = '';
-    this.modalService.open(this.recordModal, { size: 'md', centered: true });
-  }
-
-  submitRecordCash() {
-    if (!this.selected) return;
-    this.isSaving = true;
-    this.actionError = '';
-    (this.service as RentalPaymentService).recordCash(this.selected.id).subscribe({
-      next: () => {
-        this.modalService.dismissAll();
-        this.isSaving = false;
-        this.populateGrid();
-      },
-      error: (err) => {
-        this.actionError = err?.error?.message || err?.error?.title || 'Record cash failed';
-        this.isSaving = false;
-      }
-    });
+    const popup = { header: { text: 'Record Cash Payment', desc: `#${row?.id} · ${row?.transactionId || ''}` }, aside: ASIDE_CLASS.RIGHT, size: ASIDE_SIZE.W_50 };
+    this.sharedService.showCustomPopup(PaymentRecordCeComponent, popup, { data: row }).then(
+      () => { this.sharedService.destroy(); this.populateGrid(); },
+      () => { this.sharedService.destroy(); });
   }
 }
