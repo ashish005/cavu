@@ -7,8 +7,7 @@ import {EduResourceService} from "@app-global";
 export class FeePaymentAPIResolver extends EduResourceService<FeePaymentLookup>{
     masterType: FeePaymentLookup;
     isLoading: boolean;
-    subscription: Subscription;
-    constructor(public override injector: Injector) { super(injector, 'feeLookup/fee-payment', new FeePaymentLookupSerializer()); }
+    constructor(public override injector: Injector) { super(injector, 'lookup/fee-payment', new FeePaymentLookupSerializer()); }
 
     resolve(cb) {
         this.isLoading = true;
@@ -18,6 +17,7 @@ export class FeePaymentAPIResolver extends EduResourceService<FeePaymentLookup>{
             this.isLoading = false;
         };
         const failure = (err: any) => { this.isLoading = false; };
-        this.subscription = this.read(this.apiVersion).subscribe(success, failure);
+        const setup = this.read(this.apiVersion);
+        return this.performRouteResolver({ name: 'Org Batch' }, setup, success, failure);
     }
 }

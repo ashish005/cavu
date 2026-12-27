@@ -7,7 +7,7 @@ import {EduResourceService} from "@app-global";
 @Injectable({ providedIn: 'root'})
 export class StudentBatchLookupService extends EduResourceService<FeeLookup> implements OnDestroy {
     masterType: FeeLookup;
-    constructor(public override injector: Injector) { super(injector, 'feeLookup/student', new FeeLookupSerializer()); }
+    constructor(public override injector: Injector) { super(injector, 'lookup/student', new FeeLookupSerializer()); }
 
     private resolve() {
         const promise = new Promise((resolve, reject) => {
@@ -32,7 +32,7 @@ export class StudentBatchLookupService extends EduResourceService<FeeLookup> imp
 @Injectable()
 export class StudentOrgBatchLookupService extends EduResourceService<ByOrgBatchLookup> {
     masterType: ByOrgBatchLookup;
-    constructor(public override injector: Injector) { super(injector, 'feeLookup/orgBatch', new ByOrgBatchLookupSerializer()); }
+    constructor(public override injector: Injector) { super(injector, 'lookup/org-batch', new ByOrgBatchLookupSerializer()); }
 
     fetch(orgBatchId) {
         const promise = new Promise((resolve, reject) => {

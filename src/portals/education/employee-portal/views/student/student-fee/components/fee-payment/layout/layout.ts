@@ -47,7 +47,7 @@ export class FeePaymentLayout extends FeePaymentForm implements OnInit, OnDestro
         this.isLoading = true;
         this.lookupService.resolve((r) => { this.isLoading = false; });
     }
-    ngOnDestroy(){ this.lookupService.subscription?.unsubscribe(); }
+    ngOnDestroy() {}
 
     private populateVoucher(item: any) {
         this.populateFeeVoucherForm(item, (dataItem: MonthlyFeePaymentVoucher) => {
