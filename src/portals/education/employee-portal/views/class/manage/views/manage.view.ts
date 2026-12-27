@@ -27,7 +27,7 @@ export class ClassManageView extends ViewExtender<OrgClass> implements OnInit {
   }
 
   ngOnInit(){
-      this.activatedRoute.params.subscribe(routeParams => {
+      this.paramsSubscription = this.activatedRoute.params.subscribe(routeParams => {
           this.coreState.studyModeTypeId = routeParams['id'];
           this.studyModeType = this.apiResolver.masterType.studyMode.find(r => r.id  == this.coreState.studyModeTypeId);
           this.populateGrid();

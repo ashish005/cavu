@@ -1,7 +1,6 @@
 import { AuthConfig } from 'angular-oauth2-oidc';
 import {environment} from "@app-environments";
 import {Injector} from "@angular/core";
-//import {AppSetupService} from "@app-global";
 
 export function getAuthConfig(injector: Injector): AuthConfig {
   // Extract tenant/orgId from subdomain (e.g., org1.localhost -> org1)

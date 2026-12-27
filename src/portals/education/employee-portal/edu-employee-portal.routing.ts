@@ -1,13 +1,28 @@
 import {Routes} from '@angular/router';
-import {Layout} from "./layout/layout";
 import {DashboardView} from "./views/dashboard/dashboard";
-import {ADMIN_SETUP_ROUES, AppPermissionService} from "@app-global";
+import {ADMIN_SETUP_ROUES, EmployeePortalLayout} from "@app-global";
 import {CoreCommonModuleRoutes, PortalCommonModuleRoutes} from "@app-core-module";
 
 export const EDU_EMPLOYEE_Routes: Routes = [
     {
-        path: '', //resolve: {permissions: AppPermissionService},
-        component: Layout, data: { code: '', title: 'Fee Type', icon: 'fa fa-dashboard', header: 'Fee Type' },
+        path: '', component: EmployeePortalLayout,
+        data: {
+            workGroups: [
+                {
+                    key: 'Academics',
+                    children: [
+                        {routeTo: ['dashboard'], icon: "fa fa-dashboard", key: 'Dashboard'},
+                        {routeTo: ['session'], icon: "fa fa-calendar", key: 'Session'},
+                        {routeTo: ['class'], icon: "fa fa-chalkboard", key: 'Class'},
+                        {routeTo: ['course'], icon: "fa fa-graduation-cap", key: 'Course', code: 'COURSE'},
+                        {routeTo: ['student'], icon: "fa fa-user", key: 'Students', code: 'STD'},
+                        {routeTo: ['student/fee'], icon: "fa fa-money", key: 'Fee Collection', code: 'FEE'},
+                        {routeTo: ['fee-plan'], icon: "fa fa-group", key: 'Fee Plans', code: 'FEE'},
+                        {routeTo: ['syllabus'], icon: "fa fa-book", key: 'Syllabus'}
+                    ]
+                }
+            ]
+        },
         children: [
             { path: '', pathMatch: 'full', redirectTo:'dashboard' },
             { path: 'dashboard', component: DashboardView, data: { title: 'Dashboard', header:'Dashboard' } },// resolve: { items: DashboardAPIResolver },
@@ -28,4 +43,4 @@ export const EDU_EMPLOYEE_Routes: Routes = [
     },
     ...ADMIN_SETUP_ROUES
 ];
-export const EDU_EMPLOYEE_VIEWS = [Layout, DashboardView];
+export const EDU_EMPLOYEE_VIEWS = [DashboardView];

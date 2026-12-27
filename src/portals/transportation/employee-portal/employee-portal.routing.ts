@@ -1,13 +1,30 @@
 import {Routes} from '@angular/router';
-import {MainLayout} from "./layout/layout";
 import {DashboardView} from "./views/dashboard/main";
-import {ADMIN_SETUP_ROUES, AppPermissionService} from "@app-global";
+import {ADMIN_SETUP_ROUES, EmployeePortalLayout} from "@app-global";
 import {CoreCommonModuleRoutes, PortalCommonModuleRoutes} from "@app-core-module";
 
 export const EMPLOYEE_Routes: Routes = [
   {
-    path: '', component: MainLayout,
-    //resolve: {permissions: AppPermissionService},
+    path: '', component: EmployeePortalLayout,
+    data: {
+      workGroups: [
+        {
+            key: 'Overview',
+            children:[
+                { routeTo: ['dashboard'], icon:"fa fa-dashboard", key: 'Dashboard' }
+            ]
+        },
+        {
+            key: 'Manage',
+            children:[
+                { routeTo: ['fleet'], icon:"fa fa-truck", key: 'Fleet' },
+                { routeTo: ['operations'], icon:"fa fa-cogs", key: 'Operations' },
+                { routeTo: ['finance'], icon:"fa fa-money", key: 'Finance' },
+                { routeTo: ['master-data'], icon:"fa fa-database", key: 'Master Data' }
+            ]
+        }
+      ]
+    },
     children: [
         { path: '', pathMatch: 'full', redirectTo:'dashboard' },
         { path: 'dashboard', component: DashboardView, data: { title: 'Dashboard', header:'Dashboard' } },

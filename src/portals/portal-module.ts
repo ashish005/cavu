@@ -20,7 +20,6 @@ enum ORG_USER_TYPE {
   VENDOR = "vendor",
 
   CLIENT = "customer",
-  STUDENT_PARENT = "parent",
   DRIVER = "driver",
   RIDER = "rider",
 };
@@ -75,9 +74,7 @@ export const setupRoutesFactory = (setupService: AppSetupService, authService: A
               case ORG_SECTOR.EDUCATION:
                 if (userMasterType === ORG_USER_TYPE.EMPLOYEE) {
                   return import('portals/education/employee-portal/index').then(m => m.EduEmployeePortal);
-                } else if (userMasterType === ORG_USER_TYPE.STUDENT_PARENT) {
-                  return import('portals/education/parent-portal/index').then(m => m.EduParentPortal);
-                } else if (userMasterType === ORG_USER_TYPE.CLIENT) {
+                } if (userMasterType === ORG_USER_TYPE.CLIENT) {
                   return import('portals/education/student-portal/index').then(m => m.EduStudentPortal);
                 }
                 break;

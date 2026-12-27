@@ -3,6 +3,7 @@ import {
   EventEmitter,
   Input,
   OnInit,
+  OnDestroy,
   Output,
   TemplateRef,
   ViewChild
@@ -11,7 +12,7 @@ import { FormBuilder } from "@angular/forms";
 import {OrgClassService} from "../services/class.service";
 import {OrgClassModuleAPIResolver} from "../services/api-resolver.service";
 import { CourseLookup } from "../domains/lookup";
-import {pairwise, startWith} from "rxjs";
+import {pairwise, startWith, Subscription} from "rxjs";
 import {ACTION_ENUM} from "@app-global";
 import {OrgClassForm} from "../forms/org-class.form";
 
@@ -19,12 +20,13 @@ import {OrgClassForm} from "../forms/org-class.form";
   standalone: false,
   templateUrl: './templates/org-class-create-edit.html'
 })
-export class OrgClassCreateEditComponent extends OrgClassForm implements OnInit {
+export class OrgClassCreateEditComponent extends OrgClassForm implements OnInit, OnDestroy {
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;
   @Input() id: any;
   @Input() set data(val: any) { this.updateClassForm(val || {}); };
 
   submitted: boolean = false;
+  private submitSubscription: Subscription;
   public courses: Array<CourseLookup> = [];
 
   @Output() onOk: EventEmitter<any> = new EventEmitter<any>();
@@ -45,6 +47,10 @@ export class OrgClassCreateEditComponent extends OrgClassForm implements OnInit 
 
   ngOnInit(): void {}
 
+  ngOnDestroy(): void {
+    this.submitSubscription?.unsubscribe();
+  }
+
   onSubmit(form) {
     // stop here if form is invalid
     if (form.invalid) {
@@ -61,9 +67,9 @@ export class OrgClassCreateEditComponent extends OrgClassForm implements OnInit 
     const failure = (resp: any) => {};
 
     if(this.id) {
-      this.service.update(this.id, data).subscribe(success, failure);
+      this.submitSubscription = this.service.update(this.id, data).subscribe(success, failure);
     } else {
-      this.service.create(data).subscribe(success, failure);
+      this.submitSubscription = this.service.create(data).subscribe(success, failure);
     }
   }
 }

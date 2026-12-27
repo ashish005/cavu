@@ -1,5 +1,5 @@
 import {NgModule} from '@angular/core';
-import {CommonModule, CurrencyPipe} from "@angular/common";
+import {CommonModule} from "@angular/common";
 import {Router, RouterModule} from "@angular/router";
 import {EDU_EMPLOYEE_Routes, EDU_EMPLOYEE_VIEWS} from "./edu-employee-portal.routing";
 import {GlobalModule} from "@app-global";

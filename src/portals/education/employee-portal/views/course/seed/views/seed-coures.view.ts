@@ -1,5 +1,6 @@
-import {Component, OnInit} from "@angular/core";
+import {Component, OnInit, OnDestroy} from "@angular/core";
 import {FormBuilder} from "@angular/forms";
+import {Subscription} from "rxjs";
 import {CourseSeed, CourseSeedQueryOptions, CourseToBeUplooad} from "../domains/course-seed.serializer";
 import {ActivatedRoute, Router} from "@angular/router";
 import {CourseSeederAPIResolver} from "../services/api.resolver";
@@ -11,7 +12,9 @@ import {CourseSeedService} from "../services/course-seeder.service";
   //
   
 })
-export class SeedCouresView implements OnInit {
+export class SeedCouresView implements OnInit, OnDestroy {
+  private paramsSub: Subscription;
+  private listSub: Subscription;
   public activeStream: any = {
     key: '',
     name: '',
@@ -34,7 +37,7 @@ export class SeedCouresView implements OnInit {
               public activeRoute: ActivatedRoute,
               public apiResolver: CourseSeederAPIResolver,
               public service: CourseSeedService) {
-    this.activeRoute.params.subscribe(params => {
+    this.paramsSub = this.activeRoute.params.subscribe(params => {
       this.activeStream.key = params['key'];
       if (params && params['key']) {
         this.fetchDataByKey(params['key']);
@@ -47,9 +50,13 @@ export class SeedCouresView implements OnInit {
 
   ngOnInit() {
     this.updateProgramMapping();
-      this.service.list(new CourseSeedQueryOptions()).subscribe((resp) => {
+      this.listSub = this.service.list(new CourseSeedQueryOptions()).subscribe((resp) => {
           this.masterCourses = resp.entities;
       });
+  }
+  ngOnDestroy(): void {
+    this.paramsSub?.unsubscribe();
+    this.listSub?.unsubscribe();
   }
   navigateToKey(stream: any){
       this.router.navigate([stream.key], {relativeTo: this.activeRoute.parent});

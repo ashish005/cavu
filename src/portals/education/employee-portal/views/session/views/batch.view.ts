@@ -24,7 +24,7 @@ export class BatchView extends ViewExtender<Batch> implements OnInit{
   }
 
   ngOnInit(){
-      this.activatedRoute.params.subscribe(routeParams => {
+      this.paramsSubscription = this.activatedRoute.params.subscribe(routeParams => {
           this.coreState.sessionId = routeParams['sessionId'];
           this.populateGrid();
       });

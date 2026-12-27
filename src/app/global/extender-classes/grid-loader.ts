@@ -1,6 +1,6 @@
 import {Observable, Subscription, catchError, take} from "rxjs";
 import {Directive, Injector, OnDestroy, OnInit} from "@angular/core";
-import {TranslationService } from "@app-global";
+import {TranslationService } from "../services/translation.service";
 import {CoreEndpointBase} from "../services/endpoint-base.service";
 
 @Directive()

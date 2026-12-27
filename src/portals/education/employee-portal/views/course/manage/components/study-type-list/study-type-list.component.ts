@@ -1,5 +1,6 @@
-import {AfterViewInit, Component, OnInit, TemplateRef, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, OnInit, OnDestroy, TemplateRef, ViewChild} from "@angular/core";
 import {GridUISwitchCellComponent} from "@app-global";
+import {Subscription} from "rxjs";
 import {ActivatedRoute} from "@angular/router";
 import {
   StudyDegreeTypeService,
@@ -18,7 +19,7 @@ import {
   templateUrl: './study-type-list.html',
   providers: [StudyDegreeTypeService, StudyLevelTypeService, StudyProgramTypeService, StudyStreamTypeService]
 })
-export class StudyTypeListComponent implements OnInit, AfterViewInit {
+export class StudyTypeListComponent implements OnInit, AfterViewInit, OnDestroy {
   isLoading: boolean = false;
   type: string;
   @ViewChild('grid', { static: true }) grid;
@@ -30,6 +31,7 @@ export class StudyTypeListComponent implements OnInit, AfterViewInit {
 
   gridOptions: any;
   gridData: Array<any>;
+  private gridSub: Subscription;
 
 
   constructor(public studyDegreeTypeService: StudyDegreeTypeService,
@@ -85,10 +87,15 @@ export class StudyTypeListComponent implements OnInit, AfterViewInit {
     }
 
     this.isLoading = true;
-      this.grid.service.list(this.grid.coreState).subscribe(r => {
+      this.gridSub?.unsubscribe();
+      this.gridSub = this.grid.service.list(this.grid.coreState).subscribe(r => {
           this.gridData = r.entities;
           this.isLoading = false;
       });
+  }
+
+  ngOnDestroy(): void {
+    this.gridSub?.unsubscribe();
   }
 
   actionCb(inputData: any){

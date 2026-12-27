@@ -1,16 +1,17 @@
-import {Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild} from "@angular/core";
+import {Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild, OnDestroy} from "@angular/core";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {ACTION_ENUM, SharedService} from "@app-global";
 import {OrgSession} from "../domains/session.serializer";
 import {OrgSessionService} from "../services/org-session.service";
 import {SessionAPIResolver} from "../services/api.resolver";
+import {Subscription} from "rxjs";
 
 @Component({
   standalone: false,
   selector: 'org-session-create-edit',
   templateUrl: './templates/session-create-edit.html'
 })
-export class SessionCreateEditComponent implements OnInit{
+export class SessionCreateEditComponent implements OnInit, OnDestroy{
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;
   @Input() id: string;
 
@@ -21,6 +22,7 @@ export class SessionCreateEditComponent implements OnInit{
   submitted: boolean;
 
   customForm: FormGroup;
+  private submitSubscription: Subscription;
   get actionType(){ return (this.id)? ACTION_ENUM.UPDATE: ACTION_ENUM.ADD};
   constructor(public fb: FormBuilder, public apiResolver: SessionAPIResolver, public service: OrgSessionService) {
       this.customForm = this.fb.group({
@@ -35,6 +37,10 @@ export class SessionCreateEditComponent implements OnInit{
   get formEndDate() { return this.customForm.get('endDate'); }
 
   ngOnInit(): void { }
+
+  ngOnDestroy(): void {
+    this.submitSubscription?.unsubscribe();
+  }
 
   populateData(data) {
     const { name, startDate, endDate } = data;
@@ -89,9 +95,9 @@ export class SessionCreateEditComponent implements OnInit{
     };
 
     if(this.id) {
-      this.service.update(this.id, data).subscribe(success, failure);
+      this.submitSubscription = this.service.update(this.id, data).subscribe(success, failure);
     } else {
-      this.service.create(data).subscribe(success, failure);
+      this.submitSubscription = this.service.create(data).subscribe(success, failure);
     }
   }
 }

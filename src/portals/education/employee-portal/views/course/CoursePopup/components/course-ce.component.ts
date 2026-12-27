@@ -1,20 +1,20 @@
 import {
   Component,
   EventEmitter,
-  Input, OnInit,
+  Input, OnInit, OnDestroy,
   Output, TemplateRef, ViewChild
 } from "@angular/core";
 import {FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {CourseForm} from "../forms/course.form";
 import {CourseService} from "../services/course.service";
-import {pairwise, startWith} from "rxjs";
+import {pairwise, startWith, Subscription} from "rxjs";
 import {CourseLookup} from "../domain/course.lookup";
 import {Course} from "../domain/course.serializer";
 import {ACTION_ENUM} from "@app-global";
 import {CourseLookupService} from "../services/api.resolver";
 
 @Component({ standalone: false, selector: 'course-ce', templateUrl: './templates/course-ce.html' })
-export class EditCourseComponent extends CourseForm implements OnInit
+export class EditCourseComponent extends CourseForm implements OnInit, OnDestroy
 {
   @ViewChild('footerTemplate', { static: true }) public footerTemplate: TemplateRef<any>;
   @Input() id: any;
@@ -28,6 +28,7 @@ export class EditCourseComponent extends CourseForm implements OnInit
   public get actionType() { return this.id ? ACTION_ENUM.UPDATE: ACTION_ENUM.ADD; };
   submitted: boolean = false;
   public errorMsg: string = '';
+  private studyLevelSub: Subscription;
 
   constructor(public override fb: FormBuilder, public service: CourseService, private lookupService: CourseLookupService) {
     super(fb);
@@ -85,7 +86,11 @@ export class EditCourseComponent extends CourseForm implements OnInit
         }
     };
 
-    this.formStudyLevel.valueChanges.pipe(startWith(null as string), pairwise()).subscribe(studyLevelChange);
+    this.studyLevelSub = this.formStudyLevel.valueChanges.pipe(startWith(null as string), pairwise()).subscribe(studyLevelChange);
+  }
+
+  ngOnDestroy(): void {
+    this.studyLevelSub?.unsubscribe();
   }
 
   populateData(course: Course){
