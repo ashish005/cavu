@@ -6,7 +6,7 @@ export class Dashboard {
     constructor(model: any = <any>{}) {
         this.id = model.id;
         this.name = model.name;
-        this.children = (model.sections).map(r => new ChildSection(r));
+        this.children = (model.sections || []).map(r => new ChildSection(r));
     }
 }
 

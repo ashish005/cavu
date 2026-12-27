@@ -36,7 +36,7 @@ export class Course extends CoreResource {
     this.parentStudyLevelId = model.parentStudyLevelId;
     this.studyStreamId = model.studyStreamId;
     this.studyProgramId = model.studyProgramId;
-    this.sections = model.sections.map((r)=> new CourseSection(r));
+    this.sections = (model.sections || []).map((r)=> new CourseSection(r));
     this.studyModes = model.studyModes;
     this.parentId = model.parentId;
   }

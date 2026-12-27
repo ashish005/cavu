@@ -1,10 +1,13 @@
 import {ChangeDetectorRef, Component, Injector, OnDestroy, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {ActivatedRoute, Router, RouterLink, RouterModule} from "@angular/router";
 import {AppSetup, AppSetupService} from "../services";
+import {CommonModule} from "@angular/common";
+import {OrgHeaderComponent} from "../components/org/org-header/org-header.component";
 
-@Component({selector:'st-pre-setup.layout',
+@Component({
   templateUrl: './templates/pre-setup.html',
-    standalone: false
+  standalone: true,
+  imports: [CommonModule, RouterModule, OrgHeaderComponent]
 })
 export class PreSetupLayout {
     public actionTemplate: TemplateRef<any>;

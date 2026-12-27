@@ -65,7 +65,7 @@ class Course {
     this.parentStudyLevelId = model.parentStudyLevelId;
     this.studyStreamId = model.studyStreamId;
     this.studyProgramId = model.studyProgramId;
-    this.sections = model.sections.map((r) => new CourseSection(r));
+    this.sections = (model.sections || []).map((r) => new CourseSection(r));
     this.countryId = model.countryId;
     this.studyModes = model.studyModes;
     this.parentId = model.parentId;

@@ -2,7 +2,6 @@
     <org-header></org-header>
 </header>
 <div class="app" id="app">
-<!--    <org-aside [data]="navList"></org-aside>-->
     <div id="content" class="app-content">
         <div class="navbar flex-nowrap white lt box-shadow">
             <a data-toggle="modal" data-target="#content-aside" data-modal="" class="mr-1 d-md-none">
@@ -15,7 +14,6 @@
             <ng-template *ngTemplateOutlet="pageTitleTemplate"></ng-template>
             <ng-template *ngTemplateOutlet="actionTemplate"></ng-template>
         </div>
-        <div class="pl-3 pr-3 py-2"><app-breadcrumb></app-breadcrumb></div>
         <div id="content-main" class="content-main d-flex flex">
             <router-outlet (activate)='onActivate($event)'></router-outlet>
         </div>

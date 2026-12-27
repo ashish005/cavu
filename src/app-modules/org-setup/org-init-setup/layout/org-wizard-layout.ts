@@ -27,6 +27,7 @@ export class OrgWizardLayout {
 
     get steps() { return this.wizardService.steps; }
     get progressPercentage(): number { return this.wizardService.progressPercentage; }
+    get doneCount(): number { return this.steps.filter(s => this.wizardService.isDone(s.key)).length; }
     get currentIndex(): number { return this.wizardService.indexOf(this.wizardState.currentStep); }
 
     navigateToStep(key: WizardStepKey) {
@@ -60,6 +61,24 @@ export class OrgWizardLayout {
 
     canGoPrevious(): boolean {
         return !this.wizardState.isCompleted && this.currentIndex > 0;
+    }
+
+    /** Status glyph for the readiness checklist row. */
+    statusIcon(step: WizardStep): string {
+        const status = this.wizardState.status[step.key];
+        if (status === 'completed') { return 'fa-check'; }
+        if (status === 'skipped') { return 'fa-forward'; }
+        if (step.key === this.wizardState.currentStep) { return 'fa-location-arrow'; }
+        return this.wizardService.isAccessible(step.key) ? 'fa-arrow-right' : 'fa-lock';
+    }
+
+    /** Short status chip text for the readiness checklist row. */
+    statusLabel(step: WizardStep): string {
+        const status = this.wizardState.status[step.key];
+        if (status === 'completed') { return 'Done'; }
+        if (status === 'skipped') { return 'Skipped'; }
+        if (step.key === this.wizardState.currentStep) { return 'In progress'; }
+        return this.wizardService.isAccessible(step.key) ? 'Up next' : 'Locked';
     }
 
     trackByKey = (_: number, step: WizardStep) => step.key;

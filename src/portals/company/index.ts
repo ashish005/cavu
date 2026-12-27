@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import {CommonModule} from "@angular/common"
 import {RouterModule, ROUTES} from "@angular/router";
 import {
-  AppSetupService, ORG_SECTOR, PreSetupLayout
+  AppSetupService, ORG_SECTOR
 } from "@app-global";
 
 export const companyRoutesFactory = (setupService: AppSetupService) => {
