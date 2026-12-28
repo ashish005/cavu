@@ -29,6 +29,7 @@ export class OrgWizardLayout {
     get progressPercentage(): number { return this.wizardService.progressPercentage; }
     get doneCount(): number { return this.steps.filter(s => this.wizardService.isDone(s.key)).length; }
     get currentIndex(): number { return this.wizardService.indexOf(this.wizardState.currentStep); }
+    get currentStep(): WizardStep { return this.wizardService.getStep(this.wizardState.currentStep); }
 
     navigateToStep(key: WizardStepKey) {
         if (this.wizardState.isCompleted || !this.wizardService.isAccessible(key)) { return; }
@@ -46,17 +47,6 @@ export class OrgWizardLayout {
     goPrevious() {
         const prev = this.wizardService.previousOf(this.wizardState.currentStep);
         if (prev) { this.navigateToStep(prev); }
-    }
-
-    goNext() {
-        const next = this.wizardService.nextOf(this.wizardState.currentStep);
-        if (next && this.canGoNext()) { this.navigateToStep(next); }
-    }
-
-    /** "Next" only moves past a step that is already done; each step's own action completes it. */
-    canGoNext(): boolean {
-        const next = this.wizardService.nextOf(this.wizardState.currentStep);
-        return !!next && this.wizardService.isAccessible(next);
     }
 
     canGoPrevious(): boolean {
@@ -77,7 +67,9 @@ export class OrgWizardLayout {
         const status = this.wizardState.status[step.key];
         if (status === 'completed') { return 'Done'; }
         if (status === 'skipped') { return 'Skipped'; }
-        if (step.key === this.wizardState.currentStep) { return 'In progress'; }
+        if (step.key === this.wizardState.currentStep) {
+            return step.key === 'finalize' ? 'Final step' : 'In progress';
+        }
         return this.wizardService.isAccessible(step.key) ? 'Up next' : 'Locked';
     }
 

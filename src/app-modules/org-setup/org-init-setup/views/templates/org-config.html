@@ -1,7 +1,7 @@
 <div class="padding">
     <div class="wizard-step-content">
         <div class="step-header">
-            <h3>Organization Configuration</h3>
+            <h3>Org Config</h3>
             <p class="text-muted">Configure your organization's basic settings including language, currency, timezone, and operational parameters.</p>
         </div>
 
@@ -28,12 +28,12 @@
         <form class="d-flex flex-column flex" [formGroup]="customForm" (ngSubmit)="onSubmit(customForm)" *ngIf="!loading">
 
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-12">
                     <div class="box">
                         <div class="box-header"><h4>Locale</h4></div>
                         <div class="box-body py-0">
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <select-dropdown [items]="orgLookup.languages"
                                                      title="Language *"
                                                      (cb)="updateLanguageId($event)"
@@ -41,7 +41,7 @@
                                                      aria-label="Select language"></select-dropdown>
                                     <small *ngIf="isInvalid('languageId')" class="text-danger" role="alert">Language is required.</small>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <select-dropdown [items]="orgLookup.currencies"
                                                      title="Currency *"
                                                      (cb)="updateCurrencyId($event)"
@@ -49,7 +49,7 @@
                                                      aria-label="Select currency"></select-dropdown>
                                     <small *ngIf="isInvalid('currencyId')" class="text-danger" role="alert">Currency is required.</small>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <select-dropdown [items]="orgLookup.timeZones"
                                                      title="Time zone *"
                                                      (cb)="updateTimeZone($event)"
@@ -57,7 +57,7 @@
                                                      aria-label="Select time zone"></select-dropdown>
                                     <small *ngIf="isInvalid('timeZone')" class="text-danger" role="alert">Time zone is required.</small>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <div class="md-form-group">
                                         <select id="startWeekDay" class="md-input" formControlName="startWeekDay" aria-label="Select week start day">
                                             <option *ngFor="let d of weekDays" [ngValue]="d.id">{{ d.name }}</option>
@@ -65,6 +65,8 @@
                                         <label for="startWeekDay">Week starts on</label>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-md-4">
                                     <select-dropdown [items]="dateFormatList"
                                                      title="Date format"
@@ -89,9 +91,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <div class="box">
                                 <div class="box-header"><h4>Financial Year</h4></div>
                                 <div class="box-body py-0">
@@ -116,7 +118,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <div class="box">
                                 <div class="box-header"><h4>Office Hours</h4></div>
                                 <div class="box-body py-0">
@@ -155,7 +157,7 @@
 </div>
 <ng-template #pageTitleTemplate>
     <div class="no-shadow">
-        <h6 class="mb-0">Organization Configuration</h6>
+        <h6 class="mb-0">Org Config</h6>
         <small class="float-left">Configure organization settings</small>
     </div>
 </ng-template>

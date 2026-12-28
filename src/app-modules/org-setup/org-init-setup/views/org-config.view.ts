@@ -162,7 +162,7 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
 
         const raw: any = form.getRawValue();
         if (raw.id == null) {
-            this.errorMessage = 'Organization configuration id is missing. Please reload the page.';
+            this.errorMessage = 'Org config id is missing. Please reload the page.';
             return;
         }
 
@@ -209,7 +209,7 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
                     this.wizardService.goNext('config', this.route);
                 },
                 error: (err) => {
-                    this.errorMessage = errorMessageOf(err, 'Failed to save organization configuration.');
+                    this.errorMessage = errorMessageOf(err, 'Failed to save org config.');
                     this.alertService.showMessage('Configuration', this.errorMessage, MessageSeverity.error);
                 }
             });

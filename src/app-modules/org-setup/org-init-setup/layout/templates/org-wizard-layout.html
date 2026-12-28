@@ -22,15 +22,15 @@
             </div>
         </div>
 
-        <!-- Wizard Content -->
-        <div class="wizard-content">
-            <!-- Pre-flight style readiness checklist -->
-            <section class="setup-check" aria-label="Organization setup checklist">
+        <!-- Single-screen body: checklist rail + active step panel -->
+        <div class="wizard-body">
+            <!-- Pre-flight style readiness checklist (tab rail) -->
+            <aside class="setup-check" aria-label="Organization setup checklist">
                 <div class="setup-check-head">
                     <span class="setup-check-logo"><i class="fa fa-cube" aria-hidden="true"></i></span>
                     <div class="setup-check-titles">
                         <h2 class="setup-check-heading">Organization Setup</h2>
-                        <p class="setup-check-sub">Work through each step in order — your progress is saved automatically.</p>
+                        <p class="setup-check-sub">Work through each step in order.</p>
                     </div>
                     <span class="setup-check-pct">{{ progressPercentage }}%</span>
                 </div>
@@ -60,9 +60,31 @@
                         </button>
                     </li>
                 </ol>
-            </section>
+            </aside>
 
-            <router-outlet></router-outlet>
+            <!-- Active step panel -->
+            <main class="wizard-main">
+                <!-- Panel header: current step title + status -->
+                <div class="step-panel-head" *ngIf="!wizardState.isCompleted"
+                     [ngClass]="getStepClass(currentStep)">
+                    <span class="step-panel-icon"><i class="fa {{ currentStep.icon }}" aria-hidden="true"></i></span>
+                    <div class="step-panel-titles">
+                        <h3 class="step-panel-title">{{ currentStep.title }}</h3>
+                        <p class="step-panel-desc">{{ currentStep.description }}</p>
+                    </div>
+                    <span class="step-panel-status">{{ statusLabel(currentStep) }}</span>
+                </div>
+                <div class="step-panel-head done" *ngIf="wizardState.isCompleted">
+                    <span class="step-panel-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
+                    <div class="step-panel-titles">
+                        <h3 class="step-panel-title">Setup Complete</h3>
+                        <p class="step-panel-desc">Your organization has been configured and is ready to use.</p>
+                    </div>
+                    <span class="step-panel-status done">Done</span>
+                </div>
+
+                <router-outlet></router-outlet>
+            </main>
         </div>
 
         <!-- Wizard Footer Navigation - Always Visible -->
@@ -76,15 +98,7 @@
                     <i class="fa fa-arrow-left" aria-hidden="true"></i> Previous
                 </button>
 
-                <span class="text-muted">Step {{ currentIndex + 1 }} of {{ steps.length }}</span>
-
-                <button type="button"
-                        class="btn btn-primary"
-                        [disabled]="!canGoNext()"
-                        (click)="goNext()"
-                        aria-label="Go to next step">
-                    Next <i class="fa fa-arrow-right" aria-hidden="true"></i>
-                </button>
+                <span class="footer-step text-muted">Step {{ currentIndex + 1 }} of {{ steps.length }}</span>
             </div>
         </div>
     </div>
