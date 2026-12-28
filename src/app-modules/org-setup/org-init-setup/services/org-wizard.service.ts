@@ -99,21 +99,25 @@ export class OrgWizardService {
         this.clearStorage();
     }
 
-    /** Navigates to a sibling step. `from` is the ActivatedRoute of a step view, or of the layout when `fromLayout`. */
-    goTo(key: WizardStepKey, from: ActivatedRoute, fromLayout = false) {
+    /**
+     * Opens a step in the accordion. `from`/`fromLayout` are accepted for the views'
+     * call sites but unused — steps expand inline, there is no per-step route.
+     */
+    goTo(key: WizardStepKey, _from?: ActivatedRoute, _fromLayout = false) {
         if (!this.isAccessible(key)) {
             console.warn(`Attempted to navigate to inaccessible step: ${key}`);
             return Promise.resolve(false);
         }
-        return this.router.navigate([fromLayout ? key : `../${key}`], {relativeTo: from});
+        this.setCurrent(key);
+        return Promise.resolve(true);
     }
 
-    goNext(current: WizardStepKey, from: ActivatedRoute) {
+    goNext(current: WizardStepKey, from?: ActivatedRoute) {
         const next = this.nextOf(current);
         return next ? this.goTo(next, from) : Promise.resolve(false);
     }
 
-    goPrevious(current: WizardStepKey, from: ActivatedRoute) {
+    goPrevious(current: WizardStepKey, from?: ActivatedRoute) {
         const prev = this.previousOf(current);
         return prev ? this.goTo(prev, from) : Promise.resolve(false);
     }

@@ -7,6 +7,7 @@ import {AppSetup} from "./models/app-setup.serializer";
 import {ThemeManagerService} from "../modules/theme-setting/services/theme-manager.service";
 import {finalize, last, map, Observable, switchMap, take, takeWhile, timer} from "rxjs";
 import {AlertService, MessageSeverity} from "../modules/alert";
+import {ORG_SECTOR} from "../enums";
 
 @Injectable({ providedIn: 'root' })
 export class AppSetupService {
@@ -35,6 +36,20 @@ export class AppSetupService {
     public get rmsSectorAPIUrl(): string { return environment.rmsUrl + '/api'; }
     public get hmsSectorAPIUrl(): string { return environment.hmsUrl + '/api'; }
     public get tmsSectorAPIUrl(): string { return environment.tmsUrl + '/api'; }
+
+    /**
+     * Sector microservice API for the org's sector (edu/rms/hms/tms). Falls back to the
+     * tenant API for sectors that have no dedicated microservice yet.
+     */
+    public get sectorAPIUrl(): string {
+        switch (this.appSetup?.sectorMasterType) {
+            case ORG_SECTOR.EDUCATION: return this.eduSectorAPIUrl;
+            case ORG_SECTOR.REAL_ESTATE: return this.rmsSectorAPIUrl;
+            case ORG_SECTOR.HEALTH_CARE: return this.hmsSectorAPIUrl;
+            case ORG_SECTOR.TRANSPORTATION: return this.tmsSectorAPIUrl;
+            default: return this.baseSectorAPIUrl;
+        }
+    }
 
     constructor(private injector: Injector) {
         this.loaderService = injector.get(LoaderService);
@@ -129,12 +144,12 @@ export class AppSetupService {
 
     private applySeed(orgBranchId: string, demo: boolean): Observable<any> {
         const reqBody = {orgId: this.appSetup?.id, orgBranchId, applyDemoSeed: demo};
-        return this.httpClient.post(`${this.baseSectorAPIUrl}/v1/seed/tenant`, reqBody).pipe(
+        return this.httpClient.post(`${this.sectorAPIUrl}/v1/seed/tenant`, reqBody).pipe(
             map((r: any) => { if (r?.isSuccess === false) { throw {error: r}; } return r; })
         );
     }
 
     private seedStatus(orgBranchId: string): Observable<any> {
-        return this.httpClient.get(`${this.baseSectorAPIUrl}/v1/seed/${orgBranchId}/status`).pipe(map((r: any) => r?.data));
+        return this.httpClient.get(`${this.sectorAPIUrl}/v1/seed/${orgBranchId}/status`).pipe(map((r: any) => r?.data));
     }
 }

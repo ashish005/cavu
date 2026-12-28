@@ -60,20 +60,20 @@ export class FinalizeSetupView {
 
     statusOf(key: WizardStepKey) { return this.wizardState.status[key]; }
 
-    badgeClass(key: WizardStepKey): string {
-        switch (this.statusOf(key)) {
-            case 'completed': return 'badge-success';
-            case 'skipped': return 'badge-warning';
-            default: return 'badge-secondary';
+    get seedPillClass(): string {
+        if (this.seedSkipped) { return 'fz-pill-skip'; }
+        switch (this.seedStatus?.status) {
+            case 'Completed': return 'fz-pill-done';
+            case 'Failed': return 'fz-pill-bad';
+            default: return 'fz-pill-pending';
         }
     }
 
-    get seedBadgeClass(): string {
-        if (this.seedSkipped) return 'badge-warning';
-        switch (this.seedStatus?.status) {
-            case 'Completed': return 'badge-success';
-            case 'Failed': return 'badge-danger';
-            default: return 'badge-info';
+    pillClass(key: WizardStepKey): string {
+        switch (this.statusOf(key)) {
+            case 'completed': return 'fz-pill-done';
+            case 'skipped': return 'fz-pill-skip';
+            default: return 'fz-pill-pending';
         }
     }
 

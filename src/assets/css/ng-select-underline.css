@@ -1,0 +1,140 @@
+/* ==========================================================================
+   ng-select (select-dropdown / type-ahead) — align with .md-input controls
+   Loaded after @ng-select material.theme.css so these rules win.
+   Scoped to .ng-select-single; multi-selects keep the theme look.
+   ========================================================================== */
+
+/* Label above the control — positioned exactly like .md-input~label */
+.sd-label {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  font-size: .74rem;
+  color: #64748b;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+/* Wrapper metrics identical to .md-form-group (18px label zone / 24px bottom) */
+div.md-select-form-group {
+  position: relative;
+  padding: 18px 0 24px !important;
+}
+
+/* Host: remove theme's extra bottom space for the floating label */
+.ng-select.ng-select-single {
+  padding-bottom: 0;
+}
+
+/* Container: same box as .md-input — transparent, hairline underline, 34px */
+.ng-select-single .ng-select-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 2px 0 0;
+  border: none;
+  border-bottom: 1px solid rgba(120, 130, 140, .2);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ng-select-single .ng-select-container:after { display: none; }
+
+/* Value row: strip theme's floating-label spacer border and padding */
+.ng-select-single .ng-select-container .ng-value-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border-top: 0;
+}
+
+.ng-select-single .ng-value,
+.ng-select-single .ng-placeholder {
+  font-size: inherit;
+  line-height: 1.2;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ng-select-single .ng-select-container .ng-value-container .ng-placeholder {
+  position: static;
+  transform: none !important;
+  color: #9aa5b1;
+}
+.ng-select-single.ng-has-value .ng-placeholder,
+.ng-select-single.ng-select-filtered .ng-select-container .ng-placeholder {
+  display: none;
+}
+.ng-select-single .ng-value { color: inherit; }
+
+/* Search input alignment inside the control */
+.ng-select-single .ng-select-container .ng-value-container .ng-input {
+  bottom: auto;
+  padding: 0;
+}
+.ng-select-single .ng-input > input {
+  font-size: inherit;
+  padding: 0;
+}
+
+/* Chevron arrow + clear icon — centered, muted, md-input sized */
+.ng-select.ng-select-single .ng-select-container .ng-arrow-wrapper,
+.ng-select.ng-select-single .ng-select-container .ng-clear-wrapper {
+  bottom: 0;
+  align-self: center;
+}
+.ng-select-single .ng-clear-wrapper {
+  color: #94a3b8;
+  font-size: .85rem;
+  line-height: 1;
+}
+.ng-select-single .ng-clear-wrapper:hover { color: #64748b; }
+.ng-select-single .ng-arrow-wrapper .ng-arrow {
+  border-top-width: 4px;
+  border-top-color: #64748b;
+  margin: 0 2px;
+}
+.ng-select.ng-select-single.ng-select-focused .ng-select-container,
+.ng-select.ng-select-single.ng-select-opened .ng-select-container {
+  border-bottom: 2px solid #53a6fa;
+}
+.ng-select.ng-select-single.ng-select-focused .ng-select-container .ng-arrow-wrapper .ng-arrow {
+  border-top-color: #53a6fa;
+}
+.ng-select-single.ng-select-disabled .ng-select-container {
+  border-bottom-color: rgba(120, 130, 140, .1);
+  opacity: .6;
+}
+
+/* Dropdown panel: compact rows instead of material's 3em lines */
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  min-height: 0;
+  height: auto;
+  line-height: 1.5;
+  padding: 6px 14px;
+  font-size: .85rem;
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-optgroup {
+  min-height: 0;
+  height: auto;
+  line-height: 1.5;
+  padding: 6px 14px;
+  font-size: .8rem;
+}
+.ng-dropdown-panel .ng-dropdown-header,
+.ng-dropdown-panel .ng-dropdown-footer {
+  min-height: 0;
+  height: auto;
+  line-height: 1.5;
+  padding: 6px 14px;
+}

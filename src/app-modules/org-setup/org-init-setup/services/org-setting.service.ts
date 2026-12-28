@@ -106,7 +106,7 @@ export class OrgSettingService extends OrgResourceService<OrgSetting> {
 
     /** Queues the branch for seeding; the worker applies it asynchronously. */
     queueTenantSeed(req: TenantSeedRequest): Observable<SeedQueueResponse> {
-        return this.httpClient.post<SeedQueueResponse>(`${this.baseSectorAPIUrl}/v1/seed/tenant`, req, this.requestHeaders).pipe(
+        return this.httpClient.post<SeedQueueResponse>(`${this.appSetupService.sectorAPIUrl}/v1/seed/tenant`, req, this.requestHeaders).pipe(
             map(ensureSuccess),
             retry({count: 2, delay: (error, retryCount) => timer(retryCount * 1000)}),
             catchError(error => this.handleError(error, () => this.queueTenantSeed(req)))
@@ -115,7 +115,7 @@ export class OrgSettingService extends OrgResourceService<OrgSetting> {
 
     /** Current seed state of a branch, as written by the API and the seed worker. */
     getSeedStatus(orgBranchId: string): Observable<BranchSeedStatus> {
-        return this.httpClient.get<SeedStatusResponse>(`${this.baseSectorAPIUrl}/v1/seed/${orgBranchId}/status`, this.requestHeaders).pipe(
+        return this.httpClient.get<SeedStatusResponse>(`${this.appSetupService.sectorAPIUrl}/v1/seed/${orgBranchId}/status`, this.requestHeaders).pipe(
             map(ensureSuccess),
             map((r: SeedStatusResponse) => r.data),
             retry({count: 3, delay: (error, retryCount) => timer(retryCount * 2000)}),
@@ -128,7 +128,7 @@ export class OrgSettingService extends OrgResourceService<OrgSetting> {
      * only picks up `Pending` branches, so calling it after queueing would cancel the seed.
      */
     markSeedSuccess(orgBranchId: string): Observable<SeedSuccessResponse> {
-        return this.httpClient.put<SeedSuccessResponse>(`${this.baseSectorAPIUrl}/v1/seed/success`, {orgBranchId}, this.requestHeaders).pipe(
+        return this.httpClient.put<SeedSuccessResponse>(`${this.appSetupService.sectorAPIUrl}/v1/seed/success`, {orgBranchId}, this.requestHeaders).pipe(
             map(ensureSuccess),
             retry({count: 2, delay: (error, retryCount) => timer(retryCount * 1000)}),
             catchError(error => this.handleError(error, () => this.markSeedSuccess(orgBranchId)))

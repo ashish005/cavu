@@ -26,15 +26,6 @@ const officeHoursValidator = (group: AbstractControl): ValidationErrors | null =
 class OrgConfigInfoForm {
     customForm: FormGroup;
     submitted: boolean = false;
-    weekDays: Array<any> = [
-        {id: 1, name: 'Monday'},
-        {id: 2, name: 'Tuesday'},
-        {id: 3, name: 'Wednesday'},
-        {id: 4, name: 'Thursday'},
-        {id: 5, name: 'Friday'},
-        {id: 6, name: 'Saturday'},
-        {id: 7, name: 'Sunday'}
-    ];
     months: Array<any> = [
         { name: 'Jan', id:1 }, { name: 'Feb', id:2 }, { name: 'Mar', id:3 },
         { name: 'Apr', id:4 }, { name: 'May', id:5 }, { name: 'Jun', id:6 },
@@ -42,27 +33,11 @@ class OrgConfigInfoForm {
         { name: 'Oct', id:10 }, { name: 'Nov', id:11 }, { name: 'Dec', id:12 }
     ];
 
-    dateFormatList: Array<any> = [
-        {id: 'dd MMM yyyy', name: 'dd MMM yyyy (16 Feb 2022)'},
-        {id: 'MM dd yyyy', name: 'MM dd yyyy (02 16 2022)'},
-        {id: 'M d yy', name: 'M d yy (2 16 22)'},
-        {id: 'MMM d, y', name: 'MMM d, y (Jun 15, 2015)'},
-        {id: 'd MMM, y', name: 'd MMM, y (15 Jun, 2015)'}
-    ];
-    dateSeparatorList: Array<any> = [
-        {id: ' ', name: 'Space'},
-        {id: '/', name: '/'},
-        {id: '.', name: '.'},
-        {id: '-', name: '-'}
-    ];
-
     defaultLanguage: any;
     defaultCurrency: any;
     constructor(public fb: FormBuilder) {
         this.customForm = this.fb.group({
             id: [null],
-            startWeekDay: [1, Validators.required],
-
             ofcStartTime: ['09:00', Validators.required],
             ofcEndTime: ['17:00', Validators.required],
 
@@ -72,8 +47,6 @@ class OrgConfigInfoForm {
             fyStartDay: [1, [Validators.required, Validators.min(1), Validators.max(31)]],
             fyStartMonth: [1, Validators.required],
 
-            dateFormat: ['dd MMM yyyy', Validators.required],
-            dateSeparator: [' '],
             timeZone: [null, Validators.required]
         }, {validators: officeHoursValidator});
     }
@@ -83,21 +56,11 @@ class OrgConfigInfoForm {
 
     get formLanguageId() { return <FormGroup>this.customForm.get('languageId'); }
     get formCurrencyId() { return <FormGroup>this.customForm.get('currencyId'); }
-    get formDateFormat() { return <FormGroup>this.customForm.get('dateFormat'); }
-    get formDateSeperator() { return <FormGroup>this.customForm.get('dateSeparator'); }
     get formTimeZone() { return <FormGroup>this.customForm.get('timeZone'); }
 
     updateLanguageId(val){ this.formLanguageId.setValue(val); }
     updateCurrencyId(val){ this.formCurrencyId.setValue(val); }
-    updateDateFormat(val){ this.formDateFormat.setValue(val); }
-    updateDateSeperator(val){ this.formDateSeperator.setValue(val); }
     updateTimeZone(val){ this.formTimeZone.setValue(val); }
-
-    get formatInfo(){
-        const format = this.formDateFormat.value || '';
-        const separator = this.formDateSeperator.value ?? ' ';
-        return format.replace(/\s/g, separator);
-    }
 
     isInvalid(name: string): boolean {
         const control = this.customForm.get(name);
@@ -149,7 +112,6 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
             ...orgConfig,
             ofcStartTime: (orgConfig?.ofcStartTime || '09:00').slice(0, 5),
             ofcEndTime: (orgConfig?.ofcEndTime || '17:00').slice(0, 5),
-            dateSeparator: orgConfig?.dateSeparator || ' ',
             ...(saved || {})
         });
     }
@@ -166,17 +128,19 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
             return;
         }
 
+        // startWeekDay / dateFormat / dateSeparator are API-managed — not user inputs
+        const api = this.orgSetup.orgConfig || <any>{};
         const data: OrgConfigSetupRequest = {
             languageId: Number(raw.languageId),
             currencyId: Number(raw.currencyId),
             timeZone: raw.timeZone,
             ofcStartTime: toTimeSpan(raw.ofcStartTime, '09:00'),
             ofcEndTime: toTimeSpan(raw.ofcEndTime, '17:00'),
-            startWeekDay: Number(raw.startWeekDay),
+            startWeekDay: Number(api.startWeekDay ?? 1),
             fyStartDay: Number(raw.fyStartDay),
             fyStartMonth: Number(raw.fyStartMonth),
-            dateFormat: raw.dateFormat,
-            dateSeparator: raw.dateSeparator ?? ' '
+            dateFormat: api.dateFormat ?? 'dd MMM yyyy',
+            dateSeparator: api.dateSeparator ?? ' '
         };
 
         this.submitted = true;
@@ -201,6 +165,9 @@ export class OrgConfigView extends OrgConfigInfoForm implements OnInit {
 
                     const orgConfigData: OrgConfigData = {
                         ...raw,
+                        startWeekDay: data.startWeekDay,
+                        dateFormat: data.dateFormat,
+                        dateSeparator: data.dateSeparator,
                         languageName: language?.name,
                         currencyName: currency ? `${currency.name} (${currency.currencyCode})` : null
                     };

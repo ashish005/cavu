@@ -33,7 +33,7 @@
                         <div class="box-header"><h4>Locale</h4></div>
                         <div class="box-body py-0">
                             <div class="row">
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <select-dropdown [items]="orgLookup.languages"
                                                      title="Language *"
                                                      (cb)="updateLanguageId($event)"
@@ -41,7 +41,7 @@
                                                      aria-label="Select language"></select-dropdown>
                                     <small *ngIf="isInvalid('languageId')" class="text-danger" role="alert">Language is required.</small>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <select-dropdown [items]="orgLookup.currencies"
                                                      title="Currency *"
                                                      (cb)="updateCurrencyId($event)"
@@ -49,43 +49,13 @@
                                                      aria-label="Select currency"></select-dropdown>
                                     <small *ngIf="isInvalid('currencyId')" class="text-danger" role="alert">Currency is required.</small>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <select-dropdown [items]="orgLookup.timeZones"
                                                      title="Time zone *"
                                                      (cb)="updateTimeZone($event)"
                                                      [control]="formTimeZone"
                                                      aria-label="Select time zone"></select-dropdown>
                                     <small *ngIf="isInvalid('timeZone')" class="text-danger" role="alert">Time zone is required.</small>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="md-form-group">
-                                        <select id="startWeekDay" class="md-input" formControlName="startWeekDay" aria-label="Select week start day">
-                                            <option *ngFor="let d of weekDays" [ngValue]="d.id">{{ d.name }}</option>
-                                        </select>
-                                        <label for="startWeekDay">Week starts on</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <select-dropdown [items]="dateFormatList"
-                                                     title="Date format"
-                                                     (cb)="updateDateFormat($event)"
-                                                     [control]="formDateFormat"
-                                                     aria-label="Select date format"></select-dropdown>
-                                </div>
-                                <div class="col-md-4">
-                                    <select-dropdown [items]="dateSeparatorList"
-                                                     title="Separator"
-                                                     (cb)="updateDateSeperator($event)"
-                                                     [control]="formDateSeperator"
-                                                     aria-label="Select date separator"></select-dropdown>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="md-form-group">
-                                        <div class="md-input text-muted" aria-live="polite">{{ formatInfo || '—' }}</div>
-                                        <label>Preview pattern</label>
-                                    </div>
                                 </div>
                             </div>
                         </div>
