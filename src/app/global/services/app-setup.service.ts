@@ -21,7 +21,7 @@ export class AppSetupService {
     private themeManager: ThemeManagerService;
     private alertService: AlertService;
 
-    public showGlobalFilterPopup: { (): void } | undefined;
+    public showGlobalBranchSyncPopup: { (): void } | undefined;
 
     public showBellPopup: { (): void } | undefined;
     public createSupportTicket: { (): void } | undefined;
@@ -91,7 +91,7 @@ export class AppSetupService {
   hasAppSetup =()=> (this.appSetup);
 
     /** Seed states that end the wait. */
-    private static readonly SEED_DONE = ['Completed', 'Failed'];
+    public static readonly SEED_DONE = ['Completed', 'Failed'];
 
     /**
      * Sets up a branch that has not been seeded: queues the seed on the tenant API (`POST v1/seed/tenant`), then polls
@@ -149,7 +149,7 @@ export class AppSetupService {
         );
     }
 
-    private seedStatus(orgBranchId: string): Observable<any> {
+    public seedStatus(orgBranchId: string): Observable<any> {
         return this.httpClient.get(`${this.sectorAPIUrl}/v1/seed/${orgBranchId}/status`).pipe(map((r: any) => r?.data));
     }
 }

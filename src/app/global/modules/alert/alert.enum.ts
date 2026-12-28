@@ -25,7 +25,8 @@ export class AlertCommand {
     constructor(
         public operation: 'clear' | 'add' | 'add_sticky',
         public message?: AlertMessage,
-        public onRemove?: () => any) { }
+        public onRemove?: () => any,
+        public key?: string) { }
 }
 
 export class AlertMessage {

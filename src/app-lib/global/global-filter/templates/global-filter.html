@@ -1,41 +1,64 @@
-<div class="d-flex flex">
-    <div class="d-flex flex flex-column">
-        <div class="scroll-y">
-            <div class="d-flex flex p-3">
-                <div class="d-flex flex-column flex">
-                    <div class="row row-sm form-group">
-                        <ng-template ngFor let-branch [ngForOf]="orgSetup?.branches" let-i="index">
-                            <div class="col-12">
-                                <div class="input-group mb-2">
-                                    <div class="form-control">
-                                        <div class="list-body">
-                                            <div>
-                                                <a>{{ branch?.name }}</a>
-                                                <small>( {{branch?.branchCode }} )</small>
-                                                <small class="float-right pr-2" *ngIf="branch?.isHeadBranch">Head Branch
-                                                </small>
-                                                <small class="float-right pr-2" *ngIf="branch?.isSelfAdministration">
-                                                    Self
-                                                    Administration
-                                                </small>
-                                            </div>
-                                            <small class="text-muted">{{ branch?.address }}</small>
-                                            <small class="float-right pr-2">Established on: <span class="text-theme">{{ branch?.establishedDate  }}</span>
-                                            </small>
-                                        </div>
-                                    </div>
-                                    <div class="input-group-append flex-column">
-                                        <!--*ngIf="!branch.isMasterSeedApplied"-->
-                                        <button class="btn btn-xs m-1" (click)="refreshAndApplyMaster(branch)">
-                                            <i class="fa fa-refresh"></i>Synch
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </ng-template>
-                    </div>
+<div class="bs-wrap">
+    <p class="bs-sub">Master data is seeded per branch. Sync a branch to pull the latest catalog and reference data.</p>
+
+    <div class="bs-list">
+        <div class="bs-card" *ngFor="let branch of branches; trackBy: trackById">
+            <span class="bs-icon"><i class="fa fa-building" aria-hidden="true"></i></span>
+
+            <div class="bs-main">
+                <div class="bs-title-row">
+                    <span class="bs-name">{{ branch?.name }}</span>
+                    <span class="bs-code">{{ branch?.branchCode }}</span>
+                    <span class="bs-badge bs-badge-head" *ngIf="branch?.isHeadBranch">Head Branch</span>
+                    <span class="bs-badge bs-badge-self" *ngIf="branch?.isSelfAdministration">Self-admin</span>
+                </div>
+                <div class="bs-meta">
+                    <span class="bs-meta-item" *ngIf="branch?.address">
+                        <i class="fa fa-map-marker" aria-hidden="true"></i> {{ branch?.address }}
+                    </span>
+                    <span class="bs-meta-item" *ngIf="branch?.establishedDate">
+                        <i class="fa fa-calendar" aria-hidden="true"></i> Est. {{ branch?.establishedDate }}
+                    </span>
+                </div>
+                <div class="bs-error" *ngIf="branch?.syncError" role="alert">
+                    <i class="fa fa-exclamation-circle" aria-hidden="true"></i> {{ branch?.syncError }}
                 </div>
             </div>
+
+            <div class="bs-side">
+                <span class="bs-pill"
+                      [class.bs-pill-done]="branch?.isMasterSeedApplied || seedStates[branch?.id] === 'Completed'"
+                      [class.bs-pill-sync]="isSyncing(branch) || seedStates[branch?.id] === 'Seeding'"
+                      [class.bs-pill-fail]="seedStates[branch?.id] === 'Failed'">
+                    <i class="fa" aria-hidden="true"
+                       [class.fa-check]="branch?.isMasterSeedApplied || seedStates[branch?.id] === 'Completed'"
+                       [class.fa-refresh]="isSyncing(branch) || seedStates[branch?.id] === 'Seeding'"
+                       [class.fa-exclamation-triangle]="seedStates[branch?.id] === 'Failed'"
+                       [class.fa-clock-o]="!(branch?.isMasterSeedApplied || seedStates[branch?.id] === 'Completed') && !isSyncing(branch) && seedStates[branch?.id] !== 'Failed'"
+                       [class.fa-spin]="isSyncing(branch) || seedStates[branch?.id] === 'Seeding'"></i>
+                    {{ statusLabel(branch) }}
+                </span>
+                <button type="button" class="btn btn-xs bs-sync"
+                        [disabled]="isSyncing(branch)"
+                        (click)="syncBranch(branch)">
+                    <i class="fa" aria-hidden="true"
+                       [class.fa-refresh]="!isSyncing(branch)"
+                       [class.fa-circle-o-notch]="isSyncing(branch)"
+                       [class.fa-spin]="isSyncing(branch)"></i>
+                    {{ isSyncing(branch) ? 'Syncing…' : (branch?.isMasterSeedApplied ? 'Re-sync' : 'Sync') }}
+                </button>
+            </div>
+        </div>
+
+        <div class="bs-empty" *ngIf="!branches.length">
+            <i class="fa fa-inbox" aria-hidden="true"></i>
+            <span>No branches found for this organization.</span>
         </div>
     </div>
 </div>
+
+<ng-template #footerTemplate>
+    <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-secondary btn-xs" (click)="close()">Close</button>
+    </div>
+</ng-template>

@@ -9,9 +9,9 @@ export class GlobalFilterFactory {
     sharedService: SharedService;
     constructor(public injector: Injector) { this.sharedService = injector.get(SharedService); }
 
-    showGlobalFilterPopup(){
+    showGlobalBranchSyncPopup(){
         const popupOptions = {
-            header: { text: `Report Issue`, desc: 'Automatically captures the page where you are facing issues' },
+            header: { text: `Branch Sync`, desc: 'Sync branches' },
             aside: ASIDE_CLASS.RIGHT,
             size: ASIDE_SIZE.W_50
         };

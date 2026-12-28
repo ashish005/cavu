@@ -1,13 +1,13 @@
 import {Injectable, Injector} from "@angular/core";
-import {SharedService, AlertService, ASIDE_CLASS, ASIDE_SIZE} from "@app-global";
-import {FeedbackSupportFactory, GlobalFilterFactory} from "./global";
+import {SharedService, SupportUiService} from "@app-global";
+import {GlobalFilterFactory} from "./global";
 @Injectable({ providedIn: 'root' })
 export class SetupFactory {
   constructor(private sharedService: SharedService,
-              private supportFactory: FeedbackSupportFactory,
+              private support: SupportUiService,
               private globalFilterFactory: GlobalFilterFactory) { }
 
-    showGlobalFilterPopup=()=> this.globalFilterFactory.showGlobalFilterPopup()
+  showGlobalBranchSyncPopup=()=> this.globalFilterFactory.showGlobalBranchSyncPopup()
 
   /*showLoginPopup() {
       const onSuccess = (resp)=> {
@@ -30,7 +30,11 @@ export class SetupFactory {
       this.sharedService.showCustomPopup(ReLoginComponent, popupOptions, { isModal: true }).then(onSuccess, onFailure);
   }*/
 
-    createSupportTicket=() => this.supportFactory.createSupportTicket();
-    showBellPopup=() => this.supportFactory.showBellPopup();
-    showSurveyPopup=() => this.supportFactory.showSurveyPopup();
+  createSupportTicket = () => this.support.open('report');
+  showBellPopup = () => this.support.open('bell');
+  showSurveyPopup = () => this.support.open('feedback');
+
+    // createSupportTicket=() => this.supportFactory.createSupportTicket();
+    // showBellPopup=() => this.supportFactory.showBellPopup();
+    // showSurveyPopup=() => this.supportFactory.showSurveyPopup();
 }

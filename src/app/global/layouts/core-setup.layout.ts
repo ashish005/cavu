@@ -14,6 +14,8 @@ class ToastaSpecific
     protected modalService: NgbModal;
 
     stickyToasties: number[] = [];
+    /** Maps AlertCommand.key -> toast id so keyed sticky toasts can be cleared individually. */
+    private stickyKeys: { [key: string]: number } = {};
     private toastaService: ToastaService;
     private toastaConfig: ToastaConfig;
     protected alertService: AlertService;
@@ -76,6 +78,14 @@ class ToastaSpecific
 
     showToast(alert: AlertCommand) {
         if (alert.operation == 'clear') {
+            if (alert.key) {
+                const id = this.stickyKeys[alert.key];
+                if (id != null) {
+                    this.toastaService.clear(id);
+                    delete this.stickyKeys[alert.key];
+                }
+                return;
+            }
             for (const id of this.stickyToasties.slice(0)) {
                 this.toastaService.clear(id);
             }
@@ -93,6 +103,7 @@ class ToastaSpecific
 
             toastOptions.onAdd = (toast: ToastData) => {
                 this.stickyToasties.push(toast.id);
+                if (alert.key) { this.stickyKeys[alert.key] = toast.id; }
             };
 
             toastOptions.onRemove = (toast: ToastData) => {
@@ -101,6 +112,7 @@ class ToastaSpecific
                 if (index > -1) {
                     this.stickyToasties.splice(index, 1);
                 }
+                if (alert.key) { delete this.stickyKeys[alert.key]; }
 
                 if (alert.onRemove) {
                     alert.onRemove();
@@ -149,7 +161,7 @@ export class CoreLayout extends ToastaSpecific implements OnInit {
         this.isDoneLoading$ = authService.isDoneLoading$;
         this.canActivateProtectedRoutes$ = authService.canActivateProtectedRoutes$;
 
-        this.setupService.showGlobalFilterPopup = () => this.setupFactory.showGlobalFilterPopup();
+        this.setupService.showGlobalBranchSyncPopup = () => this.setupFactory.showGlobalBranchSyncPopup();
         this.setupService.showBellPopup = () => this.setupFactory.showBellPopup();
         this.setupService.createSupportTicket = () => this.setupFactory.createSupportTicket();
         this.setupService.showSurveyPopup = () => this.setupFactory.showSurveyPopup();

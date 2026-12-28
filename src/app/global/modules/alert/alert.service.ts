@@ -112,6 +112,15 @@ export class AlertService {
       this.messages.next(alertCommand);
   }
 
+  /** Sticky toast keyed by `key` — clears only that toast via clearStickyKeyedMessage. */
+  showStickyKeyedMessage(key: string, summary: string, detail: string | null, severity: MessageSeverity) {
+      this.messages.next({ operation: 'add_sticky', key, message: { severity, summary, detail } });
+  }
+
+  clearStickyKeyedMessage(key: string) {
+      this.messages.next({ operation: 'clear', key });
+  }
+
   resetStickyMessage() {
       this.messages.next({ operation: 'clear' });
   }

@@ -77,7 +77,7 @@ export class OrgHeaderComponent extends OrgHeaderCommonComponent implements OnIn
   showBellPopup = () => this.support.open('bell');
   createSupportTicket = () => this.support.open('report');
   showSurveyPopup = () => this.support.open('feedback');
-  showGlobalFilterPopup = () => this.appSetupService.showGlobalFilterPopup();
+  showGlobalBranchSyncPopup = () => this.appSetupService.showGlobalBranchSyncPopup();
     updateLanguage = (lan) => null;
     // updateAppSession = (session) => this.coreService.updateAppSession(session);
     updateAppSession = (session) => null;

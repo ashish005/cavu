@@ -1,11 +1,11 @@
 import {NgModule} from "@angular/core";
 import {CommonModule, CurrencyPipe, DatePipe} from "@angular/common";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {FeedbackSupportModule, GlobalFilterModule} from "./global";
+import {GlobalFilterModule} from "./global";
 
 @NgModule({
     imports: [
-        CommonModule, FormsModule, ReactiveFormsModule, FeedbackSupportModule, GlobalFilterModule
+        CommonModule, FormsModule, ReactiveFormsModule, GlobalFilterModule
     ],
     exports: [ ]
 })
