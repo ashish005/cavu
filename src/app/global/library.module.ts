@@ -73,7 +73,7 @@ function getBaseUrl() { return document.getElementsByTagName('base')[0].href; }
         NgbModule, NgbPopoverModule, NgbTooltipModule, //NgbCarouselModule, NgbModalModule, NgChartsModule,
         //ScrollingModule,
         // AngularEditorModule,
-        ToastaModule,
+        ToastaModule.forRoot(),
       GLOBAL_COMPONENTS, GLOBAL_DIRECTIVES, GLOBAL_PIPES, DEPENDENT_MODULES
     ],
     providers: [

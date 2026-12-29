@@ -41,7 +41,7 @@
               "./node_modules/font-awesome/css/font-awesome.css",
               "./node_modules/@ng-select/ng-select/themes/material.theme.css",
               "src/assets/css/ng-select-underline.css",
-              "./node_modules/ngx-toastr/toastr.css",
+              "./node_modules/ngx-toasta/styles/style-bootstrap.css",
               "src/assets/css/themes.scss"
             ],
             "scripts": [
